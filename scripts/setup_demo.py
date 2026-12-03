@@ -51,7 +51,9 @@ def setup(env_file='.env', port=8080, key_dir=None, extend=False):
             if value.startswith('CHANGE_ME'):
                 value = secrets.token_urlsafe(32)
             elif name == 'NGINX_HOST_PORT':
-                value = str(port)
+                value = existing_values.get('GATEWAY_PORT') or str(port)
+            elif name == 'NGINX_BIND_ADDRESS':
+                value = existing_values.get('GATEWAY_BIND') or value
             elif name == 'OELP_SECRET_DIR':
                 value = directory.relative_to(root).as_posix()
             elif name == 'SEED_DEMO' and existing_values.get('DEMO_MODE','true').strip().lower() == 'false':

@@ -107,7 +107,7 @@ Script yêu cầu `openssl`, sau đó:
 
 `.env` và `.secrets/` được `.gitignore` loại trừ. Không gửi các file này lên GitHub. Nếu chỉnh `.env` bằng tay, giữ các giá trị mật khẩu/token không rỗng và bảo đảm `JWT_ISSUER`/`JWT_AUDIENCE` thống nhất giữa các service.
 
-Mặc định `.env.example` bind Nginx vào `127.0.0.1:8080`, phù hợp demo local. Để máy khác truy cập, đặt `NGINX_BIND_ADDRESS=0.0.0.0` và cổng mong muốn trong `.env`, đồng thời cấu hình firewall/Security Group phù hợp. Không thay đổi quy tắc không publish cổng service hoặc PostgreSQL.
+Nginx dùng `NGINX_BIND_ADDRESS` và `NGINX_HOST_PORT` nếu có giá trị. Nếu thiếu, Compose lần lượt dùng `GATEWAY_BIND` và `GATEWAY_PORT` từ môi trường cũ, cuối cùng mặc định về `127.0.0.1:8080`. Trên EC2, đặt `NGINX_BIND_ADDRESS=0.0.0.0` và chọn cổng trong `.env`, đồng thời cấu hình Security Group tương ứng.
 
 ### 2.3. Bước 2 — Khởi động Compose
 
@@ -126,6 +126,33 @@ docker compose up -d --build
 ```
 
 `down -v` xóa volume database của dự án; mọi tài khoản, payment, enrollment và kết quả quiz lưu trong volume sẽ mất. Không dùng lệnh này chỉ để rebuild code.
+
+### Nâng cấp volume PostgreSQL từ bản dùng tên DB số nhiều
+
+Giữ nguyên project Compose, volume và thông tin đăng nhập trong `.env`. Dùng đúng tham số `-p` nếu trước đây đã đặt tên project riêng. Bản cài mới bỏ qua các bước này.
+
+Chạy bằng Bash từ thư mục gốc của bản mới. Dừng các backend và mọi kết nối khác đến bốn DB trước khi đổi tên. Dừng traffic trước khi sao lưu để dữ liệu trong các DB nhất quán:
+
+```bash
+docker compose stop nginx user-service course-service quiz-service payment-service
+docker compose up -d --wait postgres
+umask 077
+mkdir -p tmp
+backup="tmp/postgres-before-db-rename-$(date +%Y%m%d-%H%M%S).sql"
+docker compose exec -T postgres sh -ec 'exec pg_dumpall --username "$POSTGRES_USER"' > "$backup"
+```
+
+Chỉ tiếp tục khi lệnh sao lưu thành công. Bản sao chứa dữ liệu và role, cần bảo vệ như bí mật và thử khôi phục trên môi trường riêng. Đổi tên tại chỗ bằng lệnh sau:
+
+```bash
+docker compose exec -T postgres sh -ec 'exec psql -X -v ON_ERROR_STOP=1 --username "$POSTGRES_USER" --dbname postgres --file=-' < postgres-init/upgrade-legacy-databases.sql
+docker compose up -d --build --wait
+docker compose ps
+```
+
+Script đổi `users_db → user_db`, `courses_db → course_db`, `quizzes_db → quiz_db` và `payments_db → payment_db` trong cùng một giao dịch. Đổi tên giữ nguyên dữ liệu, chủ sở hữu và quyền DB. Có thể chạy lại sau khi thành công. Nếu một cặp có cả hai tên hoặc thiếu cả hai, script hủy giao dịch để nhóm xác định đúng volume và dữ liệu. Nếu còn kết nối, dừng ứng dụng giữ kết nối rồi chạy lại.
+
+Kiểm tra cổng Nginx trong `docker compose ps`, gọi `/health` và đăng nhập bằng tài khoản đã có để xác nhận dữ liệu. Nếu phải quay lại Compose cũ sau khi đổi tên, cần đổi lại tên DB lúc backend đã dừng hoặc khôi phục bản sao vào volume riêng trước khi chạy bản cũ.
 
 ### 2.4. Bước 3 — Kiểm tra container và truy cập
 
@@ -172,7 +199,7 @@ Các ví dụ sau dùng Bash, curl và Python 3. Hãy chạy từ root repo. `.e
 set -a
 source .env
 set +a
-BASE_URL="http://localhost:${NGINX_HOST_PORT:-8080}"
+BASE_URL="http://localhost:${NGINX_HOST_PORT:-${GATEWAY_PORT:-8080}}"
 curl -i "$BASE_URL/health"
 curl -i "$BASE_URL/services/payments/health"
 curl -i "$BASE_URL/services/payments/ready"
@@ -299,7 +326,7 @@ Không commit `.env`, `.secrets/`, private key, token liên-service hoặc dữ 
 
 | Triệu chứng | Nguyên nhân thường gặp | Cách xử lý |
 | --- | --- | --- |
-| `user_db`, `payment_db` hoặc database khác không tồn tại | PostgreSQL đã có volume cũ; file init chỉ chạy khi data directory trống. | Nếu có thể xóa dữ liệu demo, chạy `docker compose down -v` rồi `docker compose up -d --build`. Lệnh này xóa toàn bộ database trong volume; sao lưu trước nếu cần giữ dữ liệu. |
+| `user_db`, `payment_db` hoặc database khác không tồn tại | PostgreSQL có thể đang dùng volume với tên DB cũ. | Làm theo mục [nâng cấp volume PostgreSQL](#nâng-cấp-volume-postgresql-từ-bản-dùng-tên-db-số-nhiều) để giữ dữ liệu. Chỉ dùng `docker compose down -v` nếu volume demo có thể bỏ. |
 | API trả `401 invalid_token` | Token hết hạn, bị cắt/sửa, issuer/audience không đồng nhất hoặc token được ký bởi private key khác public key của service. | Đăng nhập lại để lấy token mới; kiểm tra `JWT_ISSUER` và `JWT_AUDIENCE` trong `.env`; xác minh cặp key bằng `bash ./scripts/setup-env.sh`; xem `docker compose logs user-service payment-service course-service quiz-service`. |
 | User Service báo không đọc được `jwt_private_key` hoặc service báo lỗi public `.pem` | Key thiếu, volume mount sai đường dẫn hoặc quyền file khiến process non-root không đọc được. | Chạy `bash ./scripts/setup-env.sh` để kiểm tra cặp key và chuẩn hóa quyền. Giữ `.secrets/` ở quyền owner-only (`0700`) và file key ở quyền Compose mount đọc được (`0644` theo script); không đặt private key thành `0600` nếu Compose file-secret mount của bạn đang cấp file cho root và service chạy non-root. Kiểm tra `OELP_SECRET_DIR` trong `.env` và đường dẫn file trong Compose. |
 | `docker compose up` báo `port is already allocated` hoặc không mở được 8080 | Ứng dụng khác đang chiếm host port. | Chọn một host port trống trong `.env`, ví dụ `NGINX_HOST_PORT=8081`, rồi chạy `docker compose up -d nginx`. Truy cập `http://localhost:8081`. Container vẫn nghe cổng 80 nội bộ. |

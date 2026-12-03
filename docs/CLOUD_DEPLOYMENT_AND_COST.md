@@ -48,6 +48,8 @@ Create a monthly cost budget in **Billing and Cost Management → Budgets → Cr
 
    `0.0.0.0` makes the published Nginx port reachable on the VM interfaces. The Security Group remains the external network filter. For an `8080` demo, set `NGINX_HOST_PORT=8080` and allow inbound `8080` instead.
 
+   On an existing deployment, Compose falls back to `GATEWAY_BIND` and `GATEWAY_PORT` when the new variables are unset or empty. For a volume initialized with plural database names, follow the [volume upgrade procedure](INSTALLATION_AND_ARCHITECTURE_GUIDE.md#nâng-cấp-volume-postgresql-từ-bản-dùng-tên-db-số-nhiều) before starting the new backend services.
+
 7. Validate and start the complete stack:
 
    ```bash
