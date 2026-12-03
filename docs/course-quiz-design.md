@@ -2,7 +2,7 @@
 
 ## 1. Nguyên tắc
 
-- Mỗi service có **database riêng** trên cùng một PostgreSQL instance (`courses_db`, `quizzes_db`), mỗi database có role riêng (`courses_app`, `quizzes_app`). Không service nào đọc database của service khác.
+- Course Service dùng `course_db` với role `courses_app`. Quiz Service dùng `quiz_db` với role `quizzes_app`. Hai DB có thể nằm trên cùng một PostgreSQL instance và mỗi service chỉ truy cập DB của mình.
 - Các bảng của hai service liên kết với nhau bằng **ID logic** (không có khóa ngoại xuyên database), vì thế mọi kiểm tra chéo đi qua API nội bộ.
 - Danh tính người dùng (`user_id`) luôn lấy từ JWT, không nhận từ body.
 
@@ -120,3 +120,28 @@ sequenceDiagram
 | Nộp bài thiếu/thừa câu, sai đáp án không thuộc lựa chọn, gửi kèm `score` | `422`, không lưu |
 | Số tiền thanh toán không khớp giá | `409 payment_mismatch` |
 | Course Service ngừng hoạt động khi làm quiz | `503 course_service_unavailable` |
+
+## 7. PostgreSQL riêng cho kiểm thử
+
+Các bài trong `test_database_flow.py` chạy migration, nạp seed và ghi dữ liệu. Chạy chúng trên một container PostgreSQL dùng riêng cho kiểm thử. Cổng PostgreSQL của stack Compose chính nằm trong mạng Docker. Ví dụ bên dưới mở cổng `55432` chỉ trên loopback để pytest chạy từ máy host.
+
+Chạy các lệnh sau trong Bash. Mật khẩu bên dưới chỉ dùng cho container thử nghiệm:
+
+```bash
+docker run --rm -d --name oelp-course-quiz-test-db \
+  -p 127.0.0.1:55432:5432 -e POSTGRES_PASSWORD=oelp-test-only postgres:17-alpine
+docker exec oelp-course-quiz-test-db pg_isready -h 127.0.0.1 -U postgres
+```
+
+Đợi `pg_isready` báo `accepting connections`, rồi tạo DB và role:
+
+```bash
+docker exec -i oelp-course-quiz-test-db psql -U postgres -v ON_ERROR_STOP=1 <<'SQL'
+CREATE ROLE courses_app LOGIN PASSWORD 'oelp-test-only';
+CREATE ROLE quizzes_app LOGIN PASSWORD 'oelp-test-only';
+CREATE DATABASE course_db OWNER courses_app;
+CREATE DATABASE quiz_db OWNER quizzes_app;
+SQL
+```
+
+Chạy lệnh pytest trong README của [Course Service](../services/course-service/README.md) và [Quiz Service](../services/quiz-service/README.md). Khi xong, chạy `docker stop oelp-course-quiz-test-db`. Docker sẽ xóa container kiểm thử và volume ẩn danh của nó vì đã dùng `--rm`.

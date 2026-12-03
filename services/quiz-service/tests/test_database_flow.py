@@ -3,7 +3,7 @@
 The call to Course Service is replaced by a fake so Quiz Service can be tested alone.
 Skipped by default; run against a throwaway database only (see services/quiz-service/README.md):
 
-    RUN_DB_TESTS=1 DB_HOST=localhost DB_PORT=5432 DB_NAME=quizzes_db \
+    RUN_DB_TESTS=1 DB_HOST=127.0.0.1 DB_PORT=55432 DB_NAME=quiz_db \
     DB_USER=quizzes_app DB_PASSWORD=... python -m pytest tests/test_database_flow.py -v
 """
 import os

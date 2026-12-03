@@ -3,7 +3,7 @@
 They are skipped by default so `pytest` still works without a database.
 Run them against a throwaway database only (see services/course-service/README.md):
 
-    RUN_DB_TESTS=1 DB_HOST=localhost DB_PORT=5432 DB_NAME=courses_db \
+    RUN_DB_TESTS=1 DB_HOST=127.0.0.1 DB_PORT=55432 DB_NAME=course_db \
     DB_USER=courses_app DB_PASSWORD=... python -m pytest tests/test_database_flow.py -v
 """
 import os
