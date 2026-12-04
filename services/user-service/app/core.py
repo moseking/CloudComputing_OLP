@@ -50,13 +50,17 @@ def current_user(credentials: Annotated[HTTPAuthorizationCredentials | None, Dep
             options={'require': ['sub', 'role', 'exp', 'iat', 'nbf', 'iss', 'aud']},
         )
         identity = UUID(claims['sub'])
+        session_id = UUID(claims['sid']) if 'sid' in claims else None
         if claims['role'] not in ('learner', 'admin'):
             raise ValueError('Invalid role')
     except (jwt.InvalidTokenError, ValueError, KeyError):
         fail(401, 'invalid_token', 'Phiên đăng nhập không hợp lệ hoặc đã hết hạn.')
     except OSError:
         fail(503, 'auth_configuration_error', 'Dịch vụ xác thực chưa sẵn sàng.')
-    return {'id': identity, 'role': claims['role']}
+    if session_id is not None:
+        from .feature_core import check_access_session
+        check_access_session(identity, session_id)
+    return {'id': identity, 'role': claims['role'], **({'session_id': session_id} if session_id else {})}
 
 
 Actor = Annotated[dict, Depends(current_user)]

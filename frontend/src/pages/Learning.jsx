@@ -1,5 +1,7 @@
+import useLessonActivity from '../hooks/useLessonActivity.js';
 import { t } from '../lib/i18n.js';
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
+import { nextTabIndex } from '../lib/tabNavigation.js';
 import {
   ArrowLeft,
   ArrowRight,
@@ -80,6 +82,7 @@ function Flashcard({ word }) {
   );
 }
 export function Lesson({ id, initialSection }) {
+  const tabRefs = useRef([]);
   const audio = useLearningAudio();
   const resource = useResource(`/api/lessons/${id}`);
   const lesson = resource.data?.lesson;
@@ -89,6 +92,7 @@ export function Lesson({ id, initialSection }) {
   const list = useResource(
     lesson ? `/api/courses/${lesson.course_id}/lessons` : null,
   );
+  const telemetryError = useLessonActivity(lesson, course.data?.course);
   const [section, setSection] = useState(
     SKILLS.some((item) => item.id === initialSection)
       ? initialSection
@@ -125,6 +129,7 @@ export function Lesson({ id, initialSection }) {
   const { previous, next } = lessonNeighbors(list.data?.items || [], id);
   return (
     <>
+      {telemetryError && <p role="status" className="mb-4 text-xs text-muted">{t('Chưa ghi nhận được hoạt động học. Nội dung bài học vẫn có thể đọc.')} {t(telemetryError)}</p>}
       <nav
         aria-label={t('Breadcrumb')}
         className="mb-5 flex flex-wrap items-center gap-1.5 text-xs text-muted"
@@ -164,7 +169,7 @@ export function Lesson({ id, initialSection }) {
         className="mb-6 grid grid-cols-2 gap-2 rounded-2xl border border-border bg-white p-2 sm:flex"
       >
         {t(
-          SKILLS.map((item) => {
+          SKILLS.map((item, index) => {
             const Icon = sectionIcons[item.id];
             return (
               <button
@@ -172,9 +177,18 @@ export function Lesson({ id, initialSection }) {
                 role="tab"
                 id={`tab-${item.id}`}
                 aria-selected={section === item.id}
-                aria-controls={`panel-${item.id}`}
+                aria-controls="lesson-content-panel"
+                tabIndex={section === item.id ? 0 : -1}
+                ref={(element) => { tabRefs.current[index] = element; }}
                 key={item.id}
                 onClick={() => setSection(item.id)}
+                onKeyDown={(event) => {
+                  const next = nextTabIndex(event.key, index, SKILLS.length);
+                  if (next === null) return;
+                  event.preventDefault();
+                  setSection(SKILLS[next].id);
+                  tabRefs.current[next]?.focus();
+                }}
                 className={cx(
                   'flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl px-3 text-sm font-semibold transition',
                   section === item.id
@@ -191,7 +205,8 @@ export function Lesson({ id, initialSection }) {
       </div>
       <Card
         role="tabpanel"
-        id={`panel-${section}`}
+        id="lesson-content-panel"
+        tabIndex={0}
         aria-labelledby={`tab-${section}`}
         className="min-h-72"
       >

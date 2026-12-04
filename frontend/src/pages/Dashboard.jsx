@@ -11,6 +11,7 @@ import {
 import { useAuth } from '../auth.jsx';
 import { api, message } from '../api/client.js';
 import Hero from '../components/Hero.jsx';
+import { RecentLessons, ActivityPanel } from './UserFeatures.jsx';
 import SkillCards from '../components/SkillCards.jsx';
 import {
   ASSETS,
@@ -26,11 +27,12 @@ import {
   useResource,
 } from '../components/UI.jsx';
 import {
+  LEVELS,
   learningSummary,
   nextUnfinishedLesson,
   selectContinueCourse,
 } from '../lib/learning.js';
-function ContinueCard({ items, loading, error }) {
+function ContinueCard({ items, loading, error, onRetry }) {
   const course = selectContinueCourse(items);
   const [lesson, setLesson] = useState(null);
   const [lessonError, setLessonError] = useState('');
@@ -59,7 +61,7 @@ function ContinueCard({ items, loading, error }) {
     return () => controller.abort();
   }, [course?.course_id, course?.completed_lessons]);
   if (loading) return <Loading />;
-  if (error) return <ErrorBox>{t(error)}</ErrorBox>;
+  if (error) return <ErrorBox onRetry={onRetry}>{t(error)}</ErrorBox>;
   if (!course)
     return (
       <Empty title={t('Hành trình của bạn bắt đầu ở đây')} compact>
@@ -259,6 +261,8 @@ export default function Dashboard() {
               : '#/courses'
           }
         />
+        <RecentLessons compact />
+        <ActivityPanel compact />
         <section>
           <div className="mb-4 flex items-center justify-between">
             <h2 className="text-lg font-bold">{t('Continue Learning')}</h2>
@@ -273,6 +277,7 @@ export default function Dashboard() {
             items={enrolled.data?.items}
             loading={enrolled.loading}
             error={enrolled.error}
+            onRetry={enrolled.reload}
           />
         </section>
         <section>
@@ -313,6 +318,20 @@ export default function Dashboard() {
         </section>
       </div>
       <aside className="grid min-w-0 grid-cols-1 content-start gap-5 sm:grid-cols-2 xl:grid-cols-1">
+        <Card>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h2 className="text-base font-bold">{t('Hồ sơ học tập')}</h2>
+            <a href="#/profile" className="text-xs font-semibold text-primary-hover">{t('Cập nhật hồ sơ')}</a>
+          </div>
+          <dl className="mt-4 space-y-4 text-sm">
+            <div><dt className="text-xs text-muted">{t('Trình độ tự đánh giá')}</dt>
+              <dd className="mt-1 font-semibold">{user.self_assessed_level ? `${user.self_assessed_level} — ${t(LEVELS.find(item => item.code === user.self_assessed_level)?.name || user.self_assessed_level)}` : t('Chưa xác định')}</dd>
+            </div>
+            <div><dt className="text-xs text-muted">{t('Ngôn ngữ quan tâm')}</dt>
+              <dd className="mt-2 flex flex-wrap gap-2">{user.language_preferences.length ? user.language_preferences.map(item => <Badge key={item.language_code}>{item.language_code} · {item.level}</Badge>) : <span className="text-xs text-muted">{t('Thêm ngôn ngữ và trình độ trong hồ sơ để đặt mục tiêu học.')}</span>}</dd>
+            </div>
+          </dl>
+        </Card>
         <Journey
           summary={summary}
           loading={enrolled.loading}
@@ -324,7 +343,7 @@ export default function Dashboard() {
             <Trophy size={19} className="text-orange" />
           </div>
           {t(results.loading && <Loading />)}
-          <ErrorBox>{t(results.error)}</ErrorBox>
+          <ErrorBox onRetry={results.reload}>{t(results.error)}</ErrorBox>
           {t(
             results.data?.items.length === 0 ? (
               <div className="py-6 text-center">

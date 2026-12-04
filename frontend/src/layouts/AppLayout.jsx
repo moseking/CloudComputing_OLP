@@ -1,5 +1,7 @@
 import LanguageSelect from '../components/LanguageSelect.jsx';
+import { NotificationBell } from '../pages/UserFeatures.jsx';
 import { t } from '../lib/i18n.js';
+import { brandAccessibleName, accountAccessibleName } from '../lib/accessibility.js';
 import React, { useState } from 'react';
 import {
   ArrowRight,
@@ -91,7 +93,7 @@ export function Brand({ dark = false, collapsed = false }) {
   return (
     <a
       href="#/"
-      aria-label={t('OELP Home')}
+      aria-label={brandAccessibleName(collapsed)}
       className={cx(
         'flex items-center gap-2.5',
         dark ? 'text-white' : 'text-navy',
@@ -99,7 +101,8 @@ export function Brand({ dark = false, collapsed = false }) {
     >
       <img
         src={ASSETS.logo}
-        alt={t('Tama — linh vật OELP')}
+        alt=""
+        aria-hidden="true"
         width="72"
         height="58"
         className={cx(
@@ -112,14 +115,14 @@ export function Brand({ dark = false, collapsed = false }) {
           <span>
             <strong className="block text-[29px] font-bold leading-none tracking-wide">
               {t('OELP')}
-            </strong>
+            </strong>{' '}
             <span
               className={cx(
                 'mt-1.5 block text-[10px] leading-snug tracking-wide',
                 dark ? 'text-slate-200' : 'text-muted',
               )}
             >
-              {t('Online English')}
+              {t('Online English')}{' '}
               <br />
               {t('Learning Platform')}
             </span>
@@ -183,6 +186,7 @@ function Sidebar({ route, user, collapsed, onCollapse, onClose, onPlus }) {
           )),
         )}
         <div className="my-4 border-t border-white/10" />
+        {[['/recent-lessons','Bài học gần đây'],['/activity','Hoạt động học tập'],['/leaderboard','Bảng hoạt động cộng đồng'],['/notifications','Thông báo'],['/sessions','Phiên đăng nhập']].map(([href,label]) => <a key={href} href={`#${href}`} onClick={onClose} aria-current={route.path===href?'page':undefined} title={t(label)} className={cx('flex min-h-11 items-center gap-3 rounded-xl px-3.5 text-[13px] transition hover:bg-white/8',route.path===href?'bg-orange text-white':'text-slate-200',collapsed&&'justify-center px-0')}><BookOpen size={20}/><span className={collapsed?'sr-only':''}>{t(label)}</span></a>)}
         <a
           href="#/payments"
           onClick={onClose}
@@ -247,7 +251,7 @@ function Sidebar({ route, user, collapsed, onCollapse, onClose, onPlus }) {
         )}
       >
         <a href="#/profile" onClick={onClose}>
-          <Avatar name={user.display_name} />
+          <Avatar src={user.avatar_url} name={user.display_name} />
         </a>
         {t(
           !collapsed && (
@@ -320,7 +324,7 @@ export default function AppLayout({ children, route }) {
           user={user}
           collapsed={collapsed}
           onCollapse={() => setCollapsed((value) => !value)}
-          onPlus={() => setModal('plus')}
+          onPlus={() => navigate('/plus')}
         />
       </aside>
       <Modal
@@ -335,7 +339,7 @@ export default function AppLayout({ children, route }) {
           onClose={() => setDrawer(false)}
           onPlus={() => {
             setDrawer(false);
-            setModal('plus');
+            navigate('/plus');
           }}
         />
       </Modal>
@@ -381,19 +385,13 @@ export default function AppLayout({ children, route }) {
               {t('My learning space')}
             </span>
             <LanguageSelect />
+            <NotificationBell />
             <button
-              aria-label={t('Thông báo')}
-              onClick={() => setModal('notifications')}
-              className="rounded-xl p-2 text-navy hover:bg-white"
-            >
-              <Bell size={22} strokeWidth={1.8} />
-            </button>
-            <button
-              aria-label={t('Mở menu tài khoản')}
+              aria-label={accountAccessibleName(user.display_name)}
               onClick={() => setModal('account')}
               className="flex items-center gap-1 rounded-full"
             >
-              <Avatar name={user.display_name} className="size-9" />
+              <Avatar src={user.avatar_url} name={user.display_name} className="size-9" />
               <ChevronDown size={15} className="hidden sm:block" />
             </button>
           </div>
@@ -445,7 +443,7 @@ export default function AppLayout({ children, route }) {
           ) : (
             <div className="space-y-4">
               <div className="flex items-center gap-3">
-                <Avatar name={user.display_name} />
+                <Avatar src={user.avatar_url} name={user.display_name} />
                 <div className="min-w-0">
                   <p className="break-words font-semibold">
                     {t(user.display_name)}

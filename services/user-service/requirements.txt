@@ -5,3 +5,5 @@ psycopg[binary]==3.3.7
 PyJWT[crypto]==2.15.1
 httpx==0.28.1
 argon2-cffi==25.1.0
+Pillow==13.0.0
+tzdata==2026.6

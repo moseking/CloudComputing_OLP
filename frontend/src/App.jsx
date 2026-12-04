@@ -1,10 +1,13 @@
 import { t, useLanguage } from './lib/i18n.js';
 import React from 'react';
 import { AuthProvider, useAuth } from './auth.jsx';
+import { message } from './api/client.js';
 import {
   AccessDenied,
   Button,
   Empty,
+  ErrorBox,
+  PageTitle,
   Loading,
   SignInRequired,
 } from './components/UI.jsx';
@@ -19,8 +22,10 @@ import Library from './pages/Library.jsx';
 import ProgressPage from './pages/Progress.jsx';
 import Payments from './pages/Payments.jsx';
 import Admin from './pages/Admin.jsx';
+import { RecentLessons, ActivityPanel, Leaderboard, Notifications, Sessions, Plus } from './pages/UserFeatures.jsx';
+import UserSecurity from './pages/UserSecurity.jsx';
 function Shell() {
-  const { user, loading } = useAuth();
+  const { user, loading, sessionNotice, bootstrapError, retryBootstrap, logout } = useAuth();
   const route = useHashRoute();
   const { path, query } = route;
   const course = path.match(/^\/courses\/(\d+)$/);
@@ -28,7 +33,7 @@ function Shell() {
   const quiz = path.match(/^\/quizzes\/(\d+)$/);
   const protectedRoute =
     [
-      '/profile',
+      '/profile', '/recent-lessons', '/activity', '/leaderboard', '/notifications', '/sessions', '/change-email',
       '/my-learning',
       '/results',
       '/payments',
@@ -46,7 +51,21 @@ function Shell() {
         <Loading />
       </div>
     );
-  if (protectedRoute && !user) page = <SignInRequired />;
+  if (bootstrapError)
+    return (
+      <PublicLayout location={route.location}>
+        <div className="mx-auto max-w-xl py-8">
+          <PageTitle title={t('Không thể xác minh phiên đăng nhập')}>
+            {t('Phiên đăng nhập vẫn được giữ. Thử lại khi có kết nối.')}
+          </PageTitle>
+          <ErrorBox onRetry={retryBootstrap}>{t(message(bootstrapError))}</ErrorBox>
+          <Button type="button" variant="ghost" className="mt-4" onClick={logout}>
+            {t('Đăng xuất')}
+          </Button>
+        </div>
+      </PublicLayout>
+    );
+  if (protectedRoute && !user) page = <SignInRequired returnTo={route.location} sessionNotice={sessionNotice} />;
   else if (path === '/') page = user ? <Dashboard /> : <Home />;
   else if (path === '/courses')
     page = (
@@ -65,8 +84,15 @@ function Shell() {
         {t('Tiếp tục hành trình học của bạn.')}
       </Empty>
     ) : (
-      <AccountForm register={path === '/register'} />
+      <AccountForm key={path} register={path === '/register'} returnTo={query.get('returnTo')} />
     );
+  else if (path === '/recent-lessons') page = <RecentLessons />;
+  else if (path === '/activity') page = <ActivityPanel />;
+  else if (path === '/leaderboard') page = <Leaderboard />;
+  else if (path === '/notifications') page = <Notifications />;
+  else if (path === '/sessions') page = <Sessions />;
+  else if (path === '/plus') page = <Plus />;
+  else if (['/forgot-password','/reset-password','/verify-email','/change-email'].includes(path)) page = <UserSecurity key={path} mode={{'/forgot-password':'forgot','/reset-password':'reset','/verify-email':'verify','/change-email':'email'}[path]} token={query.get('token')} />;
   else if (path === '/profile') page = <Profile />;
   else if (path === '/my-learning') page = <MyLearning />;
   else if (path === '/learn') page = <Library section={query.get('section')} />;
@@ -89,6 +115,7 @@ function Shell() {
         {t('Đường dẫn này chưa có trên OELP.')}
       </Empty>
     );
+  if (['/forgot-password','/reset-password','/verify-email'].includes(path)) return <PublicLayout location={route.location}>{page}</PublicLayout>;
   return user ? (
     <AppLayout route={route}>{t(page)}</AppLayout>
   ) : (

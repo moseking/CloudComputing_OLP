@@ -2,7 +2,8 @@
 from uuid import uuid4
 from typing import Annotated
 
-from fastapi import Body
+from fastapi import Body, Request, Response
+from . import feature_core as features, user_sessions, user_activity, user_recovery, user_resources
 from psycopg.errors import UniqueViolation
 from pydantic import Field, SecretStr, StringConstraints, field_validator
 
@@ -12,6 +13,21 @@ from .security import dummy_hash, hasher, issue_token, verify_password
 from .seed import seed
 
 app = create_app('user-service', seed)
+for router in (user_sessions.router, user_activity.router, user_recovery.router, user_resources.router):
+    app.include_router(router)
+from fastapi.middleware.cors import CORSMiddleware
+origins = features.setting('allowed_origins', [])
+if isinstance(origins, str): origins = [item.strip() for item in origins.split(',') if item.strip()]
+if origins:
+    app.add_middleware(CORSMiddleware, allow_origins=origins, allow_credentials=True, allow_methods=['GET','POST','PUT','PATCH','DELETE'], allow_headers=['Authorization','Content-Type','X-CSRF-Token'])
+@app.middleware('http')
+async def private_user_responses(request: Request, call_next):
+    response = await call_next(request)
+    if request.url.path.startswith('/api/users'):
+        response.headers['Cache-Control'] = 'no-store'
+        response.headers['X-Content-Type-Options'] = 'nosniff'
+    return response
+
 Email = Annotated[str, StringConstraints(strip_whitespace=True, to_lower=True, min_length=3,
                                         max_length=254, pattern=r'^[^\s@]+@[^\s@]+\.[^\s@]+$')]
 
@@ -48,17 +64,21 @@ class ProfileRequest(InputModel):
 
 def profile(identity):
     with connect() as db:
-        row = db.execute('''SELECT u.id,u.email,u.role,u.created_at,p.display_name,p.bio,p.self_assessed_level
-                            FROM users u JOIN user_profiles p ON p.user_id=u.id WHERE u.id=%s''', (identity,)).fetchone()
+        row = db.execute('''SELECT u.id,u.email,u.role,u.created_at,p.display_name,p.bio,p.self_assessed_level,a.id AS avatar_id
+                            FROM users u JOIN user_profiles p ON p.user_id=u.id LEFT JOIN user_avatars a ON a.user_id=u.id WHERE u.id=%s''', (identity,)).fetchone()
         if not row:
             fail(401, 'user_not_found', 'Tài khoản không còn tồn tại.')
         row['language_preferences'] = db.execute(
             'SELECT language_code,level FROM user_language_preferences WHERE user_id=%s ORDER BY language_code', (identity,)).fetchall()
+    avatar = row.pop('avatar_id')
+    row['avatar_url'] = f'/api/users/avatars/{avatar}' if avatar else None
     return row
 
 
 @app.post('/api/users/register', status_code=201)
-def register(body: RegisterRequest):
+def register(body: RegisterRequest, request: Request):
+    features.same_origin(request)
+    features.throttle("register:" + features.client_key(request), 30, 600)
     identity = uuid4()
     try:
         with connect() as db:
@@ -71,7 +91,10 @@ def register(body: RegisterRequest):
 
 
 @app.post('/api/users/login')
-def login(body: LoginRequest):
+def login(body: LoginRequest, request: Request, response: Response):
+    features.same_origin(request)
+    features.throttle("login-ip:" + features.client_key(request), 100, 300)
+    features.throttle("login-email:" + body.email, 30, 300)
     with connect() as db:
         row = db.execute('SELECT id,role,password_hash FROM users WHERE email=%s', (body.email,)).fetchone()
         valid = verify_password(row['password_hash'] if row else dummy_hash, body.password.get_secret_value())
@@ -79,7 +102,7 @@ def login(body: LoginRequest):
             fail(401, 'invalid_credentials', 'Email hoặc mật khẩu chưa đúng.')
         if hasher.check_needs_rehash(row['password_hash']):
             db.execute('UPDATE users SET password_hash=%s WHERE id=%s', (hasher.hash(body.password.get_secret_value()),row['id']))
-    token, lifetime = issue_token(row)
+    token, lifetime = user_sessions.create_session(row, request, response)
     return {'access_token': token, 'token_type': 'bearer', 'expires_in': lifetime, 'user': profile(row['id'])}
 
 

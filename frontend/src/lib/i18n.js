@@ -87,6 +87,17 @@ export function t(value, params = {}) {
 }
 
 const englishErrors = {
+  invalid_refresh: 'Your session is no longer valid. Please sign in again.',
+  csrf_failed: 'The request could not be verified. Please reload the page.',
+  rate_limited: 'Too many requests. Please try again later.',
+  email_not_configured: 'Email delivery is not configured.',
+  invalid_action_token: 'This link is invalid or has expired.',
+  invalid_avatar: 'Please choose a valid JPEG, PNG or WebP image.',
+  avatar_too_large: 'Images must be no larger than 2 MB.',
+  learning_session_closed: 'This learning session has ended.',
+  learning_session_expired: 'This learning session has expired. Please start a new one.',
+  heartbeat_too_fast: 'Please wait before sending another heartbeat.',
+
   authentication_required: 'Please sign in.',
   invalid_token:
     'Your session is invalid or has expired. Please sign in again.',

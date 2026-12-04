@@ -2194,5 +2194,621 @@
   "Mã: {0}": {
     "vi": "Mã: {0}",
     "en": "ID: {0}"
+  },
+  "Không thể xác minh phiên đăng nhập": {
+    "vi": "Không thể xác minh phiên đăng nhập",
+    "en": "Unable to verify your session"
+  },
+  "Phiên đăng nhập vẫn được giữ. Thử lại khi có kết nối.": {
+    "vi": "Phiên đăng nhập vẫn được giữ. Thử lại khi có kết nối.",
+    "en": "Your session has been kept. Try again when the connection is available."
+  },
+  "Hiện mật khẩu": {
+    "vi": "Hiện mật khẩu",
+    "en": "Show password"
+  },
+  "Ẩn mật khẩu": {
+    "vi": "Ẩn mật khẩu",
+    "en": "Hide password"
+  },
+  "Hiện mật khẩu xác nhận": {
+    "vi": "Hiện mật khẩu xác nhận",
+    "en": "Show confirmation password"
+  },
+  "Ẩn mật khẩu xác nhận": {
+    "vi": "Ẩn mật khẩu xác nhận",
+    "en": "Hide confirmation password"
+  },
+  "Phiên đăng nhập không còn hợp lệ. Vui lòng đăng nhập lại.": {
+    "vi": "Phiên đăng nhập không còn hợp lệ. Vui lòng đăng nhập lại.",
+    "en": "Your session is no longer valid. Please sign in again."
+  },
+  "Tên không được chỉ chứa khoảng trắng.": {
+    "vi": "Tên không được chỉ chứa khoảng trắng.",
+    "en": "Your name cannot contain only spaces."
+  },
+  "Đang tải danh mục ngôn ngữ": {
+    "vi": "Đang tải danh mục ngôn ngữ",
+    "en": "Loading the language catalog"
+  },
+  "Bạn có thay đổi chưa lưu.": {
+    "vi": "Bạn có thay đổi chưa lưu.",
+    "en": "You have unsaved changes."
+  },
+  "Hồ sơ đã đồng bộ.": {
+    "vi": "Hồ sơ đã đồng bộ.",
+    "en": "Your profile is up to date."
+  },
+  "Hủy thay đổi": {
+    "vi": "Hủy thay đổi",
+    "en": "Cancel changes"
+  },
+  "Rời trang khi chưa lưu?": {
+    "vi": "Rời trang khi chưa lưu?",
+    "en": "Leave without saving?"
+  },
+  "Các thay đổi chưa lưu sẽ bị bỏ. Bạn có muốn tiếp tục?": {
+    "vi": "Các thay đổi chưa lưu sẽ bị bỏ. Bạn có muốn tiếp tục?",
+    "en": "Your unsaved changes will be discarded. Do you want to continue?"
+  },
+  "Ở lại chỉnh sửa": {
+    "vi": "Ở lại chỉnh sửa",
+    "en": "Keep editing"
+  },
+  "Bỏ thay đổi và rời trang": {
+    "vi": "Bỏ thay đổi và rời trang",
+    "en": "Discard changes and leave"
+  },
+  "Hồ sơ học tập": {
+    "vi": "Hồ sơ học tập",
+    "en": "Learning profile"
+  },
+  "Cập nhật hồ sơ": {
+    "vi": "Cập nhật hồ sơ",
+    "en": "Update profile"
+  },
+  "Thêm ngôn ngữ và trình độ trong hồ sơ để đặt mục tiêu học.": {
+    "vi": "Thêm ngôn ngữ và trình độ trong hồ sơ để đặt mục tiêu học.",
+    "en": "Add a language and level to your profile to set a learning goal."
+  },
+  "Bài học gần đây": {
+    "vi": "Bài học gần đây",
+    "en": "Recently accessed lessons"
+  },
+  "Bạn đã xem hết thông báo": {
+    "vi": "Bạn đã xem hết thông báo",
+    "en": "You're all caught up"
+  },
+  "Bảng hoạt động cộng đồng": {
+    "vi": "Bảng hoạt động cộng đồng",
+    "en": "Community activity leaderboard"
+  },
+  "Cho phép hiển thị tên và ảnh đại diện công khai trên bảng hoạt động.": {
+    "vi": "Cho phép hiển thị tên và ảnh đại diện công khai trên bảng hoạt động.",
+    "en": "Allow my name and avatar to appear publicly on the activity leaderboard."
+  },
+  "Chuỗi ngày dài nhất": {
+    "vi": "Chuỗi ngày dài nhất",
+    "en": "Longest streak"
+  },
+  "Chuỗi ngày hiện tại": {
+    "vi": "Chuỗi ngày hiện tại",
+    "en": "Current streak"
+  },
+  "Chưa có bài học gần đây": {
+    "vi": "Chưa có bài học gần đây",
+    "en": "No recent lessons yet"
+  },
+  "Chưa có chính sách này. Quyền học hiện tại vẫn theo API khóa học và thanh toán hiện có.": {
+    "vi": "Chưa có chính sách này. Quyền học hiện tại vẫn theo API khóa học và thanh toán hiện có.",
+    "en": "This policy has not been defined. Existing course and payment permissions still apply."
+  },
+  "Chưa có hoạt động công khai": {
+    "vi": "Chưa có hoạt động công khai",
+    "en": "No public activity yet"
+  },
+  "Chưa có ảnh đại diện.": {
+    "vi": "Chưa có ảnh đại diện.",
+    "en": "No avatar yet."
+  },
+  "Chưa đọc": {
+    "vi": "Chưa đọc",
+    "en": "Unread"
+  },
+  "Chỉ chấp nhận ảnh JPEG, PNG hoặc WebP hợp lệ.": {
+    "vi": "Chỉ chấp nhận ảnh JPEG, PNG hoặc WebP hợp lệ.",
+    "en": "Please choose a valid JPEG, PNG or WebP image."
+  },
+  "Chỉ người đồng ý công khai và có thời gian học hợp lệ mới xuất hiện tại đây.": {
+    "vi": "Chỉ người đồng ý công khai và có thời gian học hợp lệ mới xuất hiện tại đây.",
+    "en": "Only people who opt in and have valid learning activity appear here."
+  },
+  "Chọn ảnh JPEG, PNG hoặc WebP (tối đa 2 MB)": {
+    "vi": "Chọn ảnh JPEG, PNG hoặc WebP (tối đa 2 MB)",
+    "en": "Choose JPEG, PNG or WebP (up to 2 MB)"
+  },
+  "Các sự kiện tài khoản và bảo mật sẽ xuất hiện tại đây.": {
+    "vi": "Các sự kiện tài khoản và bảo mật sẽ xuất hiện tại đây.",
+    "en": "Your account and security events will appear here."
+  },
+  "Câu hỏi thường gặp": {
+    "vi": "Câu hỏi thường gặp",
+    "en": "Frequently asked questions"
+  },
+  "Có bị thu phí khi bấm nâng cấp không?": {
+    "vi": "Có bị thu phí khi bấm nâng cấp không?",
+    "en": "Will clicking Upgrade charge me?"
+  },
+  "Có. Các chức năng tài khoản mới không yêu cầu đăng ký Plus.": {
+    "vi": "Có. Các chức năng tài khoản mới không yêu cầu đăng ký Plus.",
+    "en": "Yes. The new account features do not require a Plus subscription."
+  },
+  "Cảnh báo bảo mật": {
+    "vi": "Cảnh báo bảo mật",
+    "en": "Security alert"
+  },
+  "Cấu hình email chưa an toàn.": {
+    "vi": "Cấu hình email chưa an toàn.",
+    "en": "Email configuration is not secure."
+  },
+  "Cần cải thiện": {
+    "vi": "Cần cải thiện",
+    "en": "Needs improvement"
+  },
+  "Dùng liên kết trong email để bảo vệ tài khoản của bạn.": {
+    "vi": "Dùng liên kết trong email để bảo vệ tài khoản của bạn.",
+    "en": "Use the link in your email to protect your account."
+  },
+  "Dùng ít nhất 8 ký tự; mật khẩu dài và đa dạng ký tự sẽ khó đoán hơn.": {
+    "vi": "Dùng ít nhất 8 ký tự; mật khẩu dài và đa dạng ký tự sẽ khó đoán hơn.",
+    "en": "Use at least 8 characters. Longer passwords with varied characters are harder to guess."
+  },
+  "Dịch vụ email chưa được cấu hình.": {
+    "vi": "Dịch vụ email chưa được cấu hình.",
+    "en": "Email delivery is not configured."
+  },
+  "Email hiện tại chỉ thay đổi sau khi xác minh địa chỉ mới. Bạn cần nhập mật khẩu để xác nhận yêu cầu.": {
+    "vi": "Email hiện tại chỉ thay đổi sau khi xác minh địa chỉ mới. Bạn cần nhập mật khẩu để xác nhận yêu cầu.",
+    "en": "Your current email changes only after verification of the new address. Enter your password to confirm the request."
+  },
+  "Email mới": {
+    "vi": "Email mới",
+    "en": "New email"
+  },
+  "Email đã được xác minh": {
+    "vi": "Email đã được xác minh",
+    "en": "Email verified"
+  },
+  "Email đã được xác minh. Vui lòng đăng nhập lại bằng email mới.": {
+    "vi": "Email đã được xác minh. Vui lòng đăng nhập lại bằng email mới.",
+    "en": "Email verified. Please sign in again with your new email."
+  },
+  "Email đăng nhập của bạn đã được cập nhật. Các phiên đăng nhập đã được thu hồi.": {
+    "vi": "Email đăng nhập của bạn đã được cập nhật. Các phiên đăng nhập đã được thu hồi.",
+    "en": "Your sign-in email was updated. Your sessions have been revoked."
+  },
+  "Giới hạn không hợp lệ.": {
+    "vi": "Giới hạn không hợp lệ.",
+    "en": "Invalid page limit."
+  },
+  "Gửi hướng dẫn xác minh": {
+    "vi": "Gửi hướng dẫn xác minh",
+    "en": "Send verification instructions"
+  },
+  "Hoạt động 7 ngày": {
+    "vi": "Hoạt động 7 ngày",
+    "en": "7-day activity"
+  },
+  "Hoạt động gần nhất": {
+    "vi": "Hoạt động gần nhất",
+    "en": "Last active"
+  },
+  "Hoạt động học tập": {
+    "vi": "Hoạt động học tập",
+    "en": "Learning activity"
+  },
+  "Hết hạn": {
+    "vi": "Hết hạn",
+    "en": "Expires"
+  },
+  "Hồ sơ, ảnh đại diện và bảo mật tài khoản": {
+    "vi": "Hồ sơ, ảnh đại diện và bảo mật tài khoản",
+    "en": "Profile, avatar and account security"
+  },
+  "Hộp thông báo": {
+    "vi": "Hộp thông báo",
+    "en": "Notification inbox"
+  },
+  "Hủy ảnh xem trước": {
+    "vi": "Hủy ảnh xem trước",
+    "en": "Cancel preview"
+  },
+  "Khi chưa có ảnh đại diện, tài khoản hiển thị chữ cái từ tên của bạn.": {
+    "vi": "Khi chưa có ảnh đại diện, tài khoản hiển thị chữ cái từ tên của bạn.",
+    "en": "Your initials are shown when you have no avatar."
+  },
+  "Khoảng thời gian": {
+    "vi": "Khoảng thời gian",
+    "en": "Time period"
+  },
+  "Không thể tối ưu ảnh. Vui lòng chọn ảnh nhỏ hơn.": {
+    "vi": "Không thể tối ưu ảnh. Vui lòng chọn ảnh nhỏ hơn.",
+    "en": "Unable to optimize this image. Please choose a smaller one."
+  },
+  "Không thể đọc ảnh. Vui lòng chọn ảnh khác.": {
+    "vi": "Không thể đọc ảnh. Vui lòng chọn ảnh khác.",
+    "en": "Unable to read this image. Please choose another one."
+  },
+  "Không tìm thấy phiên học.": {
+    "vi": "Không tìm thấy phiên học.",
+    "en": "Learning session not found."
+  },
+  "Không tìm thấy phiên đăng nhập.": {
+    "vi": "Không tìm thấy phiên đăng nhập.",
+    "en": "Sign-in session not found."
+  },
+  "Không tìm thấy thông báo.": {
+    "vi": "Không tìm thấy thông báo.",
+    "en": "Notification not found."
+  },
+  "Không. Trang này chưa tạo giao dịch và không tự xác nhận thanh toán.": {
+    "vi": "Không. Trang này chưa tạo giao dịch và không tự xác nhận thanh toán.",
+    "en": "No. This page does not create transactions or confirm payments."
+  },
+  "Kích thước ảnh quá lớn.": {
+    "vi": "Kích thước ảnh quá lớn.",
+    "en": "The image dimensions are too large."
+  },
+  "Liên kết không hợp lệ hoặc đã hết hạn.": {
+    "vi": "Liên kết không hợp lệ hoặc đã hết hạn.",
+    "en": "This link is invalid or has expired."
+  },
+  "Lưu mật khẩu mới": {
+    "vi": "Lưu mật khẩu mới",
+    "en": "Save new password"
+  },
+  "Lưu ảnh đại diện": {
+    "vi": "Lưu ảnh đại diện",
+    "en": "Save avatar"
+  },
+  "Lịch sử bài học và hoạt động học tập": {
+    "vi": "Lịch sử bài học và hoạt động học tập",
+    "en": "Lesson history and learning activity"
+  },
+  "Lịch sử truy cập được lưu trong tài khoản của bạn.": {
+    "vi": "Lịch sử truy cập được lưu trong tài khoản của bạn.",
+    "en": "Your access history is saved to your account."
+  },
+  "Mạnh": {
+    "vi": "Mạnh",
+    "en": "Strong"
+  },
+  "Mật khẩu của bạn đã được đổi. Các phiên đăng nhập đã được thu hồi.": {
+    "vi": "Mật khẩu của bạn đã được đổi. Các phiên đăng nhập đã được thu hồi.",
+    "en": "Your password was changed. Your sessions have been revoked."
+  },
+  "Mật khẩu hiện tại": {
+    "vi": "Mật khẩu hiện tại",
+    "en": "Current password"
+  },
+  "Mật khẩu đã được đổi": {
+    "vi": "Mật khẩu đã được đổi",
+    "en": "Password changed"
+  },
+  "Mật khẩu đã được đổi. Vui lòng đăng nhập lại.": {
+    "vi": "Mật khẩu đã được đổi. Vui lòng đăng nhập lại.",
+    "en": "Your password was changed. Please sign in again."
+  },
+  "Mỗi ngày đạt ít nhất 5 phút hoạt động được tính vào streak. Múi giờ: Việt Nam (UTC+7).": {
+    "vi": "Mỗi ngày đạt ít nhất 5 phút hoạt động được tính vào streak. Múi giờ: Việt Nam (UTC+7).",
+    "en": "A day counts toward your streak after 5 minutes of activity. Time zone: Vietnam (UTC+7)."
+  },
+  "Một hành trình học, nhiều cơ hội hơn": {
+    "vi": "Một hành trình học, nhiều cơ hội hơn",
+    "en": "One learning journey, more possibilities"
+  },
+  "Một phiên đăng nhập của bạn đã được thu hồi.": {
+    "vi": "Một phiên đăng nhập của bạn đã được thu hồi.",
+    "en": "One of your sign-in sessions was revoked."
+  },
+  "Một yêu cầu đổi email đang chờ xác minh. Email hiện tại chưa thay đổi.": {
+    "vi": "Một yêu cầu đổi email đang chờ xác minh. Email hiện tại chưa thay đổi.",
+    "en": "An email change is awaiting verification. Your current email has not changed."
+  },
+  "Mở một bài học để lưu lịch sử truy cập của bạn.": {
+    "vi": "Mở một bài học để lưu lịch sử truy cập của bạn.",
+    "en": "Open a lesson to save it to your recent history."
+  },
+  "Nhịp ghi nhận quá nhanh.": {
+    "vi": "Nhịp ghi nhận quá nhanh.",
+    "en": "Please wait before sending another heartbeat."
+  },
+  "Nhịp học của bạn": {
+    "vi": "Nhịp học của bạn",
+    "en": "Your learning rhythm"
+  },
+  "Nâng cấp chưa khả dụng": {
+    "vi": "Nâng cấp chưa khả dụng",
+    "en": "Upgrade is not available yet"
+  },
+  "Nếu thông tin phù hợp, hướng dẫn xác minh sẽ được gửi qua email.": {
+    "vi": "Nếu thông tin phù hợp, hướng dẫn xác minh sẽ được gửi qua email.",
+    "en": "If the details match, verification instructions will be sent by email."
+  },
+  "Phiên hiện tại": {
+    "vi": "Phiên hiện tại",
+    "en": "Current session"
+  },
+  "Phiên học đã hết hạn. Hãy bắt đầu phiên mới.": {
+    "vi": "Phiên học đã hết hạn. Hãy bắt đầu phiên mới.",
+    "en": "This learning session has expired. Please start a new one."
+  },
+  "Phiên học đã kết thúc.": {
+    "vi": "Phiên học đã kết thúc.",
+    "en": "This learning session has ended."
+  },
+  "Phiên đã được thu hồi": {
+    "vi": "Phiên đã được thu hồi",
+    "en": "Session revoked"
+  },
+  "Phiên đăng nhập": {
+    "vi": "Phiên đăng nhập",
+    "en": "Sign-in sessions"
+  },
+  "Phiên đăng nhập không còn hợp lệ.": {
+    "vi": "Phiên đăng nhập không còn hợp lệ.",
+    "en": "Your session is no longer valid."
+  },
+  "Phát hiện refresh token được sử dụng lại. Phiên liên quan đã bị thu hồi.": {
+    "vi": "Phát hiện refresh token được sử dụng lại. Phiên liên quan đã bị thu hồi.",
+    "en": "A refresh token was reused. The related session was revoked."
+  },
+  "Phù hợp": {
+    "vi": "Phù hợp",
+    "en": "Fair"
+  },
+  "Phút hôm nay": {
+    "vi": "Phút hôm nay",
+    "en": "Minutes today"
+  },
+  "Phút tuần này": {
+    "vi": "Phút tuần này",
+    "en": "Minutes this week"
+  },
+  "Plus có mở khóa tất cả khóa học không?": {
+    "vi": "Plus có mở khóa tất cả khóa học không?",
+    "en": "Does Plus unlock every course?"
+  },
+  "Quay lại đăng nhập": {
+    "vi": "Quay lại đăng nhập",
+    "en": "Back to sign in"
+  },
+  "Quyền lợi bổ sung và mức giá sẽ được công bố sau khi nhóm thống nhất. Chưa có quyền lợi trả phí nào được kích hoạt qua trang này.": {
+    "vi": "Quyền lợi bổ sung và mức giá sẽ được công bố sau khi nhóm thống nhất. Chưa có quyền lợi trả phí nào được kích hoạt qua trang này.",
+    "en": "Additional benefits and pricing will be announced after the team agrees on them. This page does not activate paid benefits."
+  },
+  "Quên mật khẩu": {
+    "vi": "Quên mật khẩu",
+    "en": "Forgot password"
+  },
+  "Quản lý thiết bị và thu hồi quyền làm mới phiên. Access token ở service khác có thể còn hiệu lực đến khi hết hạn.": {
+    "vi": "Quản lý thiết bị và thu hồi quyền làm mới phiên. Access token ở service khác có thể còn hiệu lực đến khi hết hạn.",
+    "en": "Manage devices and revoke session renewal. Access tokens at other services may remain valid until they expire."
+  },
+  "Thu hồi phiên": {
+    "vi": "Thu hồi phiên",
+    "en": "Revoke session"
+  },
+  "Tháng này": {
+    "vi": "Tháng này",
+    "en": "This month"
+  },
+  "Thông báo tài khoản và bảng hoạt động tự nguyện": {
+    "vi": "Thông báo tài khoản và bảng hoạt động tự nguyện",
+    "en": "Account notifications and opt-in community activity"
+  },
+  "Thông tin gói Plus và trạng thái tài khoản minh bạch. Thanh toán thuê bao chưa được tích hợp.": {
+    "vi": "Thông tin gói Plus và trạng thái tài khoản minh bạch. Thanh toán thuê bao chưa được tích hợp.",
+    "en": "Clear plan information and account status. Subscription payments are not integrated yet."
+  },
+  "Thông tin tài khoản của bạn, không có thông báo thanh toán hoặc khóa học giả.": {
+    "vi": "Theo dõi cập nhật hồ sơ và bảo mật tài khoản tại một nơi.",
+    "en": "Profile updates and account security, in one place."
+  },
+  "Thời gian được ước tính từ hoạt động trình duyệt, không đo mức độ tập trung hay năng lực tiếng Anh.": {
+    "vi": "Thời gian được ước tính từ hoạt động trình duyệt, không đo mức độ tập trung hay năng lực tiếng Anh.",
+    "en": "Time is estimated from browser activity. It does not measure attention or English proficiency."
+  },
+  "Trang trước": {
+    "vi": "Trang trước",
+    "en": "Previous page"
+  },
+  "Truy cập khóa học theo quyền học hiện có": {
+    "vi": "Truy cập khóa học theo quyền học hiện có",
+    "en": "Course access follows your existing permissions"
+  },
+  "Trạng thái gói": {
+    "vi": "Trạng thái gói",
+    "en": "Plan status"
+  },
+  "Tuần này": {
+    "vi": "Tuần này",
+    "en": "This week"
+  },
+  "Tài khoản đang hiển thị chữ cái từ tên của bạn.": {
+    "vi": "Tài khoản đang hiển thị chữ cái từ tên của bạn.",
+    "en": "Your account is showing your initials."
+  },
+  "Tôi có thể dùng các chức năng tài khoản miễn phí không?": {
+    "vi": "Tôi có thể dùng các chức năng tài khoản miễn phí không?",
+    "en": "Can I use the account features for free?"
+  },
+  "Tất cả phiên đăng nhập đã được thu hồi.": {
+    "vi": "Tất cả phiên đăng nhập đã được thu hồi.",
+    "en": "All sign-in sessions have been revoked."
+  },
+  "Tất cả thời gian": {
+    "vi": "Tất cả thời gian",
+    "en": "All time"
+  },
+  "Vai trò được quản lý bởi hệ thống. Dùng mục Đổi email để xác minh địa chỉ mới.": {
+    "vi": "Vai trò được quản lý bởi hệ thống. Dùng mục Đổi email để xác minh địa chỉ mới.",
+    "en": "Your role is managed by the system. Use Change email to verify a new address."
+  },
+  "Xem tất cả thông báo": {
+    "vi": "Xem tất cả thông báo",
+    "en": "View all notifications"
+  },
+  "Xác minh email": {
+    "vi": "Xác minh email",
+    "en": "Verify email"
+  },
+  "Xác nhận để cập nhật email đăng nhập. Các phiên đăng nhập hiện có sẽ được thu hồi.": {
+    "vi": "Xác nhận để cập nhật email đăng nhập. Các phiên đăng nhập hiện có sẽ được thu hồi.",
+    "en": "Confirm to update your sign-in email. Existing sessions will be revoked."
+  },
+  "Xóa lịch sử: {0}": {
+    "vi": "Xóa lịch sử: {0}",
+    "en": "Remove history: {0}"
+  },
+  "Xóa thông báo": {
+    "vi": "Xóa thông báo",
+    "en": "Delete notification"
+  },
+  "Xóa ảnh đại diện": {
+    "vi": "Xóa ảnh đại diện",
+    "en": "Remove avatar"
+  },
+  "Xếp hạng theo thời gian hoạt động trình duyệt, không phải điểm thi hay năng lực tiếng Anh.": {
+    "vi": "Xếp hạng theo thời gian hoạt động trình duyệt, không phải điểm thi hay năng lực tiếng Anh.",
+    "en": "Ranked by browser activity time, not test results or English proficiency."
+  },
+  "Yêu cầu đổi email": {
+    "vi": "Yêu cầu đổi email",
+    "en": "Email change requested"
+  },
+  "{0} phút": {
+    "vi": "{0} phút",
+    "en": "{0} minutes"
+  },
+  "Đang tải ảnh đại diện": {
+    "vi": "Đang tải ảnh đại diện",
+    "en": "Uploading avatar"
+  },
+  "Đánh dấu tất cả đã đọc": {
+    "vi": "Đánh dấu tất cả đã đọc",
+    "en": "Mark all as read"
+  },
+  "Đánh dấu đã đọc": {
+    "vi": "Đánh dấu đã đọc",
+    "en": "Mark as read"
+  },
+  "Đã thu hồi": {
+    "vi": "Đã thu hồi",
+    "en": "Revoked"
+  },
+  "Đăng nhập để xem trạng thái gói": {
+    "vi": "Đăng nhập để xem trạng thái gói",
+    "en": "Sign in to see your plan"
+  },
+  "Đăng xuất tất cả thiết bị": {
+    "vi": "Đăng xuất tất cả thiết bị",
+    "en": "Sign out all devices"
+  },
+  "Đặt lại mật khẩu": {
+    "vi": "Đặt lại mật khẩu",
+    "en": "Reset password"
+  },
+  "Định dạng ảnh không hợp lệ.": {
+    "vi": "Định dạng ảnh không hợp lệ.",
+    "en": "Invalid image format."
+  },
+  "Đổi email đăng nhập": {
+    "vi": "Đổi email đăng nhập",
+    "en": "Change sign-in email"
+  },
+  "Độ mạnh mật khẩu": {
+    "vi": "Độ mạnh mật khẩu",
+    "en": "Password strength"
+  },
+  "Ảnh lớn được tối ưu trước khi tải lên. Ảnh đại diện được hiển thị công khai khi bạn tham gia bảng hoạt động.": {
+    "vi": "Ảnh lớn được tối ưu trước khi tải lên. Ảnh đại diện được hiển thị công khai khi bạn tham gia bảng hoạt động.",
+    "en": "Large images are optimized before upload. Your avatar is public if you join the activity leaderboard."
+  },
+  "Ảnh tối đa 2 MB.": {
+    "vi": "Ảnh tối đa 2 MB.",
+    "en": "Images must be no larger than 2 MB."
+  },
+  "Ảnh đại diện": {
+    "vi": "Ảnh đại diện",
+    "en": "Avatar"
+  },
+  "Ảnh đại diện mới đã được lưu.": {
+    "vi": "Ảnh đại diện mới đã được lưu.",
+    "en": "Your new avatar was saved."
+  },
+  "Ảnh đại diện đã cập nhật": {
+    "vi": "Ảnh đại diện đã cập nhật",
+    "en": "Avatar updated"
+  },
+  "Ảnh đại diện đã xóa": {
+    "vi": "Ảnh đại diện đã xóa",
+    "en": "Avatar removed"
+  },
+  "Ảnh đại diện đã được cập nhật.": {
+    "vi": "Ảnh đại diện đã được cập nhật.",
+    "en": "Your avatar was updated."
+  },
+  "Ứng dụng API": {
+    "vi": "Ứng dụng API",
+    "en": "API application"
+  },
+  "Chưa ghi nhận được hoạt động học. Nội dung bài học vẫn có thể đọc.": {
+    "vi": "Chưa ghi nhận được hoạt động học. Nội dung bài học vẫn có thể đọc.",
+    "en": "Learning activity could not be recorded. You can still read the lesson."
+  },
+  "Vui lòng đăng nhập lại.": {
+    "vi": "Vui lòng đăng nhập lại.",
+    "en": "Please sign in again."
+  },
+  "NOT_SUBSCRIBED": {
+    "vi": "Chưa đăng ký",
+    "en": "Not subscribed"
+  },
+  "ACTIVE": {
+    "vi": "Đang hoạt động",
+    "en": "Active"
+  },
+  "EXPIRED": {
+    "vi": "Đã hết hạn",
+    "en": "Expired"
+  },
+  "CANCELED": {
+    "vi": "Đã hủy",
+    "en": "Canceled"
+  },
+  "FREE": {
+    "vi": "Miễn phí",
+    "en": "Free"
+  },
+  "Trang {0}": {
+    "vi": "Trang {0}",
+    "en": "Page {0}"
+  },
+  "Chọn ảnh": {
+    "vi": "Chọn ảnh",
+    "en": "Choose image"
+  },
+  "Số phút là ước tính từ hoạt động trình duyệt.": {
+    "vi": "Số phút là ước tính từ hoạt động trình duyệt.",
+    "en": "Minutes are estimated from browser activity."
+  },
+  "Thông báo: {0} chưa đọc": {
+    "vi": "Thông báo: {0} chưa đọc",
+    "en": "Notifications: {0} unread"
+  },
+  "Trang sau": {
+    "vi": "Trang sau",
+    "en": "Next page"
   }
 }

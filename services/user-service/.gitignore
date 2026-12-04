@@ -1,0 +1,5 @@
+/user-settings.json
+/uploads/
+/mail-sink/
+/secrets/
+*.eml

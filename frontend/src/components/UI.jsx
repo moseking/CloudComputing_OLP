@@ -10,7 +10,7 @@ import {
   LockKeyhole,
   X,
 } from 'lucide-react';
-import { api, message } from '../api/client.js';
+import { api, message, API_BASE } from '../api/client.js';
 import { initials, LEVELS } from '../lib/learning.js';
 export const money = (value, currency = 'VND') =>
   Number(value) === 0
@@ -78,7 +78,7 @@ export function Card({ children, className, ...props }) {
   );
 }
 export const inputClass =
-  'min-h-11 w-full min-w-0 rounded-xl border border-border bg-white px-3.5 py-2.5 text-sm text-navy transition placeholder:text-slate-400 focus:border-primary focus:outline-none focus:ring-3 focus:ring-orange-100 disabled:bg-slate-50 disabled:text-muted';
+  'min-h-11 w-full min-w-0 rounded-xl border border-control-border bg-white px-3.5 py-2.5 text-sm text-navy transition placeholder:text-slate-400 focus:border-primary focus:outline-none focus:ring-3 focus:ring-orange-100 disabled:bg-slate-50 disabled:text-muted';
 export function Input({ label, hint, className, ...props }) {
   const hintId = useId();
   return (
@@ -126,7 +126,7 @@ export function Textarea({ label, className, ...props }) {
   return (
     <label className="flex min-w-0 flex-col gap-2 text-sm font-medium text-navy">
       {t(label)}
-      <textarea className={cx(inputClass, 'resize-y', className)} {...props} />
+      <textarea aria-label={t(label)} className={cx(inputClass, 'resize-y', className)} {...props} />
     </label>
   );
 }
@@ -151,7 +151,10 @@ export function Badge({ children, tone = 'orange', className }) {
     </span>
   );
 }
-export function Avatar({ name, className }) {
+export function Avatar({ name, className, src }) {
+  const [failed, setFailed] = useState(false);
+  useEffect(() => setFailed(false), [src]);
+  if (src && !failed) return <img src={src.startsWith('/') ? API_BASE + src : src} alt="" aria-hidden="true" onError={() => setFailed(true)} className={cx('size-11 shrink-0 rounded-full border-2 border-white object-cover', className)} />;
   return (
     <span
       title={t(name)}
@@ -206,6 +209,7 @@ export function ErrorBox({ children, onRetry }) {
         {t(
           onRetry && (
             <button
+              type="button"
               className="mt-2 block font-semibold underline"
               onClick={onRetry}
             >
@@ -289,11 +293,12 @@ export function PageTitle({ eyebrow, title, children, action }) {
     </div>
   );
 }
-export function SignInRequired() {
+export function SignInRequired({ returnTo = '/', sessionNotice = false }) {
   return (
     <Empty title={t('Đăng nhập để tiếp tục')}>
       <p className="mb-5">{t('Lưu tiến độ và xem các khóa học của bạn.')}</p>
-      <Button href="#/login">
+      {sessionNotice && <p role="status" className="mb-4 text-muted">{t('Phiên đăng nhập không còn hợp lệ. Vui lòng đăng nhập lại.')}</p>}
+      <Button href={`#/login?returnTo=${encodeURIComponent(returnTo)}`}>
         {t('Đăng nhập')}
         <ArrowRight size={16} />
       </Button>
@@ -330,6 +335,16 @@ export function Modal({ open, title, children, onClose, drawer = false }) {
     <dialog
       ref={ref}
       aria-label={t(title)}
+      onKeyDown={(event) => {
+        if (event.key !== 'Tab') return;
+        const items = [...event.currentTarget.querySelectorAll('a[href], button, input, select, textarea, [tabindex]')]
+          .filter(item => !item.disabled && item.tabIndex >= 0 && item.getClientRects().length);
+        const first = items[0];
+        const last = items[items.length - 1];
+        if (!first) { event.preventDefault(); return; }
+        if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+        else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+      }}
       onCancel={(event) => {
         event.preventDefault();
         onClose();

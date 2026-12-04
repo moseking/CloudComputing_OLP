@@ -1,5 +1,8 @@
 import { t } from '../lib/i18n.js';
-import React, { useState } from 'react';
+import { passwordVisibilityLabel } from '../lib/accessibility.js';
+import React, { useEffect, useRef, useState } from 'react';
+import { profileDraft, profilePayload, profileChanged, safeReturnTo } from '../lib/profile.js';
+import { blockNavigation, permitNavigation } from '../lib/navigationGuard.js';
 import { ArrowRight, Eye, EyeOff, Mail, ShieldCheck } from 'lucide-react';
 import { api, message } from '../api/client.js';
 import { useAuth } from '../auth.jsx';
@@ -11,6 +14,8 @@ import {
   Card,
   ErrorBox,
   Input,
+  Modal,
+  Loading,
   PageTitle,
   Select,
   SuccessBox,
@@ -19,8 +24,9 @@ import {
   navigate,
   useResource,
 } from '../components/UI.jsx';
+import { AvatarEditor } from './UserFeatures.jsx';
 import { LEVELS } from '../lib/learning.js';
-function PasswordInput({
+export function PasswordInput({
   label = 'Mật khẩu',
   name = 'password',
   register = false,
@@ -44,15 +50,7 @@ function PasswordInput({
         />
         <button
           type="button"
-          aria-label={t(
-            visible
-              ? t('Ẩn {0}', {
-                  0: label.toLowerCase(),
-                })
-              : t('Hiện {0}', {
-                  0: label.toLowerCase(),
-                }),
-          )}
+          aria-label={passwordVisibilityLabel(visible, name === 'confirm_password')}
           aria-pressed={visible}
           className="absolute inset-y-0 right-1 flex w-10 items-center justify-center rounded-lg text-muted hover:text-navy"
           onClick={() => setVisible((value) => !value)}
@@ -63,13 +61,16 @@ function PasswordInput({
     </label>
   );
 }
-export function AccountForm({ register = false }) {
-  const { login } = useAuth();
+export function AccountForm({ register = false, returnTo }) {
+  const { login, sessionNotice } = useAuth();
+  const submitLock = useRef(false);
+  const destination = safeReturnTo(returnTo);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
   const [registered, setRegistered] = useState(false);
   async function submit(event) {
     event.preventDefault();
+    if (submitLock.current) return;
     setError('');
     setRegistered(false);
     const data = Object.fromEntries(new FormData(event.currentTarget));
@@ -78,6 +79,12 @@ export function AccountForm({ register = false }) {
       return;
     }
     delete data.confirm_password;
+    data.email = data.email.trim();
+    if (register) {
+      data.display_name = data.display_name.trim();
+      if (!data.display_name) { setError('Tên không được chỉ chứa khoảng trắng.'); return; }
+    }
+    submitLock.current = true;
     setSaving(true);
     try {
       if (register) {
@@ -88,11 +95,12 @@ export function AccountForm({ register = false }) {
         setRegistered(true);
       } else {
         await login(data);
-        navigate('/');
+        navigate(destination);
       }
     } catch (error) {
       setError(message(error));
     } finally {
+      submitLock.current = false;
       setSaving(false);
     }
   }
@@ -130,6 +138,7 @@ export function AccountForm({ register = false }) {
           </p>
         </div>
         <div className="mb-5 space-y-3">
+          {!register && sessionNotice && <p role="status" className="rounded-xl bg-orange-light p-3 text-sm">{t('Phiên đăng nhập không còn hợp lệ. Vui lòng đăng nhập lại.')}</p>}
           <ErrorBox>{t(error)}</ErrorBox>
           <SuccessBox>
             {t(
@@ -137,7 +146,7 @@ export function AccountForm({ register = false }) {
                 <>
                   {t('Tài khoản đã được tạo.')}
                   {t(' ')}
-                  <a className="font-semibold underline" href="#/login">
+                  <a className="font-semibold underline" href={`#/login?returnTo=${encodeURIComponent(destination)}`}>
                     {t('Đăng nhập để bắt đầu học.')}
                   </a>
                 </>
@@ -200,11 +209,12 @@ export function AccountForm({ register = false }) {
           {t(' ')}
           <a
             className="font-semibold text-primary-hover"
-            href={register ? '#/login' : '#/register'}
+            href={`${register ? '#/login' : '#/register'}?returnTo=${encodeURIComponent(destination)}`}
           >
             {t(register ? t('Đăng nhập') : t('Đăng ký'))}
           </a>
         </p>
+        {!register && <a href="#/forgot-password" className="mt-5 block text-sm font-semibold text-primary-hover">{t('Quên mật khẩu')}</a>}
         <div className="mt-7 flex items-start gap-2 border-t border-border pt-5 text-[11px] leading-relaxed text-muted">
           <ShieldCheck className="mt-0.5 shrink-0 text-success" size={16} />
           {t(
@@ -221,60 +231,55 @@ export function Profile() {
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
   const [saved, setSaved] = useState(false);
-  const [level, setLevel] = useState(user.self_assessed_level || '');
-  const [preferences, setPreferences] = useState(
-    user.language_preferences.length
-      ? user.language_preferences.map((item) => ({
-          ...item,
-        }))
-      : [
-          {
-            language_code: '',
-            level: 'A1',
-          },
-        ],
-  );
+  const [draft, setDraft] = useState(() => profileDraft(user));
+  const [pendingNavigation, setPendingNavigation] = useState(null);
+  const submitLock = useRef(false);
+  const dirty = profileChanged(draft, user);
+  const level = draft.self_assessed_level;
+  const preferences = draft.language_preferences;
+  const update = (field, value) => { setSaved(false); setDraft(previous => ({ ...previous, [field]: value })); };
+  const setPreferences = (change) => { setSaved(false); setDraft(previous => ({ ...previous, language_preferences: change(previous.language_preferences) })); };
+  const profileSignature = JSON.stringify(profilePayload(profileDraft(user)));
+  useEffect(() => { setDraft(profileDraft(user)); }, [profileSignature]);
+  useEffect(() => {
+    if (!dirty) return;
+    const release = blockNavigation(next => { setPendingNavigation(next); return false; });
+    const beforeUnload = event => { event.preventDefault(); event.returnValue = ''; };
+    window.addEventListener('beforeunload', beforeUnload);
+    return () => { release(); window.removeEventListener('beforeunload', beforeUnload); };
+  }, [dirty]);
+  function reset() { setDraft(profileDraft(user)); setError(''); setSaved(false); }
   function updatePreference(index, field, value) {
-    setPreferences((items) =>
-      items.map((item, position) =>
-        position === index
-          ? {
-              ...item,
-              [field]: value,
-            }
-          : item,
-      ),
-    );
+    setSaved(false);
+    setPreferences(items => items.map((item, position) => position === index ? { ...item, [field]: value } : item));
   }
   async function submit(event) {
     event.preventDefault();
-    setSaving(true);
+    if (submitLock.current || !dirty) return;
     setError('');
     setSaved(false);
-    const data = Object.fromEntries(new FormData(event.currentTarget));
+    if (!draft.display_name.trim()) { setError('Tên không được chỉ chứa khoảng trắng.'); return; }
     const selected = preferences.filter((item) => item.language_code);
     if (
       new Set(selected.map((item) => item.language_code)).size !==
       selected.length
     ) {
       setError('Mỗi ngôn ngữ chỉ nên được chọn một lần.');
-      setSaving(false);
       return;
     }
+    submitLock.current = true;
+    setSaving(true);
     try {
       const result = await api('/api/users/me', {
         method: 'PUT',
-        body: {
-          ...data,
-          self_assessed_level: level || null,
-          language_preferences: selected,
-        },
+        body: profilePayload(draft),
       });
       setUser(result.user);
       setSaved(true);
     } catch (error) {
       setError(message(error));
     } finally {
+      submitLock.current = false;
       setSaving(false);
     }
   }
@@ -286,10 +291,13 @@ export function Profile() {
       >
         {t('Giữ thông tin và mục tiêu học tập của bạn luôn cập nhật.')}
       </PageTitle>
+      <AvatarEditor />
+      <div className="mb-5 flex flex-wrap gap-3"><Button href="#/change-email" variant="soft">{t('Đổi email đăng nhập')}</Button><Button href="#/sessions" variant="soft">{t('Phiên đăng nhập')}</Button></div>
       <div className="grid grid-cols-1 items-start gap-6 xl:grid-cols-[280px_minmax(0,1fr)]">
         <Card className="text-center">
           <Avatar
             name={user.display_name}
+            src={user.avatar_url}
             className="mx-auto size-20 text-2xl"
           />
           <h2 className="mt-4 break-words text-xl font-bold">
@@ -303,7 +311,7 @@ export function Profile() {
           </div>
           <p className="mt-5 border-t border-border pt-5 text-xs leading-relaxed text-muted">
             {t(
-              'Avatar hiển thị chữ cái từ tên của bạn. Tài khoản chưa hỗ trợ tải ảnh đại diện.',
+              'Khi chưa có ảnh đại diện, tài khoản hiển thị chữ cái từ tên của bạn.',
             )}
           </p>
         </Card>
@@ -317,7 +325,8 @@ export function Profile() {
               <Input
                 label={t('Họ và tên')}
                 name="display_name"
-                defaultValue={user.display_name}
+                value={draft.display_name}
+                onChange={event => update('display_name', event.target.value)}
                 required
                 maxLength={150}
               />
@@ -326,14 +335,15 @@ export function Profile() {
             <Textarea
               label={t('Giới thiệu')}
               name="bio"
-              defaultValue={user.bio}
+              value={draft.bio}
+              onChange={event => update('bio', event.target.value)}
               maxLength={500}
               rows={3}
             />
             <Select
               label={t('Trình độ tự đánh giá')}
               value={level}
-              onChange={(event) => setLevel(event.target.value)}
+              onChange={(event) => update('self_assessed_level', event.target.value)}
             >
               <option value="">{t('Chưa xác định')}</option>
               {t(
@@ -353,7 +363,8 @@ export function Profile() {
                   'Chọn từ danh mục ngôn ngữ hiện có. Nội dung demo hiện tập trung vào tiếng Anh.',
                 )}
               </p>
-              <ErrorBox>{t(languages.error)}</ErrorBox>
+              {languages.loading && <div aria-label={t('Đang tải danh mục ngôn ngữ')}><Loading /></div>}
+              <ErrorBox onRetry={languages.reload}>{t(languages.error)}</ErrorBox>
               <div className="space-y-4">
                 {t(
                   preferences.map((item, index) => (
@@ -453,15 +464,26 @@ export function Profile() {
             </div>
             <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border pt-5">
               <p className="text-xs text-muted">
-                {t('Vai trò và email không được thay đổi tại đây.')}
+                {t('Vai trò được quản lý bởi hệ thống. Dùng mục Đổi email để xác minh địa chỉ mới.')}
               </p>
-              <Button busy={saving}>
+              <span role="status" className="text-xs text-muted">{dirty ? t('Bạn có thay đổi chưa lưu.') : t('Hồ sơ đã đồng bộ.')}</span>
+              <div className="flex flex-wrap gap-3">
+              <Button type="button" variant="ghost" disabled={!dirty || saving} onClick={reset}>{t('Hủy thay đổi')}</Button>
+              <Button busy={saving} disabled={!dirty}>
                 {t(saving ? t('Đang lưu…') : t('Lưu hồ sơ'))}
               </Button>
+              </div>
             </div>
           </form>
         </Card>
       </div>
+      <Modal open={pendingNavigation !== null} title={t('Rời trang khi chưa lưu?')} onClose={() => setPendingNavigation(null)}>
+        <p className="text-sm text-muted">{t('Các thay đổi chưa lưu sẽ bị bỏ. Bạn có muốn tiếp tục?')}</p>
+        <div className="mt-5 flex flex-wrap justify-end gap-3">
+          <Button type="button" variant="ghost" onClick={() => setPendingNavigation(null)}>{t('Ở lại chỉnh sửa')}</Button>
+          <Button type="button" onClick={() => { const next = pendingNavigation; permitNavigation(next); setPendingNavigation(null); navigate(next); }}>{t('Bỏ thay đổi và rời trang')}</Button>
+        </div>
+      </Modal>
     </>
   );
 }

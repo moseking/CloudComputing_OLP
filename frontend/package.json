@@ -7,7 +7,9 @@
     "dev": "vite --host 127.0.0.1",
     "build": "vite build",
     "preview": "vite preview --host 127.0.0.1",
-    "test": "node --test src/lib/*.test.js"
+    "test": "node --test src/lib/*.test.js",
+    "test:browser": "node --test tests/frontendUser.test.js",
+    "test:features": "node --test tests/userFeatures.test.js"
   },
   "dependencies": {
     "lucide-react": "1.67.0",
@@ -16,6 +18,8 @@
   },
   "devDependencies": {
     "@tailwindcss/vite": "4.3.4",
+    "axe-core": "4.14.1",
+    "playwright": "1.62.1",
     "tailwindcss": "4.3.4",
     "vite": "8.3.5"
   },

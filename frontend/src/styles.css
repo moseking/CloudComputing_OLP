@@ -1,17 +1,19 @@
 @import 'tailwindcss';
 
 @theme {
-  --color-primary: #d95100;
-  --color-primary-hover: #bd4300;
-  --color-orange: #ff6b00;
+  --color-primary: #c44700;
+  --color-primary-hover: #a53b00;
+  --color-orange: #c44700;
   --color-orange-light: #fff0e5;
   --color-navy: #172338;
   --color-dark-navy: #111c2d;
   --color-light-blue: #eaf5ff;
   --color-background: #f7f8fa;
   --color-surface: #ffffff;
-  --color-muted: #697386;
+  --color-muted: #606b7d;
   --color-border: #e8eaf0;
+  --color-control-border: #7b8799;
+  --color-focus: #2b80b8;
   --color-success: #16845c;
   --color-warning: #ad6800;
   --color-error: #c93638;
@@ -47,7 +49,7 @@
   a:focus-visible,
   button:focus-visible,
   summary:focus-visible {
-    outline: 3px solid #4ba8e8;
+    outline: 3px solid var(--color-focus);
     outline-offset: 4px;
   }
   button,
@@ -69,12 +71,12 @@
   border-radius: 999px;
 }
 .oelp-progress::-webkit-progress-value {
-  background: #ff6b00;
+  background: var(--color-orange);
   border-radius: 999px;
   transition: width 350ms ease;
 }
 .oelp-progress::-moz-progress-bar {
-  background: #ff6b00;
+  background: var(--color-orange);
   border-radius: 999px;
 }
 .sidebar-wave {
