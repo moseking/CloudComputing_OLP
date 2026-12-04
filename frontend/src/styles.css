@@ -1,5 +1,21 @@
 @import 'tailwindcss';
 
+@font-face {
+  font-family: 'Nunito';
+  src: url('/fonts/nunito/nunito-regular.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 200 1000;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Nunito';
+  src: url('/fonts/nunito/nunito-italic.woff2') format('woff2');
+  font-style: italic;
+  font-weight: 200 1000;
+  font-display: swap;
+}
+
 @theme {
   --color-primary: #c44700;
   --color-primary-hover: #a53b00;
@@ -17,7 +33,11 @@
   --color-success: #16845c;
   --color-warning: #ad6800;
   --color-error: #c93638;
-  --font-sans: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  --font-sans: 'Nunito', 'Segoe UI', system-ui, sans-serif;
+  --text-xs: 0.875rem;
+  --text-sm: 1rem;
+  --text-base: 1.0625rem;
+  --font-weight-semibold: 700;
   --shadow-card: 0 2px 12px rgb(18 30 50 / 0.035);
   --shadow-orange: 0 5px 14px rgb(255 107 0 / 0.14);
 }
@@ -60,7 +80,7 @@
   }
 }
 
-/* Native progress styling is the only component styling not covered by utilities. */
+/* Native progress styling. */
 .oelp-progress {
   appearance: none;
   border: 0;
@@ -93,6 +113,11 @@
     12% 37%,
     0 58%
   );
+}
+.sidebar-scroll {
+  color-scheme: dark;
+  scrollbar-width: thin;
+  scrollbar-color: #7587a2 transparent;
 }
 .oelp-drawer::backdrop {
   backdrop-filter: blur(3px);

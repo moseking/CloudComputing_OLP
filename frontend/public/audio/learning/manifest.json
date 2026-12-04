@@ -1693,6 +1693,630 @@
         "bytes": 11232,
         "sha256": "70b3cd1e666d7f4339e6479405d95511d0cc7661bdcf1d322c8c4d863b47b50b"
       }
+    },
+    "agenda": {
+      "uk": {
+        "src": "/audio/learning/df71fb0bd94cb72795ba-uk.mp3",
+        "voice": "en-GB-SoniaNeural",
+        "locale": "en-GB",
+        "bytes": 11232,
+        "sha256": "0923a54e1c93814544af8e8fa1ca10dc1fa58e4b56fb878a244b9fdcc326167c"
+      },
+      "us": {
+        "src": "/audio/learning/df71fb0bd94cb72795ba-us.mp3",
+        "voice": "en-US-JennyNeural",
+        "locale": "en-US",
+        "bytes": 11232,
+        "sha256": "ed735191d0aaffc5f5f382ab12ec6e6072584837ade4f55c661ad9c8f0b2d2e9"
+      }
+    },
+    "city": {
+      "uk": {
+        "src": "/audio/learning/11a62c23412b77477a71-uk.mp3",
+        "voice": "en-GB-SoniaNeural",
+        "locale": "en-GB",
+        "bytes": 11232,
+        "sha256": "2a2398f6d093d57588591739ab0a04271fd2f146f5b0e859ba824edda92f133d"
+      },
+      "us": {
+        "src": "/audio/learning/11a62c23412b77477a71-us.mp3",
+        "voice": "en-US-JennyNeural",
+        "locale": "en-US",
+        "bytes": 11232,
+        "sha256": "c7ff6f0500b3de660a4650037df4203f76718f6d99a7ffa5719862cf438adf97"
+      }
+    },
+    "alarm": {
+      "us": {
+        "src": "/audio/learning/5e94ec139442cfe98f5c-us.mp3",
+        "voice": "en-US-JennyNeural",
+        "locale": "en-US",
+        "bytes": 11232,
+        "sha256": "c7d4ab0c2d14c9deb82fe8df09ca2e961b8488c4cae3acdb6fb33fe54e13961b"
+      },
+      "uk": {
+        "src": "/audio/learning/5e94ec139442cfe98f5c-uk.mp3",
+        "voice": "en-GB-SoniaNeural",
+        "locale": "en-GB",
+        "bytes": 11232,
+        "sha256": "20f584eca8585809f983d8bb10000d13510b4ab1e904185cddad1462d055663c"
+      }
+    },
+    "updated": {
+      "us": {
+        "src": "/audio/learning/27eb5e51506c911f6fc4-us.mp3",
+        "voice": "en-US-JennyNeural",
+        "locale": "en-US",
+        "bytes": 11232,
+        "sha256": "9f77f90bceaf92fa5fa49f8773e2532cf0fb7900171970661b1e868cc5f8bf66"
+      },
+      "uk": {
+        "src": "/audio/learning/27eb5e51506c911f6fc4-uk.mp3",
+        "voice": "en-GB-SoniaNeural",
+        "locale": "en-GB",
+        "bytes": 11232,
+        "sha256": "1a7e632f22c40f2caa5f1de04175f2ed216009520d70950f2b6b358f575e10fa"
+      }
+    },
+    "country": {
+      "uk": {
+        "src": "/audio/learning/aff64e4fd520bd185cb0-uk.mp3",
+        "voice": "en-GB-SoniaNeural",
+        "locale": "en-GB",
+        "bytes": 11232,
+        "sha256": "a584edc00dc8b9602374443934e7a7a81c1c2522bbac0b32b182bb66f2747be0"
+      },
+      "us": {
+        "src": "/audio/learning/aff64e4fd520bd185cb0-us.mp3",
+        "voice": "en-US-JennyNeural",
+        "locale": "en-US",
+        "bytes": 11232,
+        "sha256": "07db99a73e3e763f8c237ffd89223af759df9aa83eda91949f6285936592e5c0"
+      }
+    },
+    "shared folder": {
+      "uk": {
+        "src": "/audio/learning/4d6c18a9d4bc0d2f9d3c-uk.mp3",
+        "voice": "en-GB-SoniaNeural",
+        "locale": "en-GB",
+        "bytes": 11232,
+        "sha256": "82ee92f570437f085d7cbf6e907c510739c7c2c88900798287de60d21ac22bc1"
+      },
+      "us": {
+        "src": "/audio/learning/4d6c18a9d4bc0d2f9d3c-us.mp3",
+        "voice": "en-US-JennyNeural",
+        "locale": "en-US",
+        "bytes": 12240,
+        "sha256": "d23380b9cf4ab1940789e4ff4c5af719210dff2a5a6d0f7a450bf98d03559504"
+      }
+    },
+    "hello": {
+      "uk": {
+        "src": "/audio/learning/2cf24dba5fb0a30e26e8-uk.mp3",
+        "voice": "en-GB-SoniaNeural",
+        "locale": "en-GB",
+        "bytes": 11232,
+        "sha256": "08206be222e16ceef46544904af712a451b0a21c2c03d5ad9560b637fdcb4688"
+      },
+      "us": {
+        "src": "/audio/learning/2cf24dba5fb0a30e26e8-us.mp3",
+        "voice": "en-US-JennyNeural",
+        "locale": "en-US",
+        "bytes": 11232,
+        "sha256": "16fb1dd24a4c1a059f913b73d01c2eed993912c201d3cd8bb0951132094eca5c"
+      }
+    },
+    "It is nine in the morning. Linh is at an English club. A new student sits next to her. Linh says, “Good morning! I’m Linh. What’s your name?” He says, “Hi, I’m Sam.” Linh asks, “Is that S, A, M?” Sam says, “Yes, that’s right. Nice to meet you.” Linh says, “Nice to meet you, too.” Then they write their names on cards.": {
+      "us": {
+        "src": "/audio/learning/decb3e3dd9cd732bd21b-us.mp3",
+        "voice": "en-US-JennyNeural",
+        "locale": "en-US",
+        "bytes": 199872,
+        "sha256": "8e364196c36901322741c501099fff85ab581ad2b3acef2bd300fddc85044be1"
+      },
+      "uk": {
+        "src": "/audio/learning/decb3e3dd9cd732bd21b-uk.mp3",
+        "voice": "en-GB-SoniaNeural",
+        "locale": "en-GB",
+        "bytes": 171648,
+        "sha256": "9ef0263216d9232bdb66b872167775eb4676dbba95b5ebac2c7ef12494764f67"
+      }
+    },
+    "weekend": {
+      "uk": {
+        "src": "/audio/learning/1197a20df1b4c87b10c8-uk.mp3",
+        "voice": "en-GB-SoniaNeural",
+        "locale": "en-GB",
+        "bytes": 11232,
+        "sha256": "a75de4bb44cf0b86e3902b399863ac8690d7073a6cb887bc2f5157421471bace"
+      },
+      "us": {
+        "src": "/audio/learning/1197a20df1b4c87b10c8-us.mp3",
+        "voice": "en-US-JennyNeural",
+        "locale": "en-US",
+        "bytes": 11232,
+        "sha256": "c7876aa383a7910e8a86b2d06d67222545c5fa085a85baaeda4cc370bce8c967"
+      }
+    },
+    "form": {
+      "uk": {
+        "src": "/audio/learning/07397d633f25a7101990-uk.mp3",
+        "voice": "en-GB-SoniaNeural",
+        "locale": "en-GB",
+        "bytes": 11232,
+        "sha256": "7790ec3f860fa5be5310203ecafdfa03ab145b71764273184fcaab3bf5d92cfd"
+      },
+      "us": {
+        "src": "/audio/learning/07397d633f25a7101990-us.mp3",
+        "voice": "en-US-JennyNeural",
+        "locale": "en-US",
+        "bytes": 11232,
+        "sha256": "ddb389f6030b90ddb7681dd17f0840c6bf9efcfa6d2548a4393838b19ee5a888"
+      }
+    },
+    "confirm": {
+      "uk": {
+        "src": "/audio/learning/3f267c2ab422e502bad8-uk.mp3",
+        "voice": "en-GB-SoniaNeural",
+        "locale": "en-GB",
+        "bytes": 11232,
+        "sha256": "327337a604c3defcfa18810b484bcb3991835f91288e81f6458953e34591170d"
+      },
+      "us": {
+        "src": "/audio/learning/3f267c2ab422e502bad8-us.mp3",
+        "voice": "en-US-JennyNeural",
+        "locale": "en-US",
+        "bytes": 11232,
+        "sha256": "bf2466b7a9a8860623b60775faa6316db432d13fb56d8184769818a0591f7d27"
+      }
+    },
+    "Nhi: I’m going to visit the city museum this Saturday. Would you like to come? Sam: I’d love to, but I’m going to help my brother in the morning. Could we go in the afternoon? Nhi: Yes. The museum closes at five, so let’s meet at two thirty. Sam: Sounds good. Are we going to meet at the bus stop? Nhi: No, let’s meet outside the main entrance. Bring your student card for the discount. Sam: Great. Saturday at two thirty, outside the museum.": {
+      "us": {
+        "src": "/audio/learning/03e3629c9ae4fc72efc0-us.mp3",
+        "voice": "en-US-JennyNeural",
+        "locale": "en-US",
+        "bytes": 234864,
+        "sha256": "2fc11caf1e5619df79519c501cccab9c5fa8be3f554b7822524b4803a9e63bbf"
+      },
+      "uk": {
+        "src": "/audio/learning/03e3629c9ae4fc72efc0-uk.mp3",
+        "voice": "en-GB-SoniaNeural",
+        "locale": "en-GB",
+        "bytes": 222912,
+        "sha256": "5193366132bdb3a84fedc9a8441fd2b3bdbae99e6f86ce1f5b981ed0a2262807"
+      }
+    },
+    "name": {
+      "uk": {
+        "src": "/audio/learning/82a3537ff0dbce7eec35-uk.mp3",
+        "voice": "en-GB-SoniaNeural",
+        "locale": "en-GB",
+        "bytes": 11232,
+        "sha256": "e6387f68c6fd4111ebdbe4eacaf52ad0312f749f742f4235399113a02ef6e3da"
+      },
+      "us": {
+        "src": "/audio/learning/82a3537ff0dbce7eec35-us.mp3",
+        "voice": "en-US-JennyNeural",
+        "locale": "en-US",
+        "bytes": 11232,
+        "sha256": "c855bde65b401904929b82e843e38b59ee64a1ae8eb0ce3ae429b4fbb78093a3"
+      }
+    },
+    "version": {
+      "uk": {
+        "src": "/audio/learning/5ca4f3850ccc331aaf8a-uk.mp3",
+        "voice": "en-GB-SoniaNeural",
+        "locale": "en-GB",
+        "bytes": 11232,
+        "sha256": "d2a04496644f7a6c09112778941d8b3823be1c040a708d8def52efb782e7196d"
+      },
+      "us": {
+        "src": "/audio/learning/5ca4f3850ccc331aaf8a-us.mp3",
+        "voice": "en-US-JennyNeural",
+        "locale": "en-US",
+        "bytes": 11232,
+        "sha256": "12ea80e53ac68b3780be74feee6338ef8d25cc437d331f30b0a960eff91c8e68"
+      }
+    },
+    "check": {
+      "uk": {
+        "src": "/audio/learning/20f65c28671b40937c5b-uk.mp3",
+        "voice": "en-GB-SoniaNeural",
+        "locale": "en-GB",
+        "bytes": 11232,
+        "sha256": "7077e92d79ae6cf92296ddce2ba182cd29eb4f3279ed6498ba05996520cda142"
+      },
+      "us": {
+        "src": "/audio/learning/20f65c28671b40937c5b-us.mp3",
+        "voice": "en-US-JennyNeural",
+        "locale": "en-US",
+        "bytes": 11232,
+        "sha256": "efd7923751756f31a056f048128617c7480289ee781ad63112039d6a6be99725"
+      }
+    },
+    "museum": {
+      "uk": {
+        "src": "/audio/learning/4919063719e8c3888b72-uk.mp3",
+        "voice": "en-GB-SoniaNeural",
+        "locale": "en-GB",
+        "bytes": 11232,
+        "sha256": "5789f7304cb07c8fd23f69739cf2747b532cd7011d2c3601eb9c4fa19602035d"
+      },
+      "us": {
+        "src": "/audio/learning/4919063719e8c3888b72-us.mp3",
+        "voice": "en-US-JennyNeural",
+        "locale": "en-US",
+        "bytes": 11232,
+        "sha256": "ea577095fc344058c4d8ac412b991eeda541c6277189ecf087340096d8c91f32"
+      }
+    },
+    "spell": {
+      "uk": {
+        "src": "/audio/learning/8f4a0aaa62c4ceef8857-uk.mp3",
+        "voice": "en-GB-SoniaNeural",
+        "locale": "en-GB",
+        "bytes": 11232,
+        "sha256": "a93dfbbb4e8d89954b7d64495511a6c76c8f161a278a5cac19b46aae5552c842"
+      },
+      "us": {
+        "src": "/audio/learning/8f4a0aaa62c4ceef8857-us.mp3",
+        "voice": "en-US-JennyNeural",
+        "locale": "en-US",
+        "bytes": 11232,
+        "sha256": "9c64bb1115ed365d3043f3e774197b14c81ee08ef3cd8efedf2cb345c20f2b3b"
+      }
+    },
+    "entrance": {
+      "uk": {
+        "src": "/audio/learning/3902eb874fcc6c8a1dbf-uk.mp3",
+        "voice": "en-GB-SoniaNeural",
+        "locale": "en-GB",
+        "bytes": 11232,
+        "sha256": "683b60a5f0d7bf845129d851a9f7385deef20dff24a6e018082e6924686cc346"
+      },
+      "us": {
+        "src": "/audio/learning/3902eb874fcc6c8a1dbf-us.mp3",
+        "voice": "en-US-JennyNeural",
+        "locale": "en-US",
+        "bytes": 11232,
+        "sha256": "c447c1df60094fff6a4db6ee3d568578131f6693e994962aa814b292698001b5"
+      }
+    },
+    "On weekdays, I get up at six thirty and make breakfast. I usually leave home at seven fifteen. My sister Hoa works at a bookshop. She starts work at nine and often takes the bus. On Tuesdays, she walks because the shop opens later. We have dinner together at seven. After dinner, I study English for twenty minutes. Hoa is usually tired, so she reads for a while and goes to bed early. Our weekends are different. We never set an alarm on Sundays.": {
+      "us": {
+        "src": "/audio/learning/c4fada5e922128cff220-us.mp3",
+        "voice": "en-US-JennyNeural",
+        "locale": "en-US",
+        "bytes": 222768,
+        "sha256": "c917be4bc6f39868cd2741ac554fa024b8a0a22a60e8ec6df1f1177de94fe5e8"
+      },
+      "uk": {
+        "src": "/audio/learning/c4fada5e922128cff220-uk.mp3",
+        "voice": "en-GB-SoniaNeural",
+        "locale": "en-GB",
+        "bytes": 214704,
+        "sha256": "609299cdcde038ab15edbe6a3de41a04aff043f74af54053a2bf8688d732994f"
+      }
+    },
+    "morning": {
+      "uk": {
+        "src": "/audio/learning/c23b31a0179b550f8a18-uk.mp3",
+        "voice": "en-GB-SoniaNeural",
+        "locale": "en-GB",
+        "bytes": 11232,
+        "sha256": "f1d8aa0d159d1277d9790f299f523dc59a273f2e97bc21d55858b42c8337cf6f"
+      },
+      "us": {
+        "src": "/audio/learning/c23b31a0179b550f8a18-us.mp3",
+        "voice": "en-US-JennyNeural",
+        "locale": "en-US",
+        "bytes": 11232,
+        "sha256": "b1cffc1025f30eae514340f6820fa71181583be21a7193acd1bec1b881969b36"
+      }
+    },
+    "An: Could we review the draft on Tuesday at ten? Maya: I have a conflict at ten. I can do Tuesday at two or Wednesday morning. An: Tuesday at two works for me. Let’s keep it to thirty minutes. Is the small meeting room free? Maya: It’s booked. Could we meet online instead? An: Of course. I’ll send an invite for Tuesday at two, Viet Nam time. Please read the first two pages of the draft before the call. Maya: Thanks. I’ll add my comments to the document before we meet.": {
+      "us": {
+        "src": "/audio/learning/529989e35aab0427c3e6-us.mp3",
+        "voice": "en-US-JennyNeural",
+        "locale": "en-US",
+        "bytes": 250848,
+        "sha256": "a8c8a370b6513fb7bdadb0c3435ba28bee4f1a38ed6f836b250b4ae495cc09c3"
+      },
+      "uk": {
+        "src": "/audio/learning/529989e35aab0427c3e6-uk.mp3",
+        "voice": "en-GB-SoniaNeural",
+        "locale": "en-GB",
+        "bytes": 236448,
+        "sha256": "c9382fa77ec314e5d96d9a3a971e18431f7c6a3ca45ac032c60040fbff9883df"
+      }
+    },
+    "routine": {
+      "uk": {
+        "src": "/audio/learning/fde55b36ec36cbcd2832-uk.mp3",
+        "voice": "en-GB-SoniaNeural",
+        "locale": "en-GB",
+        "bytes": 11232,
+        "sha256": "4e438b231442169528024e444e352b2d8413ab6be54a546f61259d228f670662"
+      },
+      "us": {
+        "src": "/audio/learning/fde55b36ec36cbcd2832-us.mp3",
+        "voice": "en-US-JennyNeural",
+        "locale": "en-US",
+        "bytes": 11232,
+        "sha256": "9b7a1e3be2b8431a198d3f30a8a1fd488c3712410884356ff543531507849d89"
+      }
+    },
+    "available": {
+      "uk": {
+        "src": "/audio/learning/ddd9818abacfde7afed6-uk.mp3",
+        "voice": "en-GB-SoniaNeural",
+        "locale": "en-GB",
+        "bytes": 11232,
+        "sha256": "8bc4446f0955889afd60b615baab46c29768d1a4314b5652987d3e80eb7297a8"
+      },
+      "us": {
+        "src": "/audio/learning/ddd9818abacfde7afed6-us.mp3",
+        "voice": "en-US-JennyNeural",
+        "locale": "en-US",
+        "bytes": 11232,
+        "sha256": "78b844e8a122251b4048ee65c0d05ce8299800c545b44a0dee1244c3491ebb1e"
+      }
+    },
+    "discount": {
+      "uk": {
+        "src": "/audio/learning/221617318bcf512885af-uk.mp3",
+        "voice": "en-GB-SoniaNeural",
+        "locale": "en-GB",
+        "bytes": 11232,
+        "sha256": "ac504ccce985c23fa1647605407078e46aa5e1b3c9bdf41e6435bdf4a2d3d10d"
+      },
+      "us": {
+        "src": "/audio/learning/221617318bcf512885af-us.mp3",
+        "voice": "en-US-JennyNeural",
+        "locale": "en-US",
+        "bytes": 11232,
+        "sha256": "1fc77da662088566dfc69bf52d6f6779a70588b588dd0e350e83a65c60862287"
+      }
+    },
+    "weekday": {
+      "uk": {
+        "src": "/audio/learning/82d048d26ee2fdd4122f-uk.mp3",
+        "voice": "en-GB-SoniaNeural",
+        "locale": "en-GB",
+        "bytes": 11232,
+        "sha256": "e248bdde8f1c2dd72cf4360d23f35639f13db3f1e6004df1ee8a8346251aada8"
+      },
+      "us": {
+        "src": "/audio/learning/82d048d26ee2fdd4122f-us.mp3",
+        "voice": "en-US-JennyNeural",
+        "locale": "en-US",
+        "bytes": 11232,
+        "sha256": "ede2a476703a169826bfaf5c233b1a75410473666ecf9a5fb7a7e1d7b0f012e0"
+      }
+    },
+    "conflict": {
+      "uk": {
+        "src": "/audio/learning/fa9e1d22205ad852b0dc-uk.mp3",
+        "voice": "en-GB-SoniaNeural",
+        "locale": "en-GB",
+        "bytes": 11232,
+        "sha256": "c71bcbaf9f4d49ce945c7fe6151f9955f6b54f788829b13999da66f77eb7b82f"
+      },
+      "us": {
+        "src": "/audio/learning/fa9e1d22205ad852b0dc-us.mp3",
+        "voice": "en-US-JennyNeural",
+        "locale": "en-US",
+        "bytes": 11232,
+        "sha256": "bc07c25414503e78a7b44469cafbdba40ad5eef8acf1e0e3226fdd833a06da1b"
+      }
+    },
+    "meet": {
+      "uk": {
+        "src": "/audio/learning/8ccb033c0e48b27ff91e-uk.mp3",
+        "voice": "en-GB-SoniaNeural",
+        "locale": "en-GB",
+        "bytes": 11232,
+        "sha256": "44a175f2c4ce59f5591e97c44422203c1b13ad1ccefac103afcaffd91c76e2f6"
+      },
+      "us": {
+        "src": "/audio/learning/8ccb033c0e48b27ff91e-us.mp3",
+        "voice": "en-US-JennyNeural",
+        "locale": "en-US",
+        "bytes": 11232,
+        "sha256": "900163f170120f1127c424e0d9ca13f4988eb624b743a26b56b08ec11b996ebe"
+      }
+    },
+    "bring": {
+      "uk": {
+        "src": "/audio/learning/4311902217ad5aa4d966-uk.mp3",
+        "voice": "en-GB-SoniaNeural",
+        "locale": "en-GB",
+        "bytes": 11232,
+        "sha256": "2426e7ef09c9d73eabdc36320b7e1d0ac23848132d07ac5491a38734ced13a2b"
+      },
+      "us": {
+        "src": "/audio/learning/4311902217ad5aa4d966-us.mp3",
+        "voice": "en-US-JennyNeural",
+        "locale": "en-US",
+        "bytes": 11232,
+        "sha256": "eb61beb6d8553c6746ee07256d05715af1218cf832c9153498711e689e4319e4"
+      }
+    },
+    "usually": {
+      "uk": {
+        "src": "/audio/learning/ceb1e2514a1f1b453097-uk.mp3",
+        "voice": "en-GB-SoniaNeural",
+        "locale": "en-GB",
+        "bytes": 11232,
+        "sha256": "07962cf36d4cc8acdee6c708baa6949d337ef188641853af9e6a7d634209b0be"
+      },
+      "us": {
+        "src": "/audio/learning/ceb1e2514a1f1b453097-us.mp3",
+        "voice": "en-US-JennyNeural",
+        "locale": "en-US",
+        "bytes": 11232,
+        "sha256": "4f95eccd879d59ecc57d19e424634afa36e58a1d3265c36a055aaebb4cd5701b"
+      }
+    },
+    "breakfast": {
+      "uk": {
+        "src": "/audio/learning/7c58ea253628feed6583-uk.mp3",
+        "voice": "en-GB-SoniaNeural",
+        "locale": "en-GB",
+        "bytes": 11232,
+        "sha256": "2ad9840b76e0e0d8092247eae9a716daea97d287dfbad76923473c6b1d1a725d"
+      },
+      "us": {
+        "src": "/audio/learning/7c58ea253628feed6583-us.mp3",
+        "voice": "en-US-JennyNeural",
+        "locale": "en-US",
+        "bytes": 11232,
+        "sha256": "ea0536f259bf3db35fb4db3a5b2874eeb1ecfc531b1730cae83f28ea6bd7d8ca"
+      }
+    },
+    "invite": {
+      "uk": {
+        "src": "/audio/learning/5014f9af3a684fdd64a7-uk.mp3",
+        "voice": "en-GB-SoniaNeural",
+        "locale": "en-GB",
+        "bytes": 11232,
+        "sha256": "81582d456812f050aec2bde402d0c08d8dd33ccba574420ea04771a0046e5fa4"
+      },
+      "us": {
+        "src": "/audio/learning/5014f9af3a684fdd64a7-us.mp3",
+        "voice": "en-US-JennyNeural",
+        "locale": "en-US",
+        "bytes": 11232,
+        "sha256": "fab1c2a5ca0e88dbc3db3dacb6edbf3a9baaf66d787c87868206999c91e47ba2"
+      }
+    },
+    "Mai and Leo are at a club registration desk. The volunteer asks Mai, “Where are you from?” Mai says, “I’m from Hue, but I live in Da Nang now.” Leo is from Manila. He lives in Da Nang, too. The volunteer reads the two forms. “Mai, are you from Da Nang?” Mai says, “No, I’m from Hue. Da Nang is where I live now.” The volunteer changes the form and says, “Thanks for checking.”": {
+      "us": {
+        "src": "/audio/learning/04613de2865129f9ec0d-us.mp3",
+        "voice": "en-US-JennyNeural",
+        "locale": "en-US",
+        "bytes": 199440,
+        "sha256": "4702c4225e3a996248ed1d1abce6d5e825c3b324f76e9ee23101f51f7d2bd51d"
+      },
+      "uk": {
+        "src": "/audio/learning/04613de2865129f9ec0d-uk.mp3",
+        "voice": "en-GB-SoniaNeural",
+        "locale": "en-GB",
+        "bytes": 190080,
+        "sha256": "af6eb9a571a280285a9e80430cfd35de3f3d9d90517dde94924ad4e4ace00286"
+      }
+    },
+    "Subject: Please send the updated cost table by Thursday. Hi Trang, I’m preparing the slides for Friday’s client call. Could you send me the updated cost table by 3 p.m. on Thursday? I only need the totals for April and May. Please use the shared project folder so the team can find the latest version. If the numbers are not ready, please let me know by noon on Thursday and tell me when you expect to finish. Thanks for your help, Nora.": {
+      "us": {
+        "src": "/audio/learning/f55b0b81f98a55088fdc-us.mp3",
+        "voice": "en-US-JennyNeural",
+        "locale": "en-US",
+        "bytes": 193104,
+        "sha256": "396ab4afaefd53edae6e068a927a507ca796fa53562090174f19b4d2f3d1df8b"
+      },
+      "uk": {
+        "src": "/audio/learning/f55b0b81f98a55088fdc-uk.mp3",
+        "voice": "en-GB-SoniaNeural",
+        "locale": "en-GB",
+        "bytes": 190224,
+        "sha256": "dd51dfacf9c9349f3c9754328ce5e5e525e3078c27cb35def55fb851e6693d7e"
+      }
+    },
+    "from": {
+      "uk": {
+        "src": "/audio/learning/75857a45899985be4c4d-uk.mp3",
+        "voice": "en-GB-SoniaNeural",
+        "locale": "en-GB",
+        "bytes": 11232,
+        "sha256": "0eca5aa79ffc93aea0ba52283570a23e03a9a574764d1a97ba4e4886797c89c7"
+      },
+      "us": {
+        "src": "/audio/learning/75857a45899985be4c4d-us.mp3",
+        "voice": "en-US-JennyNeural",
+        "locale": "en-US",
+        "bytes": 11232,
+        "sha256": "3de0f6a7ab1256dd2cd1edb54e9391a906eec9f6510e4ae94ef38d6ab825c051"
+      }
+    },
+    "request": {
+      "uk": {
+        "src": "/audio/learning/1f58b9145b24d108d7ac-uk.mp3",
+        "voice": "en-GB-SoniaNeural",
+        "locale": "en-GB",
+        "bytes": 11232,
+        "sha256": "b33421efedff6317c09045f450239961007af51ccff3d9a1ed885fe4365adb34"
+      },
+      "us": {
+        "src": "/audio/learning/1f58b9145b24d108d7ac-us.mp3",
+        "voice": "en-US-JennyNeural",
+        "locale": "en-US",
+        "bytes": 11232,
+        "sha256": "a0319a573f2cbf872925fbf511fe651df1672a0555d30d1a88a1074884dc0f66"
+      }
+    },
+    "leave": {
+      "uk": {
+        "src": "/audio/learning/af193190b8d3cd14103e-uk.mp3",
+        "voice": "en-GB-SoniaNeural",
+        "locale": "en-GB",
+        "bytes": 11232,
+        "sha256": "827fb9611feaa3e5b1e06e29eb8d1627e2d05e2ce478ac274430e9256a525430"
+      },
+      "us": {
+        "src": "/audio/learning/af193190b8d3cd14103e-us.mp3",
+        "voice": "en-US-JennyNeural",
+        "locale": "en-US",
+        "bytes": 11232,
+        "sha256": "288f9f453860df6233a316483084c148b610192bbc0f99fb112731609e1c65ca"
+      }
+    },
+    "draft": {
+      "uk": {
+        "src": "/audio/learning/7743ce348d9284d677a1-uk.mp3",
+        "voice": "en-GB-SoniaNeural",
+        "locale": "en-GB",
+        "bytes": 11232,
+        "sha256": "c1e6d8596b611623d54dbcdf53088033f4f270c60d44fc57d225153d2ddd5253"
+      },
+      "us": {
+        "src": "/audio/learning/7743ce348d9284d677a1-us.mp3",
+        "voice": "en-US-JennyNeural",
+        "locale": "en-US",
+        "bytes": 11232,
+        "sha256": "522b14d710335adfbd915a85ec3d1b39a722ca0a2853bcfade780c847327096b"
+      }
+    },
+    "live": {
+      "us": {
+        "src": "/audio/learning/247610f4dedd4ab7247d-us.mp3",
+        "voice": "en-US-JennyNeural",
+        "locale": "en-US",
+        "bytes": 11232,
+        "sha256": "9537f6cfc36cdf1fad6d3e5f8ef412e27db2f51f5f39ea7ad4fcfeedb18b9f39"
+      },
+      "uk": {
+        "src": "/audio/learning/247610f4dedd4ab7247d-uk.mp3",
+        "voice": "en-GB-SoniaNeural",
+        "locale": "en-GB",
+        "bytes": 11232,
+        "sha256": "30d66293ed5ed42e51999fdebb0e3cd625b0c6ea8e255690ce3ff2be871515bb"
+      }
+    },
+    "deadline": {
+      "uk": {
+        "src": "/audio/learning/dfc8aeb39828e31c4cf8-uk.mp3",
+        "voice": "en-GB-SoniaNeural",
+        "locale": "en-GB",
+        "bytes": 11232,
+        "sha256": "d337dc3c9fc43381670a3d593f39dec9f5d646f54270116ae8f61e520ff4168b"
+      },
+      "us": {
+        "src": "/audio/learning/dfc8aeb39828e31c4cf8-us.mp3",
+        "voice": "en-US-JennyNeural",
+        "locale": "en-US",
+        "bytes": 11232,
+        "sha256": "63ec70debf5a12e50e57f33773bb76705d785753fdf1bdfcb535744809ea0473"
+      }
     }
   }
 }

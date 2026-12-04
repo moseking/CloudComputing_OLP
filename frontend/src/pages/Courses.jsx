@@ -44,13 +44,14 @@ export function Courses({ initialQuery = '', initialLevel = '' }) {
       <PageTitle
         eyebrow={t('FIND YOUR NEXT ADVENTURE')}
         title={t('Khóa học tiếng Anh')}
+        descriptionClassName="text-base"
       >
         {t(
           'Chọn trình độ, tìm cảm hứng và bắt đầu hành trình học tập của riêng bạn.',
         )}
       </PageTitle>
       <Card className="mb-6">
-        <div className="grid grid-cols-1 items-end gap-4 sm:grid-cols-[minmax(0,1fr)_230px]">
+        <div className="grid grid-cols-1 items-end gap-4 sm:grid-cols-[minmax(0,1fr)_260px] [&>label]:text-base [&>label>input]:text-base [&>label>select]:text-base">
           <Input
             label={t('Tìm khóa học')}
             placeholder={t('Tên khóa học, trình độ, chủ đề…')}
@@ -74,7 +75,7 @@ export function Courses({ initialQuery = '', initialLevel = '' }) {
             )}
           </Select>
         </div>
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 text-xs text-muted">
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 text-sm text-muted">
           <span>
             {t(
               catalog.loading
@@ -175,7 +176,7 @@ export function CourseDetail({ id }) {
         <ArrowLeft size={15} />
         {t('Danh sách khóa học')}
       </a>
-      <div className="grid grid-cols-1 items-start gap-6 xl:grid-cols-[minmax(0,1fr)_310px]">
+      <div className="grid grid-cols-1 items-start gap-6 xl:grid-cols-[minmax(0,1fr)_328px]">
         <div className="min-w-0 space-y-6">
           <div className="relative overflow-hidden rounded-2xl bg-navy">
             <img
@@ -194,23 +195,23 @@ export function CourseDetail({ id }) {
           </div>
           <PageTitle title={t(item.title)}>{t(item.description)}</PageTitle>
           <Card>
-            <h2 className="text-lg font-bold">{t('Bạn sẽ học được gì?')}</h2>
-            <p className="mt-3 text-sm leading-relaxed text-muted">
+            <h2 className="text-xl font-bold">{t('Bạn sẽ học được gì?')}</h2>
+            <p className="mt-3 text-base leading-relaxed text-muted">
               {t(
                 item.learning_goals ||
                   t('Khám phá kiến thức và thực hành theo từng bài học.'),
               )}
             </p>
-            <h3 className="mt-6 text-sm font-semibold">
+            <h3 className="mt-6 text-base font-semibold">
               {t('Trước khi bắt đầu')}
             </h3>
-            <p className="mt-2 text-sm leading-relaxed text-muted">
+            <p className="mt-2 text-base leading-relaxed text-muted">
               {t(item.prerequisites || t('Không có yêu cầu đầu vào bổ sung.'))}
             </p>
           </Card>
           <Card>
             <div className="mb-4 flex items-center justify-between gap-3">
-              <h2 className="text-lg font-bold">{t('Nội dung khóa học')}</h2>
+              <h2 className="text-xl font-bold">{t('Nội dung khóa học')}</h2>
               {t(
                 lessons.data && (
                   <Badge tone="neutral">
@@ -231,10 +232,10 @@ export function CourseDetail({ id }) {
                       {t(String(lesson.position).padStart(2, '0'))}
                     </span>
                     <div className="min-w-0 flex-1">
-                      <strong className="block text-sm">
+                      <strong className="block text-base">
                         {t(lesson.title)}
                       </strong>
-                      <span className="mt-1 block text-[11px] text-muted">
+                      <span className="mt-1 block text-base text-muted">
                         {t('Theory · Vocabulary · Grammar')}
                         {t(lesson.quiz_id ? t(' · Quiz') : t(''))}
                       </span>
@@ -242,7 +243,7 @@ export function CourseDetail({ id }) {
                     {t(
                       accessible ? (
                         <a
-                          className="flex shrink-0 items-center gap-1 text-xs font-semibold text-primary-hover"
+                          className="flex shrink-0 items-center gap-1 text-sm font-semibold text-primary-hover"
                           href={`#/lessons/${lesson.id}`}
                         >
                           {t('Học bài')}
@@ -276,7 +277,7 @@ export function CourseDetail({ id }) {
           <h2 className="mt-3 text-3xl font-bold">
             {t(money(item.price, item.currency))}
           </h2>
-          <p className="mb-5 mt-2 text-xs leading-relaxed text-muted">
+          <p className="mb-5 mt-2 text-sm leading-relaxed text-muted">
             {t('Nội dung demo của đồ án. Không có khoản thanh toán thật.')}
           </p>
           <div className="space-y-3">
@@ -341,7 +342,7 @@ export function CourseDetail({ id }) {
               ),
             )}
           </div>
-          <ul className="mt-6 space-y-3 border-t border-border pt-5 text-xs text-muted">
+          <ul className="mt-6 space-y-3 border-t border-border pt-5 text-sm text-muted">
             <li className="flex items-center gap-2">
               <BookOpen size={16} />
               {t('Nội dung học theo trình độ {0}', { 0: item.level })}
@@ -402,7 +403,7 @@ export function MyLearning() {
                         : t('Đang học'),
                     )}
                   </Badge>
-                  <h2 className="mt-2 text-lg font-bold">{t(item.title)}</h2>
+                  <h2 className="mt-2 text-xl font-bold">{t(item.title)}</h2>
                 </div>
               </div>
               <div className="mt-5">

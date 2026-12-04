@@ -26,25 +26,24 @@ export default function SkillCards() {
               key={skill.id}
               href={`#/learn?section=${skill.id}`}
               className={cx(
-                'group flex min-h-24 items-center gap-3 rounded-2xl border px-3 py-4 transition hover:-translate-y-0.5',
+                'group flex min-w-0 flex-col gap-3 rounded-2xl border px-3 py-4 transition hover:-translate-y-0.5 sm:px-4',
                 styles[skill.tone],
               )}
             >
-              <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-white/80">
-                <Icon size={22} strokeWidth={1.7} />
+              <span className="flex items-center justify-between gap-2">
+                <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-white/80">
+                  <Icon size={22} strokeWidth={1.7} aria-hidden="true" />
+                </span>
+                <ArrowRight size={16} aria-hidden="true" className="shrink-0 opacity-70 transition group-hover:translate-x-0.5" />
               </span>
               <span className="min-w-0">
-                <strong className="block text-xs font-bold text-navy sm:text-sm">
+                <strong className="block text-lg leading-snug font-bold text-navy">
                   {t(skill.label)}
                 </strong>
-                <span className="mt-1 block text-[10px] leading-relaxed text-navy/65">
+                <span className="mt-1 block text-sm leading-snug text-navy/85 sm:text-base">
                   {t(skill.description)}
                 </span>
               </span>
-              <ArrowRight
-                className="ml-auto hidden shrink-0 opacity-60 group-hover:translate-x-0.5 2xl:block"
-                size={16}
-              />
             </a>
           );
         }),

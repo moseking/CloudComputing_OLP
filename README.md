@@ -154,7 +154,7 @@ Ngoài 3 khóa demo ban đầu, có thêm 5 khóa miễn phí A1–C1; mỗi kh�
 
 Dùng bộ chọn Tiếng Việt / English ở đầu trang để đổi ngôn ngữ giao diện; lựa chọn được lưu trên trình duyệt. Phần nội dung học vẫn giữ bài đọc tiếng Anh và phần giải nghĩa phục vụ người học Việt Nam. Trong bài, mở mục Lý thuyết để đọc/nghe; mở Từ vựng để nghe phát âm. Audio là giọng máy Anh–Anh và Anh–Mỹ tạo sẵn, có chọn tốc độ và ẩn transcript; không ghi âm hoặc chấm phát âm. Các MP3 được phục vụ cùng frontend nên không cần API key hay giọng hệ thống.
 
-Dữ liệu nằm trong app/learning_content.json của Course Service và Quiz Service, được seed khi DEMO_MODE=true và SEED_DEMO=true. Seed chỉ thêm bản ghi còn thiếu, giữ nguyên các khóa/dữ liệu cũ. Máy mới cần khởi động cả hai service; máy đang chạy cần rebuild Course, Quiz và frontend để nhận data/audio mới. Sửa JSON không ghi đè dữ liệu đã seed; cần thống nhất cách cập nhật nội dung với Người 2 khi muốn sửa bản ghi đang tồn tại. Không xóa volume để nạp dữ liệu.
+Dữ liệu nằm trong app/learning_content.json của Course Service và Quiz Service, được seed khi DEMO_MODE=true và SEED_DEMO=true. Seed thêm bản ghi còn thiếu theo mã ổn định. Máy mới cần khởi động cả hai service; máy đang chạy cần rebuild Course, Quiz và frontend để nhận data/audio mới. Riêng English First Steps, Everyday English và English at Work có gói nâng cấp sáu bài với đọc/nghe UK/US, từ vựng và bài tự luyện. Khi Course Service chạy seed, gói này chỉ cập nhật các bản ghi khớp đúng nội dung demo gốc và giữ nguyên mã bài, ghi danh, tiến độ và quiz. Các bản ghi từng được quản trị viên sửa giữ nội dung của họ. Không xóa volume để nạp dữ liệu.
 
 Kiểm tra dữ liệu từ thư mục gốc repo, sau khi đã cài requirements-dev:
 

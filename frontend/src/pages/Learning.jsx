@@ -38,6 +38,7 @@ import StudyContent, {
   PronunciationPractice,
 } from '../components/StudyContent.jsx';
 import useLearningAudio from '../hooks/useLearningAudio.js';
+import { normalizeAudioText, parseStudyContent } from '../lib/studyContent.js';
 const sectionIcons = {
   theory: BookOpen,
   vocabulary: Layers,
@@ -127,6 +128,16 @@ export function Lesson({ id, initialSection }) {
     );
   if (!lesson) return <Empty>{t('Không tìm thấy nội dung bài học.')}</Empty>;
   const { previous, next } = lessonNeighbors(list.data?.items || [], id);
+  const studySections = lesson.theory ? parseStudyContent(lesson.theory) : [];
+  const audioByText = audio.manifest?.byText;
+  const hasReadingAudio = studySections.some(({ kind, body }) =>
+    kind === 'reading' && audioByText?.[normalizeAudioText(body)]?.uk,
+  );
+  const hasPronunciation = lesson.vocabulary.some(({ term }) => audioByText?.[normalizeAudioText(term)]?.uk);
+  const audioTabLabels = {
+    theory: hasReadingAudio ? 'Lý thuyết & Nghe' : null,
+    vocabulary: hasPronunciation ? 'Từ vựng & Phát âm' : null,
+  };
   return (
     <>
       {telemetryError && <p role="status" className="mb-4 text-xs text-muted">{t('Chưa ghi nhận được hoạt động học. Nội dung bài học vẫn có thể đọc.')} {t(telemetryError)}</p>}
@@ -190,14 +201,14 @@ export function Lesson({ id, initialSection }) {
                   tabRefs.current[next]?.focus();
                 }}
                 className={cx(
-                  'flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl px-3 text-sm font-semibold transition',
+                  'flex min-h-11 min-w-0 flex-1 items-center justify-center gap-2 rounded-xl px-2 py-2 text-center text-sm font-semibold transition sm:px-3',
                   section === item.id
                     ? 'bg-orange-light text-primary-hover'
                     : 'text-muted hover:bg-slate-50',
                 )}
               >
-                <Icon size={17} />
-                {t(item.label)}
+                <Icon size={17} className="shrink-0" aria-hidden="true" />
+                <span>{t(audioTabLabels[item.id] || item.label)}</span>
               </button>
             );
           }),
@@ -219,7 +230,7 @@ export function Lesson({ id, initialSection }) {
               </h2>
               {t(
                 lesson.theory ? (
-                  <StudyContent text={lesson.theory} audio={audio} />
+                  <StudyContent sections={studySections} audio={audio} />
                 ) : (
                   <Empty compact>{t('Chưa có nội dung lý thuyết.')}</Empty>
                 ),
@@ -281,7 +292,7 @@ export function Lesson({ id, initialSection }) {
                       <h3 className="mt-2 break-words text-xl font-bold text-navy">
                         {t(item.pattern)}
                       </h3>
-                      <p className="mt-3 whitespace-pre-wrap text-sm leading-7 text-slate-600">
+                      <p className="mt-3 whitespace-pre-wrap text-base leading-7 text-slate-600">
                         {t(item.explanation)}
                       </p>
                       <ul className="mt-4 space-y-2 border-l-2 border-emerald-200 pl-4 text-sm italic leading-relaxed text-slate-600">

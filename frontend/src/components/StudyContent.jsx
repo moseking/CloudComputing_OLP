@@ -2,11 +2,7 @@ import { t } from '../lib/i18n.js';
 import React, { useEffect, useRef, useState } from 'react';
 import { ExternalLink, Headphones, Volume2 } from 'lucide-react';
 import { Button, ErrorBox, Select } from './UI.jsx';
-import {
-  normalizeAudioText,
-  parseSourceLine,
-  parseStudyContent,
-} from '../lib/studyContent.js';
+import { normalizeAudioText, parseSourceLine } from '../lib/studyContent.js';
 function AudioPlayer({ text, audio, label }) {
   const [accent, setAccent] = useState('uk');
   const [rate, setRate] = useState('1');
@@ -46,10 +42,10 @@ function AudioPlayer({ text, audio, label }) {
     );
   return (
     <div className="space-y-4 rounded-2xl border border-blue-100 bg-light-blue/60 p-4 sm:p-5">
-      <div className="flex flex-wrap items-center gap-2 text-sm font-semibold text-navy">
+      <div className="flex flex-wrap items-center gap-2 text-base font-semibold text-navy">
         <Headphones size={18} />
         {t(label)}
-        <span className="text-[10px] font-normal text-muted">
+        <span className="text-xs font-normal text-muted">
           {t('Giọng máy · tự luyện')}
         </span>
       </div>
@@ -118,7 +114,7 @@ function ReadingSection({ body, audio }) {
   return (
     <section className="space-y-4">
       <h3 className="text-xl font-bold">{t('Reading & Listening')}</h3>
-      <p className="text-xs leading-relaxed text-muted">
+      <p className="text-sm leading-relaxed text-muted">
         {t(
           'Nghe một lượt để nắm ý chính, nghe lại để tìm chi tiết, rồi đối chiếu bài đọc. Bạn có thể ẩn transcript khi nghe.',
         )}
@@ -135,7 +131,7 @@ function ReadingSection({ body, audio }) {
       {t(
         visible && (
           <p
-            className="reading-transcript whitespace-pre-wrap rounded-2xl border border-border bg-slate-50 p-5 text-[15px] leading-8 text-slate-600"
+            className="reading-transcript whitespace-pre-wrap rounded-2xl border border-border bg-slate-50 p-5 text-lg leading-8 text-slate-600"
             lang="en"
           >
             {t(body)}
@@ -145,11 +141,19 @@ function ReadingSection({ body, audio }) {
     </section>
   );
 }
-export default function StudyContent({ text, audio }) {
+export default function StudyContent({ sections, audio }) {
+  const readingIndex = sections.findIndex(({ kind }) => kind === 'reading');
+  const orderedSections = readingIndex > 0
+    ? [sections[readingIndex], ...sections.slice(0, readingIndex), ...sections.slice(readingIndex + 1)]
+    : sections;
+
   return (
     <div className="mt-5 space-y-8">
+      {readingIndex === -1 && (
+        <p className="text-sm text-muted">{t('Bài này chưa có audio bài đọc.')}</p>
+      )}
       {t(
-        parseStudyContent(text).map((section, index) =>
+        orderedSections.map((section, index) =>
           section.kind === 'reading' ? (
             <ReadingSection key={index} body={section.body} audio={audio} />
           ) : section.kind === 'sources' ? (
@@ -193,7 +197,7 @@ export default function StudyContent({ text, audio }) {
                   </h3>
                 ),
               )}
-              <p className="whitespace-pre-wrap text-[15px] leading-8 text-slate-600">
+              <p className="whitespace-pre-wrap text-lg leading-8 text-slate-600">
                 {t(section.body)}
               </p>
             </section>
@@ -205,14 +209,12 @@ export default function StudyContent({ text, audio }) {
 }
 export function PronunciationPractice({ words, audio }) {
   const [index, setIndex] = useState('0');
-  const word = words[Number(index)] || words[0];
-  if (
-    !word ||
-    (!audio.loading &&
-      !audio.error &&
-      !audio.manifest?.byText[normalizeAudioText(word.term)])
-  )
-    return null;
+  const availableWords = audio.manifest
+    ? words.filter(({ term }) => audio.manifest.byText[normalizeAudioText(term)]?.uk)
+    : words;
+  const selectedIndex = availableWords[Number(index)] ? index : '0';
+  const word = availableWords[Number(selectedIndex)];
+  if (!word) return null;
   return (
     <section className="mb-6 space-y-4 rounded-2xl border border-orange-100 bg-orange-light/40 p-4 sm:p-5">
       <h3 className="flex items-center gap-2 text-base font-bold">
@@ -221,11 +223,11 @@ export function PronunciationPractice({ words, audio }) {
       </h3>
       <Select
         label={t('Từ muốn luyện phát âm')}
-        value={index}
+        value={selectedIndex}
         onChange={(event) => setIndex(event.target.value)}
       >
         {t(
-          words.map((item, i) => (
+          availableWords.map((item, i) => (
             <option key={i} value={String(i)}>
               {t(item.term)} — {t(item.meaning)}
             </option>
@@ -237,7 +239,7 @@ export function PronunciationPractice({ words, audio }) {
         audio={audio}
         label={t('Nghe phát âm từ')}
       />
-      <p className="text-xs leading-relaxed text-muted">
+      <p className="text-sm leading-relaxed text-muted">
         {t(
           'Nghe mẫu, đọc lại và so sánh hai giọng. Bài tự luyện hiện chưa ghi âm hoặc chấm điểm phát âm. Phiên âm trên flashcard, nếu có, dùng mẫu Anh–Anh; giọng đọc có thể khác theo accent.',
         )}

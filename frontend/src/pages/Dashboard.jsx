@@ -87,7 +87,7 @@ function ContinueCard({ items, loading, error, onRetry }) {
           {t('CEFR ')}
           {t(course.level)}
         </Badge>
-        <h3 className="mt-1.5 text-sm font-bold sm:text-base">
+        <h3 className="mt-1.5 text-base font-bold sm:text-base">
           {t(course.title)}
         </h3>
         <p className="mt-1 line-clamp-1 text-xs text-muted">
@@ -135,7 +135,7 @@ function Journey({ summary, loading, hasError }) {
   return (
     <Card className="h-fit">
       <div className="flex items-center justify-between">
-        <h2 className="text-base font-bold">{t('Your learning journey')}</h2>
+        <h2 className="text-xl font-bold">{t('Your learning journey')}</h2>
         <a
           href="#/progress"
           aria-label={t('Xem tiến độ học tập')}
@@ -197,12 +197,12 @@ function Journey({ summary, loading, hasError }) {
                     </strong>
                   </div>
                 </div>
-                <p className="mt-1 text-xs leading-relaxed text-muted">
+                <p className="mt-1 text-sm leading-relaxed text-muted">
                   {t('Bài đã hoàn thành')}
                 </p>
               </div>
               <div className="min-w-0">
-                <p className="text-sm font-bold">
+                <p className="text-base font-bold">
                   {t(
                     summary.total > 0 && summary.percent === 100
                       ? t('Hoàn thành mục tiêu!')
@@ -211,7 +211,7 @@ function Journey({ summary, loading, hasError }) {
                         : t('Bạn đã sẵn sàng?'),
                   )}
                 </p>
-                <p className="mt-2 text-xs leading-relaxed text-muted">
+                <p className="mt-2 text-sm leading-relaxed text-muted">
                   {t(
                     summary.courses
                       ? t('{0} khóa học trong hành trình của bạn.', {
@@ -224,14 +224,14 @@ function Journey({ summary, loading, hasError }) {
             </div>
             <div className="mt-5 grid grid-cols-2 gap-3 border-t border-border pt-4">
               <div>
-                <p className="text-lg font-bold">{t(summary.percent)}%</p>
-                <p className="text-[10px] text-muted">{t('Tiến độ tổng')}</p>
+                <p className="text-xl font-bold">{t(summary.percent)}%</p>
+                <p className="text-xs text-muted">{t('Tiến độ tổng')}</p>
               </div>
               <div>
-                <p className="text-lg font-bold">
+                <p className="text-xl font-bold">
                   {t(summary.finishedCourses)}
                 </p>
-                <p className="text-[10px] text-muted">
+                <p className="text-xs text-muted">
                   {t('Khóa đã hoàn thành')}
                 </p>
               </div>
@@ -251,7 +251,7 @@ export default function Dashboard() {
   const owned = new Set(enrolled.data?.items.map((item) => item.course_id));
   const continueCourse = selectContinueCourse(enrolled.data?.items);
   return (
-    <div className="grid grid-cols-1 gap-6 2xl:gap-7 xl:grid-cols-[minmax(0,1fr)_288px]">
+    <div className="grid grid-cols-1 gap-6 2xl:gap-7 xl:grid-cols-[minmax(0,1fr)_326px]">
       <div className="min-w-0 space-y-6">
         <Hero
           user={user}
@@ -265,10 +265,10 @@ export default function Dashboard() {
         <ActivityPanel compact />
         <section>
           <div className="mb-4 flex items-center justify-between">
-            <h2 className="text-lg font-bold">{t('Continue Learning')}</h2>
+            <h2 className="text-xl font-bold">{t('Continue Learning')}</h2>
             <a
               href="#/my-learning"
-              className="text-xs font-semibold text-primary-hover"
+              className="text-sm font-semibold text-primary-hover"
             >
               {t('See all')}
             </a>
@@ -281,15 +281,15 @@ export default function Dashboard() {
           />
         </section>
         <section>
-          <h2 className="mb-4 text-lg font-bold">{t('Build Your Skills')}</h2>
+          <h2 className="mb-4 text-2xl font-bold">{t('Build Your Skills')}</h2>
           <SkillCards />
         </section>
         <section>
-          <div className="mb-4 flex items-center justify-between">
-            <h2 className="text-lg font-bold">{t('Explore Courses')}</h2>
+          <div className="mb-4 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2">
+            <h2 className="text-2xl font-bold">{t('Explore Courses')}</h2>
             <a
               href="#/courses"
-              className="text-xs font-semibold text-primary-hover"
+              className="text-base font-semibold text-primary-hover"
             >
               {t('See all')}
             </a>
@@ -319,16 +319,16 @@ export default function Dashboard() {
       </div>
       <aside className="grid min-w-0 grid-cols-1 content-start gap-5 sm:grid-cols-2 xl:grid-cols-1">
         <Card>
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 className="text-base font-bold">{t('Hồ sơ học tập')}</h2>
-            <a href="#/profile" className="text-xs font-semibold text-primary-hover">{t('Cập nhật hồ sơ')}</a>
+          <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+            <h2 className="text-xl font-bold">{t('Hồ sơ học tập')}</h2>
+            <a href="#/profile" className="text-sm font-semibold text-primary-hover">{t('Cập nhật hồ sơ')}</a>
           </div>
           <dl className="mt-4 space-y-4 text-sm">
-            <div><dt className="text-xs text-muted">{t('Trình độ tự đánh giá')}</dt>
+            <div><dt className="text-sm text-muted">{t('Trình độ tự đánh giá')}</dt>
               <dd className="mt-1 font-semibold">{user.self_assessed_level ? `${user.self_assessed_level} — ${t(LEVELS.find(item => item.code === user.self_assessed_level)?.name || user.self_assessed_level)}` : t('Chưa xác định')}</dd>
             </div>
-            <div><dt className="text-xs text-muted">{t('Ngôn ngữ quan tâm')}</dt>
-              <dd className="mt-2 flex flex-wrap gap-2">{user.language_preferences.length ? user.language_preferences.map(item => <Badge key={item.language_code}>{item.language_code} · {item.level}</Badge>) : <span className="text-xs text-muted">{t('Thêm ngôn ngữ và trình độ trong hồ sơ để đặt mục tiêu học.')}</span>}</dd>
+            <div><dt className="text-sm text-muted">{t('Ngôn ngữ quan tâm')}</dt>
+              <dd className="mt-2 flex flex-wrap gap-2">{user.language_preferences.length ? user.language_preferences.map(item => <Badge key={item.language_code}>{item.language_code} · {item.level}</Badge>) : <span className="text-sm text-muted">{t('Thêm ngôn ngữ và trình độ trong hồ sơ để đặt mục tiêu học.')}</span>}</dd>
             </div>
           </dl>
         </Card>
@@ -339,7 +339,7 @@ export default function Dashboard() {
         />
         <Card>
           <div className="flex items-center justify-between">
-            <h2 className="text-base font-bold">{t('Recent results')}</h2>
+            <h2 className="text-xl font-bold">{t('Recent results')}</h2>
             <Trophy size={19} className="text-orange" />
           </div>
           {t(results.loading && <Loading />)}
@@ -353,14 +353,14 @@ export default function Dashboard() {
                   className="mx-auto mb-3 h-16 w-22 object-contain"
                   loading="lazy"
                 />
-                <p className="text-xs leading-relaxed text-muted">
+                <p className="text-sm leading-relaxed text-muted">
                   {t('Một bài Quiz nhỏ,')}
                   <br />
                   {t('một bước tiến mới.')}
                 </p>
                 <a
                   href="#/quizzes"
-                  className="mt-3 inline-block text-xs font-semibold text-primary-hover"
+                  className="mt-3 inline-block text-sm font-semibold text-primary-hover"
                 >
                   {t('Khám phá Quiz →')}
                 </a>
@@ -381,7 +381,7 @@ export default function Dashboard() {
                         <strong className="block truncate text-xs">
                           {t(item.title)}
                         </strong>
-                        <span className="text-[10px] text-muted">
+                        <span className="text-xs text-muted">
                           {t(dateTime(item.submitted_at))}
                         </span>
                       </span>

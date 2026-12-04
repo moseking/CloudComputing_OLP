@@ -267,7 +267,7 @@ export function Empty({
     </div>
   );
 }
-export function PageTitle({ eyebrow, title, children, action }) {
+export function PageTitle({ eyebrow, title, children, action, descriptionClassName = 'text-sm' }) {
   return (
     <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
       <div>
@@ -283,7 +283,7 @@ export function PageTitle({ eyebrow, title, children, action }) {
         </h1>
         {t(
           children && (
-            <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted">
+            <p className={cx('mt-2 max-w-2xl leading-relaxed text-muted', descriptionClassName)}>
               {t(children)}
             </p>
           ),
@@ -412,10 +412,10 @@ const thumbnailPositions = {
 };
 export function CourseCard({ course, enrolled = false, compact = false }) {
   return (
-    <article className="course-card group overflow-hidden rounded-2xl border border-border bg-white shadow-card transition hover:-translate-y-0.5 hover:shadow-lg">
+    <article className="course-card group flex min-w-0 flex-col overflow-hidden rounded-2xl border border-border bg-white shadow-card transition hover:-translate-y-0.5 hover:shadow-lg">
       <a
         href={`#/courses/${course.id}`}
-        className="relative block overflow-hidden"
+        className="relative block shrink-0 overflow-hidden"
       >
         <img
           src={ASSETS.background}
@@ -432,9 +432,9 @@ export function CourseCard({ course, enrolled = false, compact = false }) {
           width="420"
           height="200"
         />
-        <Badge className="absolute left-3 top-3 border border-white/70 bg-white/95 text-navy">
+        <span className="absolute left-3 top-3 rounded-lg border border-white/70 bg-white/95 px-2.5 py-1 text-sm font-semibold text-navy">
           {t(course.level)}
-        </Badge>
+        </span>
         {t(
           enrolled && (
             <span className="absolute bottom-3 right-3 flex size-6 items-center justify-center rounded-full bg-success text-white">
@@ -443,8 +443,8 @@ export function CourseCard({ course, enrolled = false, compact = false }) {
           ),
         )}
       </a>
-      <div className={compact ? 'p-3.5' : 'p-5'}>
-        <p className="text-[11px] font-medium text-muted">
+      <div className={cx('flex flex-1 flex-col', compact ? 'p-4' : 'p-5')}>
+        <p className="text-sm font-medium text-muted">
           {t(course.language)} ·{t(' ')}
           {t(
             LEVELS.find((item) => item.code === course.level)?.name ||
@@ -453,20 +453,20 @@ export function CourseCard({ course, enrolled = false, compact = false }) {
         </p>
         <h2
           className={cx(
-            'mt-1.5 font-bold leading-snug text-navy',
-            compact ? 'text-sm' : 'text-lg',
+            'mt-1.5 mb-3 break-words font-bold leading-snug text-navy',
+            compact ? 'text-lg' : 'text-xl',
           )}
         >
           <a href={`#/courses/${course.id}`}>{t(course.title)}</a>
         </h2>
         {t(
           !compact && (
-            <p className="mt-2 line-clamp-2 min-h-10 text-xs leading-relaxed text-muted">
+            <p className="mb-4 text-base leading-relaxed text-muted">
               {t(course.description)}
             </p>
           ),
         )}
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-border pt-3 text-xs">
+        <div className="mt-auto flex flex-wrap items-center justify-between gap-x-3 gap-y-2 border-t border-border pt-3 text-base">
           <span className="font-semibold text-primary-hover">
             {t(money(course.price, course.currency))}
           </span>

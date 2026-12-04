@@ -41,18 +41,63 @@ LESSONS = [
 ]
 
 
+# Keep the original fixtures as the comparison baseline for existing databases.
+# A course or lesson edited by an administrator is left as it is.
+_original_courses = {row[0]: row for row in COURSES}
+_original_lessons = {row[0]: row for row in LESSONS}
+_revision = json.loads(Path(__file__).with_name('legacy_content_upgrade.json').read_text(encoding='utf-8'))
+
+for index, row in enumerate(COURSES):
+    revision = _revision['courses'][str(row[0])]
+    identity, language, level, title, _, price, prerequisites, _ = row
+    COURSES[index] = (identity, language, level, title, revision['description'], price, prerequisites, revision['goals'])
+
+for index, row in enumerate(LESSONS):
+    revision = _revision['lessons'][str(row[0])]
+    identity, course_id, title, position, _, _, _, _, quiz_id = row
+    LESSONS[index] = (
+        identity, course_id, title, position,
+        revision['theory'], revision['vocabulary'], revision['grammar'], revision['practice'], quiz_id,
+    )
+
 _content = json.loads(Path(__file__).with_name('learning_content.json').read_text(encoding='utf-8'))
 COURSES.extend(_content['courses'])
 LESSONS.extend(_content['lessons'])
 
+
+def upgrade_legacy_course(db, row, previous):
+    identity, language, level, title, description, price, prerequisites, goals = row
+    _, _, _, _, original_description, _, _, original_goals = previous
+    db.execute('''UPDATE courses SET description=%s, learning_goals=%s
+                  WHERE id=%s AND language_code=%s AND level=%s AND title=%s
+                    AND description=%s AND price=%s AND prerequisites=%s AND learning_goals=%s''',
+               (description, goals, identity, language, level, title, original_description, price, prerequisites, original_goals))
+
+
+def upgrade_legacy_lesson(db, row, previous):
+    identity, course_id, title, position, theory, vocabulary, grammar, practice, quiz_id = row
+    db.execute('''UPDATE lessons SET theory=%s, vocabulary=%s, grammar=%s, practice=%s
+                  WHERE id=%s AND course_id=%s AND title=%s AND position=%s
+                    AND theory=%s AND vocabulary=%s AND grammar=%s AND practice=%s
+                    AND quiz_id IS NOT DISTINCT FROM %s''',
+               (theory, Jsonb(vocabulary), Jsonb(grammar), Jsonb(practice), identity, course_id, title, position,
+                previous[4], Jsonb(previous[5]), Jsonb(previous[6]), Jsonb(previous[7]), quiz_id))
+
+
 def seed():
     with connect() as db:
         db.execute("INSERT INTO languages(code,name) VALUES ('en','English') ON CONFLICT DO NOTHING")
-        for identity,language,level,title,description,price,prerequisites,goals in COURSES:
+        for row in COURSES:
+            identity,language,level,title,description,price,prerequisites,goals = row
             db.execute('''INSERT INTO courses(id,language_code,level,title,description,price,prerequisites,learning_goals)
                           VALUES (%s,%s,%s,%s,%s,%s,%s,%s) ON CONFLICT DO NOTHING''',
                        (identity,language,level,title,description,price,prerequisites,goals))
-        for identity,course,title,position,theory,vocabulary,grammar,practice,quiz in LESSONS:
+            if identity in _original_courses:
+                upgrade_legacy_course(db, row, _original_courses[identity])
+        for row in LESSONS:
+            identity,course,title,position,theory,vocabulary,grammar,practice,quiz = row
             db.execute('''INSERT INTO lessons(id,course_id,title,position,theory,vocabulary,grammar,practice,quiz_id)
                           VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s) ON CONFLICT DO NOTHING''',
                        (identity,course,title,position,theory,Jsonb(vocabulary),Jsonb(grammar),Jsonb(practice),quiz))
+            if identity in _original_lessons:
+                upgrade_legacy_lesson(db, row, _original_lessons[identity])

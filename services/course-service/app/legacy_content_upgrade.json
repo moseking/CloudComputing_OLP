@@ -1,0 +1,528 @@
+{
+  "courses": {
+    "1": {
+      "description": "Hai tình huống A1 ở lớp học và bàn đăng ký câu lạc bộ. Luyện chào hỏi, hỏi tên và quê quán, nghe giọng Anh–Anh hoặc Anh–Mỹ rồi viết lời giới thiệu của riêng bạn.",
+      "goals": "Tự giới thiệu trong 3–4 câu, hỏi và xác nhận tên, phân biệt quê quán với nơi đang sống, điền thông tin cơ bản vào phiếu đăng ký."
+    },
+    "2": {
+      "description": "Đọc lịch sinh hoạt, kể về thói quen và rủ bạn lên kế hoạch cuối tuần. Mỗi bài có hai giọng nghe, so sánh mẫu câu và bài viết ngắn có đáp án mẫu.",
+      "goals": "Mô tả một ngày thường và ngày cuối tuần; dùng hiện tại đơn, trạng từ tần suất, be going to và lời rủ phù hợp với ngữ cảnh."
+    },
+    "3": {
+      "description": "Luyện viết email công việc và sắp lịch khi có xung đột. Phân tích email mẫu, nghe trao đổi thực tế và soạn phản hồi có thời hạn hoặc lựa chọn thay thế.",
+      "goals": "Viết email có tiêu đề, yêu cầu và hạn rõ ràng; phản hồi lịch bận một cách lịch sự, xác nhận giờ, địa điểm, thời lượng và việc cần chuẩn bị."
+    }
+  },
+  "lessons": {
+    "11": {
+      "theory": "## Mục tiêu\nChào phù hợp với thời điểm, hỏi tên và giới thiệu bản thân trước lớp.\n\n## Cách dùng\nDùng Hi hoặc Hello để mở lời. Good morning phù hợp vào buổi sáng. Sau lời chào, dùng I’m + tên hoặc My name is + tên. Nice to meet you dùng khi mới gặp. Nếu nghe tên chưa rõ, hỏi lại bằng Is that …? hoặc dùng How do you spell that? để hỏi cách đánh vần.\n\n## Reading\nIt is nine in the morning. Linh is at an English club. A new student sits next to her. Linh says, “Good morning! I’m Linh. What’s your name?” He says, “Hi, I’m Sam.” Linh asks, “Is that S, A, M?” Sam says, “Yes, that’s right. Nice to meet you.” Linh says, “Nice to meet you, too.” Then they write their names on cards.\n\n## Nghe để tìm thông tin\nLượt 1: Hai bạn gặp nhau ở đâu? Lượt 2: Sam đánh vần tên thế nào? Khi nghe xong, mở mục Tự luyện để đối chiếu.\n\n## Nguồn tham khảo\nBritish Council — Present simple: to be | https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2/present-simple-be",
+      "vocabulary": [
+        {
+          "term": "hello",
+          "ipa": "/həˈləʊ/",
+          "meaning": "xin chào",
+          "example": "Hello! I’m Linh."
+        },
+        {
+          "term": "name",
+          "ipa": "/neɪm/",
+          "meaning": "tên",
+          "example": "My name is Sam."
+        },
+        {
+          "term": "spell",
+          "ipa": "/spel/",
+          "meaning": "đánh vần",
+          "example": "Could you spell your name?"
+        },
+        {
+          "term": "morning",
+          "ipa": "/ˈmɔːnɪŋ/",
+          "meaning": "buổi sáng",
+          "example": "Good morning, everyone."
+        },
+        {
+          "term": "student",
+          "ipa": "/ˈstjuːdənt/",
+          "meaning": "học sinh, sinh viên",
+          "example": "Sam is a new student."
+        },
+        {
+          "term": "meet",
+          "ipa": "/miːt/",
+          "meaning": "gặp",
+          "example": "Nice to meet you."
+        }
+      ],
+      "grammar": [
+        {
+          "pattern": "I am / I’m + name",
+          "explanation": "Dùng am với I. Trong hội thoại, I’m tự nhiên hơn. Không dùng I is.",
+          "examples": [
+            "I am Linh.",
+            "Hi, I’m Sam."
+          ]
+        },
+        {
+          "pattern": "What is / What’s your name?",
+          "explanation": "Dùng your khi hỏi tên người đối diện. Dùng my khi trả lời về mình.",
+          "examples": [
+            "What’s your name?",
+            "My name is Sam."
+          ]
+        },
+        {
+          "pattern": "Is that + name?",
+          "explanation": "Hỏi lại để xác nhận. Trả lời Yes, that’s right nếu đúng.",
+          "examples": [
+            "Is that S, A, M?",
+            "Yes, that’s right."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "prompt": "Nghe và ghi nơi hai bạn gặp nhau cùng ba chữ cái của tên Sam.",
+          "example": "They meet at an English club. Sam is S, A, M."
+        },
+        {
+          "prompt": "Sửa câu “I is Linh”, rồi viết thêm cách nói rút gọn.",
+          "example": "I am Linh. → I’m Linh."
+        },
+        {
+          "prompt": "Viết lời giới thiệu ba câu cho buổi học sáng, rồi đọc thành tiếng.",
+          "example": "Good morning! I’m Hoa. Nice to meet you."
+        },
+        {
+          "prompt": "Viết đoạn hội thoại bốn lượt: chào, hỏi tên, xác nhận cách viết và đáp lại.",
+          "example": "A: Hi! What’s your name? B: I’m Mai. A: Is that M, A, I? B: Yes, that’s right."
+        }
+      ]
+    },
+    "12": {
+      "theory": "## Mục tiêu\nHỏi quê quán, nói nơi đang sống và nhắc lại thông tin để xác nhận.\n\n## Cách dùng\nFrom nói về xuất xứ. In đứng trước tên thành phố hoặc quốc gia để chỉ nơi sống. Cùng một người có thể đến từ nơi này và sống ở nơi khác. Dùng Where are you from? để hỏi xuất xứ và Where do you live? để hỏi chỗ ở hiện tại.\n\n## Reading\nMai and Leo are at a club registration desk. The volunteer asks Mai, “Where are you from?” Mai says, “I’m from Hue, but I live in Da Nang now.” Leo is from Manila. He lives in Da Nang, too. The volunteer reads the two forms. “Mai, are you from Da Nang?” Mai says, “No, I’m from Hue. Da Nang is where I live now.” The volunteer changes the form and says, “Thanks for checking.”\n\n## Nghe để tìm thông tin\nLượt 1: Xác định hai người học được nhắc tới. Lượt 2: Ghi hai cột “from” và “lives in” cho mỗi người. Ai sửa thông tin nào trên phiếu?\n\n## Nguồn tham khảo\nBritish Council — Question forms | https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2/question-forms",
+      "vocabulary": [
+        {
+          "term": "from",
+          "ipa": "/frɒm/",
+          "meaning": "từ, đến từ",
+          "example": "Mai is from Hue."
+        },
+        {
+          "term": "live",
+          "ipa": "/lɪv/",
+          "meaning": "sống, sinh sống",
+          "example": "Leo lives in Da Nang."
+        },
+        {
+          "term": "city",
+          "ipa": "/ˈsɪti/",
+          "meaning": "thành phố",
+          "example": "Hue is a city in Viet Nam."
+        },
+        {
+          "term": "country",
+          "ipa": "/ˈkʌntri/",
+          "meaning": "quốc gia",
+          "example": "Which country are you from?"
+        },
+        {
+          "term": "form",
+          "ipa": "/fɔːm/",
+          "meaning": "phiếu, biểu mẫu",
+          "example": "Please check your form."
+        },
+        {
+          "term": "check",
+          "ipa": "/tʃek/",
+          "meaning": "kiểm tra",
+          "example": "Let’s check the two names."
+        }
+      ],
+      "grammar": [
+        {
+          "pattern": "Where + am/is/are + subject + from?",
+          "explanation": "Chọn động từ be theo chủ ngữ. Khi hỏi quê quán, giữ from ở cuối câu.",
+          "examples": [
+            "Where are you from?",
+            "Where is Leo from?"
+          ]
+        },
+        {
+          "pattern": "Subject + be from … / live in …",
+          "explanation": "Dùng be from cho quê quán và live in cho nơi đang sống. Thêm -s với he/she khi nói lives.",
+          "examples": [
+            "I’m from Hue, but I live in Da Nang.",
+            "He lives in Da Nang, too."
+          ]
+        },
+        {
+          "pattern": "Are you from …? — Yes, I am. / No, I’m not.",
+          "explanation": "Dùng câu hỏi có/không để xác nhận thông tin nghe được.",
+          "examples": [
+            "Are you from Hue?",
+            "Yes, I am."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "prompt": "Điền hai cột “from” và “lives in” cho Mai và Leo sau khi nghe.",
+          "example": "Mai: Hue → Da Nang. Leo: Manila → Da Nang."
+        },
+        {
+          "prompt": "Viết lại câu “I live from Hue now” nếu ý bạn là hiện đang sống ở Huế.",
+          "example": "I live in Hue now."
+        },
+        {
+          "prompt": "Ghi thông tin cho một nhân vật giả định: tên, quê quán và nơi ở hiện tại. Viết thành ba câu.",
+          "example": "My name is An. I’m from Can Tho. I live in Ha Noi now."
+        },
+        {
+          "prompt": "Viết rồi đọc thành tiếng hai câu hỏi để phân biệt quê quán và nơi ở.",
+          "example": "Where are you from? Where do you live?"
+        }
+      ]
+    },
+    "21": {
+      "theory": "## Mục tiêu\nMô tả lịch một ngày thường, dùng trạng từ tần suất và so sánh lịch hai người.\n\n## Cách dùng\nDùng hiện tại đơn để nói về việc lặp lại. Với he hoặc she, thêm -s hay -es vào động từ ở câu khẳng định. Trạng từ thường đứng trước động từ chính, nhưng đứng sau be. Dùng at trước giờ, on trước ngày và in trong in the morning.\n\n## Reading\nOn weekdays, I get up at six thirty and make breakfast. I usually leave home at seven fifteen. My sister Hoa works at a bookshop. She starts work at nine and often takes the bus. On Tuesdays, she walks because the shop opens later. We have dinner together at seven. After dinner, I study English for twenty minutes. Hoa is usually tired, so she reads for a while and goes to bed early. Our weekends are different. We never set an alarm on Sundays.\n\n## Nghe để tìm thông tin\nGhi giờ người kể ra khỏi nhà và giờ Hoa bắt đầu làm. Hoa đi bộ ngày nào? Người kể làm gì trong 20 phút sau bữa tối?\n\n## Nguồn tham khảo\nBritish Council — Present simple | https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2/present-simple",
+      "vocabulary": [
+        {
+          "term": "routine",
+          "ipa": "/ruːˈtiːn/",
+          "meaning": "thói quen hằng ngày",
+          "example": "My routine changes on Sundays."
+        },
+        {
+          "term": "weekday",
+          "ipa": "/ˈwiːkdeɪ/",
+          "meaning": "ngày trong tuần",
+          "example": "The shop opens early on weekdays."
+        },
+        {
+          "term": "usually",
+          "ipa": "/ˈjuːʒuəli/",
+          "meaning": "thường xuyên",
+          "example": "I usually leave home early."
+        },
+        {
+          "term": "breakfast",
+          "ipa": "/ˈbrekfəst/",
+          "meaning": "bữa sáng",
+          "example": "We make breakfast at home."
+        },
+        {
+          "term": "leave",
+          "ipa": "/liːv/",
+          "meaning": "rời đi",
+          "example": "What time do you leave home?"
+        },
+        {
+          "term": "alarm",
+          "ipa": "/əˈlɑːm/",
+          "meaning": "báo thức",
+          "example": "I set an alarm for six."
+        }
+      ],
+      "grammar": [
+        {
+          "pattern": "He/She + verb-s/-es",
+          "explanation": "Dùng starts hoặc goes với chủ ngữ ngôi thứ ba số ít. Khi có does, động từ chính trở về dạng nguyên mẫu.",
+          "examples": [
+            "Hoa starts at nine.",
+            "Does she start at nine?"
+          ]
+        },
+        {
+          "pattern": "Subject + usually/often + main verb",
+          "explanation": "Đặt trước động từ chính nhưng sau am/is/are.",
+          "examples": [
+            "She often takes the bus.",
+            "Hoa is usually tired."
+          ]
+        },
+        {
+          "pattern": "at + giờ / on + ngày / in + buổi",
+          "explanation": "Chú ý các cụm in the morning và on Tuesdays.",
+          "examples": [
+            "I leave at seven fifteen.",
+            "She walks on Tuesdays."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "prompt": "Lập lịch với ba chi tiết đã nghe: giờ ra khỏi nhà, giờ mở ca của Hoa và hoạt động sau bữa ăn.",
+          "example": "7:15: the speaker leaves home. 9:00: Hoa starts work. After dinner: the speaker studies English for 20 minutes."
+        },
+        {
+          "prompt": "Sửa “She often take the bus. She usually is tired.”",
+          "example": "She often takes the bus. She is usually tired."
+        },
+        {
+          "prompt": "Viết bốn câu về ngày thường của bạn và một điểm khác vào Chủ nhật.",
+          "example": "I get up at seven. I usually walk to work. I have lunch at noon. I study after dinner. On Sundays, I get up later."
+        },
+        {
+          "prompt": "Hỏi một người bạn về giờ bắt đầu học/làm và họ có thường đi xe buýt không.",
+          "example": "What time do you start? Do you usually take the bus?"
+        }
+      ]
+    },
+    "22": {
+      "theory": "## Mục tiêu\nNói về dự định, rủ bạn đi cùng và chốt thời gian gặp mặt rõ ràng.\n\n## Cách dùng\nDùng be going to + động từ nguyên mẫu cho dự định đã có từ trước. Dùng Would you like to …? để mời. Nếu không thể tham gia, nói rõ trở ngại rồi đưa lựa chọn khác. Sau khi đồng ý, nhắc lại ngày, giờ và địa điểm.\n\n## Reading\nNhi: I’m going to visit the city museum this Saturday. Would you like to come?\nSam: I’d love to, but I’m going to help my brother in the morning. Could we go in the afternoon?\nNhi: Yes. The museum closes at five, so let’s meet at two thirty.\nSam: Sounds good. Are we going to meet at the bus stop?\nNhi: No, let’s meet outside the main entrance. Bring your student card for the discount.\nSam: Great. Saturday at two thirty, outside the museum.\n\n## Nghe để tìm thông tin\nLượt 1: Cuộc hẹn có thay đổi so với dự định ban đầu không? Lượt 2: Ghi lại ngày, giờ, cửa gặp và thứ cần mang theo.\n\n## Nguồn tham khảo\nBritish Council — Future forms | https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2/future-forms-will-be-going-present-continuous",
+      "vocabulary": [
+        {
+          "term": "weekend",
+          "ipa": "/ˌwiːkˈend/",
+          "meaning": "cuối tuần",
+          "example": "What are you doing this weekend?"
+        },
+        {
+          "term": "museum",
+          "ipa": "/mjuˈziːəm/",
+          "meaning": "bảo tàng",
+          "example": "The museum closes at five."
+        },
+        {
+          "term": "entrance",
+          "ipa": "/ˈentrəns/",
+          "meaning": "lối vào",
+          "example": "I’ll wait at the main entrance."
+        },
+        {
+          "term": "instead",
+          "ipa": "/ɪnˈsted/",
+          "meaning": "thay vào đó",
+          "example": "Could we go on Sunday instead?"
+        },
+        {
+          "term": "discount",
+          "ipa": "/ˈdɪskaʊnt/",
+          "meaning": "ưu đãi giảm giá",
+          "example": "There’s a student discount."
+        },
+        {
+          "term": "bring",
+          "ipa": "/brɪŋ/",
+          "meaning": "mang theo",
+          "example": "Please bring your student card."
+        }
+      ],
+      "grammar": [
+        {
+          "pattern": "Subject + am/is/are going to + verb",
+          "explanation": "Dùng cho dự định đã có. Động từ sau to ở dạng nguyên mẫu.",
+          "examples": [
+            "I’m going to visit the museum.",
+            "She’s going to help her brother."
+          ]
+        },
+        {
+          "pattern": "Would you like to + verb? / Could we + verb?",
+          "explanation": "Câu đầu để mời; câu thứ hai dùng khi đề xuất thay đổi.",
+          "examples": [
+            "Would you like to come with us?",
+            "Could we meet later?"
+          ]
+        },
+        {
+          "pattern": "Let’s + verb",
+          "explanation": "Đề xuất hành động chung và nhắc rõ thông tin để tránh hiểu nhầm.",
+          "examples": [
+            "Let’s meet at two thirty.",
+            "Let’s wait outside the entrance."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "prompt": "Viết tin nhắn xác nhận đúng lịch hẹn từ đoạn nghe.",
+          "example": "See you on Saturday at 2:30 outside the main entrance. I’ll bring my student card."
+        },
+        {
+          "prompt": "Sửa câu “He going to visits the museum.”",
+          "example": "He is going to visit the museum."
+        },
+        {
+          "prompt": "Rủ bạn đến một nơi bạn chọn, nêu lý do và giờ gặp.",
+          "example": "I’m going to try the new café. Would you like to come? Let’s meet there at three."
+        },
+        {
+          "prompt": "Lịch của bạn bị trùng. Viết lời từ chối lịch sự và đề xuất thời điểm khác.",
+          "example": "I’d love to, but I’m busy on Saturday. Could we go on Sunday instead?"
+        }
+      ]
+    },
+    "31": {
+      "theory": "## Mục tiêu\nViết email công việc có mục đích, yêu cầu thực hiện, thời hạn và phương án nếu trễ.\n\n## Cách dùng\nTiêu đề nên chỉ ra việc cần làm. Nêu bối cảnh trong câu đầu, sau đó cho biết tài liệu nào cần gửi và hạn cụ thể. Phân biệt by Friday (muộn nhất vào thứ Sáu) với on Friday (vào ngày thứ Sáu). Nếu có nguy cơ trễ, nói người nhận cần phản hồi gì để cùng điều chỉnh.\n\n## Reading\nSubject: Please send the updated cost table by Thursday.\nHi Trang,\nI’m preparing the slides for Friday’s client call. Could you send me the updated cost table by 3 p.m. on Thursday? I only need the totals for April and May. Please use the shared project folder so the team can find the latest version. If the numbers are not ready, please let me know by noon on Thursday and tell me when you expect to finish.\nThanks for your help,\nNora.\n\n## Nghe để tìm thông tin\nGhi ba thông tin: tài liệu nào, hạn lúc mấy giờ, và phải báo trước lúc nào nếu chưa xong? Viết lại yêu cầu bằng một câu.\n\n## Nguồn tham khảo\nBritish Council — B1 writing | https://learnenglish.britishcouncil.org/free-resources/writing/b1",
+      "vocabulary": [
+        {
+          "term": "request",
+          "ipa": "/rɪˈkwest/",
+          "meaning": "yêu cầu",
+          "example": "I’m writing to follow up on my request."
+        },
+        {
+          "term": "deadline",
+          "ipa": "/ˈdedlaɪn/",
+          "meaning": "hạn chót",
+          "example": "The deadline is Thursday at three."
+        },
+        {
+          "term": "updated",
+          "ipa": "/ʌpˈdeɪtɪd/",
+          "meaning": "đã cập nhật",
+          "example": "Please send the updated table."
+        },
+        {
+          "term": "shared folder",
+          "ipa": "/ʃeəd ˈfəʊldə/",
+          "meaning": "thư mục dùng chung",
+          "example": "Put the file in the shared folder."
+        },
+        {
+          "term": "confirm",
+          "ipa": "/kənˈfɜːm/",
+          "meaning": "xác nhận",
+          "example": "Could you confirm the totals?"
+        },
+        {
+          "term": "version",
+          "ipa": "/ˈvɜːʃən/",
+          "meaning": "phiên bản",
+          "example": "Use the latest version of the report."
+        }
+      ],
+      "grammar": [
+        {
+          "pattern": "Could you + verb + object + by …?",
+          "explanation": "Yêu cầu lịch sự và cụ thể. Dùng by với hạn chót.",
+          "examples": [
+            "Could you send the cost table by Thursday?",
+            "Could you confirm the totals by noon?"
+          ]
+        },
+        {
+          "pattern": "If + present simple, please + verb",
+          "explanation": "Nêu phương án nếu không thực hiện được, thay vì yêu cầu người nhận tự đoán.",
+          "examples": [
+            "If you need more time, please contact me.",
+            "If the figures change, please update the file."
+          ]
+        },
+        {
+          "pattern": "I’m writing to … / I’m preparing …",
+          "explanation": "Đặt mục đích gần đầu email để người đọc hiểu vì sao yêu cầu này quan trọng.",
+          "examples": [
+            "I’m writing to request the May totals.",
+            "I’m preparing slides for the client call."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "prompt": "Tóm tắt yêu cầu và hai hạn khác nhau trong email.",
+          "example": "Send the updated April and May totals by Thursday at 3 p.m. If they are not ready, notify Nora by noon on Thursday."
+        },
+        {
+          "prompt": "Sửa yêu cầu mơ hồ “Send the file soon.” Hãy chỉ rõ file và hạn.",
+          "example": "Could you send the updated May cost table by Thursday at 3 p.m.?"
+        },
+        {
+          "prompt": "Viết email 60–90 từ xin danh sách người tham gia trước thứ Tư. Có tiêu đề và phương án nếu trễ.",
+          "example": "Subject: Attendee list by Wednesday\nHi Chi, I’m preparing badges for Friday’s workshop. Could you put the final attendee list in the shared folder by 11 a.m. on Wednesday? Please include each person’s name and team. If any names are missing, let me know by Tuesday afternoon and send me the confirmed names first. Thanks for your help, Minh."
+        },
+        {
+          "prompt": "Đọc lại email vừa viết. Liệt kê bốn điểm để người nhận biết cần làm gì.",
+          "example": "Purpose: badges; deliverable: names and teams; deadline: Wednesday at 11 a.m.; fallback: report missing names by Tuesday and share the confirmed list."
+        }
+      ]
+    },
+    "32": {
+      "theory": "## Mục tiêu\nĐưa ra thời gian họp, xử lý lịch trùng và gửi xác nhận có đủ chi tiết.\n\n## Cách dùng\nKhi lịch không phù hợp, nói rõ thời điểm bị trùng và đưa ít nhất một lựa chọn thay thế. Phân biệt Would Tuesday work for you? (đề xuất) với I’ll send an invite for Tuesday at … (xác nhận). Nếu làm việc ở nhiều múi giờ, ghi rõ múi giờ trong lời mời.\n\n## Reading\nAn: Could we review the draft on Tuesday at ten?\nMaya: I have a conflict at ten. I can do Tuesday at two or Wednesday morning.\nAn: Tuesday at two works for me. Let’s keep it to thirty minutes. Is the small meeting room free?\nMaya: It’s booked. Could we meet online instead?\nAn: Of course. I’ll send an invite for Tuesday at two, Viet Nam time. Please read the first two pages of the draft before the call.\nMaya: Thanks. I’ll add my comments to the document before we meet.\n\n## Nghe để tìm thông tin\nTìm giờ bị trùng, hai phương án, lịch chốt và nơi họp. Trước cuộc gọi, mỗi người cần làm gì?\n\n## Nguồn tham khảo\nBritish Council — B1 speaking | https://learnenglish.britishcouncil.org/free-resources/speaking/b1",
+      "vocabulary": [
+        {
+          "term": "available",
+          "ipa": "/əˈveɪləbl/",
+          "meaning": "rảnh, có thể tham gia",
+          "example": "I’m available on Wednesday morning."
+        },
+        {
+          "term": "conflict",
+          "ipa": "/ˈkɒnflɪkt/",
+          "meaning": "lịch trùng",
+          "example": "I have a conflict at ten."
+        },
+        {
+          "term": "alternative",
+          "ipa": "/ɔːlˈtɜːnətɪv/",
+          "meaning": "phương án thay thế",
+          "example": "Is Wednesday an alternative?"
+        },
+        {
+          "term": "invite",
+          "ipa": "/ˈɪnvaɪt/",
+          "meaning": "lời mời, lịch mời",
+          "example": "I’ll send a calendar invite."
+        },
+        {
+          "term": "draft",
+          "ipa": "/drɑːft/",
+          "meaning": "bản nháp",
+          "example": "Please read the draft before the meeting."
+        },
+        {
+          "term": "agenda",
+          "ipa": "/əˈdʒendə/",
+          "meaning": "nội dung thảo luận",
+          "example": "I’ll attach a short agenda."
+        }
+      ],
+      "grammar": [
+        {
+          "pattern": "Could we …? / Would … work for you?",
+          "explanation": "Dùng để đề xuất. Nêu ngày và giờ cụ thể khi có thể.",
+          "examples": [
+            "Could we move the meeting to Wednesday?",
+            "Would Tuesday at two work for you?"
+          ]
+        },
+        {
+          "pattern": "If + present simple, … can + verb",
+          "explanation": "Dùng để đưa phương án dự phòng có điều kiện.",
+          "examples": [
+            "If the room is booked, we can meet online.",
+            "If Tuesday is difficult, we can try Wednesday."
+          ]
+        },
+        {
+          "pattern": "Let’s confirm … / I’ll send …",
+          "explanation": "Dùng khi hai bên đã đồng ý. Nhắc lại múi giờ, thời lượng và việc cần chuẩn bị.",
+          "examples": [
+            "Let’s confirm Tuesday at two, Viet Nam time.",
+            "I’ll send a calendar invite for a 30-minute call."
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "prompt": "Ghi lịch đã chốt từ đoạn nghe thành một dòng lời mời lịch.",
+          "example": "Draft review | Tuesday, 2:00–2:30 p.m. Viet Nam time | Online | Read pages 1–2 before the call."
+        },
+        {
+          "prompt": "Bạn bị trùng lịch lúc 10 giờ. Trả lời lịch sự và đề xuất hai giờ khác.",
+          "example": "I have a conflict at ten. Would Tuesday at two or Wednesday at nine work for you?"
+        },
+        {
+          "prompt": "Viết xác nhận cuộc họp từ các dữ kiện: thứ Sáu, 14:00 ICT, 25 phút, họp online, mang số liệu tháng Năm.",
+          "example": "Let’s confirm Friday at 2 p.m. ICT for a 25-minute online call. Please have the May figures ready."
+        },
+        {
+          "prompt": "Đọc một tin nhắn “See you on Tuesday.” Nêu các chi tiết bạn cần hỏi lại.",
+          "example": "What time and time zone? How long is the meeting? Is it online or in a room? What should I prepare?"
+        }
+      ]
+    }
+  }
+}

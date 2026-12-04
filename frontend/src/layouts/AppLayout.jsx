@@ -2,7 +2,7 @@ import LanguageSelect from '../components/LanguageSelect.jsx';
 import { NotificationBell } from '../pages/UserFeatures.jsx';
 import { t } from '../lib/i18n.js';
 import { brandAccessibleName, accountAccessibleName } from '../lib/accessibility.js';
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import {
   ArrowRight,
   Bell,
@@ -132,12 +132,22 @@ export function Brand({ dark = false, collapsed = false }) {
     </a>
   );
 }
-function Sidebar({ route, user, collapsed, onCollapse, onClose, onPlus }) {
+const plusDismissalKey = 'oelp.sidebar.plus-dismissed';
+
+function Sidebar({ route, user, collapsed, onCollapse, onClose, plusDismissed, onDismissPlus }) {
+  const plusLink = useRef(null);
+  const showPlusCard = !collapsed && !plusDismissed;
+
+  function dismissPlus() {
+    plusLink.current?.focus({ preventScroll: true });
+    onDismissPlus();
+  }
+
   return (
     <div className="relative flex h-full flex-col overflow-hidden bg-linear-to-br from-navy to-dark-navy text-white">
       <div
         className={cx(
-          'flex items-center justify-between gap-1',
+          'flex shrink-0 items-center justify-between gap-1',
           collapsed ? 'px-3 py-5' : 'px-4 py-5',
         )}
       >
@@ -155,98 +165,126 @@ function Sidebar({ route, user, collapsed, onCollapse, onClose, onPlus }) {
         )}
       </div>
       <div className="sidebar-wave h-5 shrink-0 bg-orange" />
-      <nav
-        aria-label={t('Điều hướng chính')}
+      <div
         className={cx(
-          'mt-3 flex-1 space-y-1 overflow-y-auto pb-4',
+          'sidebar-scroll min-h-0 flex-1 overflow-y-auto overscroll-y-contain py-3',
           collapsed ? 'px-3' : 'px-4',
         )}
       >
-        {t(
-          navigation.map(({ label, href, icon: Icon, active }) => (
-            <a
-              key={label}
-              href={`#${href}`}
-              onClick={onClose}
-              title={t(collapsed ? t(label) : t(undefined))}
-              aria-current={
-                active(route.path, route.query) ? 'page' : undefined
-              }
-              className={cx(
-                'flex min-h-11 items-center gap-3 rounded-xl px-3.5 text-[13px] font-medium transition-colors',
-                active(route.path, route.query)
-                  ? 'bg-orange text-white shadow-orange'
-                  : 'text-slate-200 hover:bg-white/8 hover:text-white',
-                collapsed && 'justify-center px-0',
-              )}
-            >
-              <Icon size={21} strokeWidth={1.7} className="shrink-0" />
-              <span className={collapsed ? 'sr-only' : ''}>{t(label)}</span>
-            </a>
-          )),
-        )}
-        <div className="my-4 border-t border-white/10" />
-        {[['/recent-lessons','Bài học gần đây'],['/activity','Hoạt động học tập'],['/leaderboard','Bảng hoạt động cộng đồng'],['/notifications','Thông báo'],['/sessions','Phiên đăng nhập']].map(([href,label]) => <a key={href} href={`#${href}`} onClick={onClose} aria-current={route.path===href?'page':undefined} title={t(label)} className={cx('flex min-h-11 items-center gap-3 rounded-xl px-3.5 text-[13px] transition hover:bg-white/8',route.path===href?'bg-orange text-white':'text-slate-200',collapsed&&'justify-center px-0')}><BookOpen size={20}/><span className={collapsed?'sr-only':''}>{t(label)}</span></a>)}
-        <a
-          href="#/payments"
-          onClick={onClose}
-          title={t('Giao dịch')}
-          className={cx(
-            'flex min-h-11 items-center gap-3 rounded-xl px-3.5 text-[13px] transition hover:bg-white/8',
-            route.path === '/payments'
-              ? 'bg-white/12 text-white'
-              : 'text-slate-300',
-            collapsed && 'justify-center px-0',
+        <nav aria-label={t('Điều hướng chính')} className="space-y-1">
+          {t(
+            navigation.map(({ label, href, icon: Icon, active }) => (
+              <a
+                key={label}
+                href={`#${href}`}
+                onClick={onClose}
+                title={t(collapsed ? t(label) : t(undefined))}
+                aria-current={
+                  active(route.path, route.query) ? 'page' : undefined
+                }
+                className={cx(
+                  'flex min-h-11 items-center gap-3 rounded-xl px-3.5 text-sm font-medium transition-colors',
+                  active(route.path, route.query)
+                    ? 'bg-orange text-white shadow-orange'
+                    : 'text-slate-200 hover:bg-white/8 hover:text-white',
+                  collapsed && 'justify-center px-0',
+                )}
+              >
+                <Icon size={21} strokeWidth={1.7} className="shrink-0" />
+                <span className={collapsed ? 'sr-only' : ''}>{t(label)}</span>
+              </a>
+            )),
           )}
-        >
-          <Wallet size={20} />
-          <span className={collapsed ? 'sr-only' : ''}>{t('Giao dịch')}</span>
-        </a>
-        {t(
-          user.role === 'admin' && (
+          <div className="my-4 border-t border-white/10" />
+          {[['/recent-lessons','Bài học gần đây'],['/activity','Hoạt động học tập'],['/leaderboard','Bảng hoạt động cộng đồng'],['/notifications','Thông báo'],['/sessions','Phiên đăng nhập']].map(([href,label]) => <a key={href} href={`#${href}`} onClick={onClose} aria-current={route.path===href?'page':undefined} title={t(label)} className={cx('flex min-h-11 items-center gap-3 rounded-xl px-3.5 text-sm transition hover:bg-white/8',route.path===href?'bg-orange text-white':'text-slate-200',collapsed&&'justify-center px-0')}><BookOpen size={20}/><span className={collapsed?'sr-only':''}>{t(label)}</span></a>)}
+          <a
+            href="#/payments"
+            onClick={onClose}
+            title={t('Giao dịch')}
+            className={cx(
+              'flex min-h-11 items-center gap-3 rounded-xl px-3.5 text-sm transition hover:bg-white/8',
+              route.path === '/payments'
+                ? 'bg-white/12 text-white'
+                : 'text-slate-300',
+              collapsed && 'justify-center px-0',
+            )}
+          >
+            <Wallet size={20} />
+            <span className={collapsed ? 'sr-only' : ''}>{t('Giao dịch')}</span>
+          </a>
+          {t(
+            user.role === 'admin' && (
+              <a
+                href="#/admin"
+                onClick={onClose}
+                title={t('Quản trị nội dung')}
+                className={cx(
+                  'flex min-h-11 items-center gap-3 rounded-xl px-3.5 text-sm transition hover:bg-white/8',
+                  route.path === '/admin'
+                    ? 'bg-white/12 text-white'
+                    : 'text-slate-300',
+                  collapsed && 'justify-center px-0',
+                )}
+              >
+                <ShieldCheck size={20} />
+                <span className={collapsed ? 'sr-only' : ''}>
+                  {t('Quản trị nội dung')}
+                </span>
+              </a>
+            ),
+          )}
+          <div
+            className={cx(
+              'mt-3',
+              showPlusCard && 'rounded-2xl border border-white/15 bg-white/6 p-4',
+            )}
+          >
+            {showPlusCard && (
+              <>
+                <div className="flex items-center gap-2">
+                  <Crown size={22} aria-hidden="true" className="shrink-0 text-amber-300" />
+                  <strong className="flex-1 text-lg">{t('OELP Plus')}</strong>
+                  <button
+                    type="button"
+                    onClick={dismissPlus}
+                    aria-label={t('Ẩn thẻ OELP Plus')}
+                    className="grid size-9 shrink-0 place-items-center rounded-lg text-slate-300 hover:bg-white/10 hover:text-white"
+                  >
+                    <X size={17} aria-hidden="true" />
+                  </button>
+                </div>
+                <p className="mt-1 text-xs leading-relaxed text-slate-300">
+                  {t('Thêm nhiều hành trình học thú vị. Hãy đón chờ!')}
+                </p>
+              </>
+            )}
             <a
-              href="#/admin"
+              ref={plusLink}
+              href="#/plus"
               onClick={onClose}
-              title={t('Quản trị nội dung')}
+              title={collapsed ? t('OELP Plus') : undefined}
+              aria-current={route.path === '/plus' ? 'page' : undefined}
               className={cx(
-                'flex min-h-11 items-center gap-3 rounded-xl px-3.5 text-[13px] transition hover:bg-white/8',
-                route.path === '/admin'
-                  ? 'bg-white/12 text-white'
-                  : 'text-slate-300',
-                collapsed && 'justify-center px-0',
+                'flex min-h-11 items-center gap-3 text-sm font-medium transition-colors',
+                showPlusCard
+                  ? 'mt-3 justify-center rounded-full bg-orange px-3 text-white hover:bg-primary-hover'
+                  : 'rounded-xl text-slate-200 hover:bg-white/8',
+                !showPlusCard && (collapsed ? 'justify-center' : 'px-3.5'),
+                !showPlusCard && route.path === '/plus' && 'bg-orange text-white',
               )}
             >
-              <ShieldCheck size={20} />
-              <span className={collapsed ? 'sr-only' : ''}>
-                {t('Quản trị nội dung')}
+              {!showPlusCard && <Crown size={20} aria-hidden="true" className="shrink-0 text-amber-300" />}
+              <span className={collapsed ? 'sr-only' : undefined}>
+                {t(showPlusCard ? 'Xem OELP Plus' : 'OELP Plus')}
               </span>
+              {showPlusCard && <ArrowRight size={14} aria-hidden="true" />}
             </a>
-          ),
-        )}
-      </nav>
-      {t(
-        !collapsed && (
-          <div className="mx-4 mb-5 rounded-2xl border border-white/15 bg-white/6 p-4">
-            <div className="flex items-center gap-2 text-lg font-bold">
-              <Crown size={25} className="text-amber-300" />
-              {t('OELP Plus')}
-            </div>
-            <p className="mt-2 text-xs leading-relaxed text-slate-300">
-              {t('Thêm nhiều hành trình học thú vị. Hãy đón chờ!')}
-            </p>
-            <button
-              onClick={onPlus}
-              className="mt-4 min-h-10 w-full rounded-full bg-orange px-4 text-xs font-semibold text-white hover:bg-primary"
-            >
-              {t('Sắp ra mắt')}
-              <ArrowRight size={14} className="ml-1 inline" />
-            </button>
           </div>
-        ),
-      )}
+        </nav>
+      </div>
       <div
         className={cx(
-          'flex items-center gap-3 border-t border-white/10 p-4',
+          'flex shrink-0 items-center gap-3 border-t border-white/10 p-4',
           collapsed && 'justify-center px-1',
         )}
       >
@@ -286,7 +324,7 @@ function Sidebar({ route, user, collapsed, onCollapse, onClose, onPlus }) {
             aria-label={t(
               collapsed ? t('Mở rộng sidebar') : t('Thu gọn sidebar'),
             )}
-            className="hidden min-h-9 items-center justify-center border-t border-white/8 text-slate-400 hover:bg-white/5 lg:flex"
+            className="hidden min-h-9 shrink-0 items-center justify-center border-t border-white/8 text-slate-400 hover:bg-white/5 lg:flex"
           >
             {t(
               collapsed ? (
@@ -305,8 +343,25 @@ export default function AppLayout({ children, route }) {
   const { user, logout } = useAuth();
   const [collapsed, setCollapsed] = useState(false);
   const [drawer, setDrawer] = useState(false);
+  const [plusDismissed, setPlusDismissed] = useState(() => {
+    try {
+      return localStorage.getItem(plusDismissalKey) === '1';
+    } catch {
+      return false;
+    }
+  });
   const [modal, setModal] = useState(null);
   const [search, setSearch] = useState('');
+
+  function dismissPlus() {
+    setPlusDismissed(true);
+    try {
+      localStorage.setItem(plusDismissalKey, '1');
+    } catch {
+      // The card stays hidden for this visit when browser storage is unavailable.
+    }
+  }
+
   function submit(event) {
     event.preventDefault();
     navigate(`/courses?q=${encodeURIComponent(search.trim())}`);
@@ -324,7 +379,8 @@ export default function AppLayout({ children, route }) {
           user={user}
           collapsed={collapsed}
           onCollapse={() => setCollapsed((value) => !value)}
-          onPlus={() => navigate('/plus')}
+          plusDismissed={plusDismissed}
+          onDismissPlus={dismissPlus}
         />
       </aside>
       <Modal
@@ -337,10 +393,8 @@ export default function AppLayout({ children, route }) {
           route={route}
           user={user}
           onClose={() => setDrawer(false)}
-          onPlus={() => {
-            setDrawer(false);
-            navigate('/plus');
-          }}
+          plusDismissed={plusDismissed}
+          onDismissPlus={dismissPlus}
         />
       </Modal>
       <div
@@ -369,7 +423,7 @@ export default function AppLayout({ children, route }) {
               onChange={(event) => setSearch(event.target.value)}
               placeholder={t('Tìm khóa học, trình độ, chủ đề…')}
               maxLength={150}
-              className="min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-slate-400"
+              className="min-w-0 flex-1 bg-transparent text-base outline-none placeholder:text-muted"
             />
             <button
               aria-label={t('Tìm kiếm')}
