@@ -2,8 +2,8 @@
 from uuid import uuid4
 from typing import Annotated
 
-from fastapi import Body, Request, Response
-from . import feature_core as features, user_sessions, user_activity, user_recovery, user_resources
+from fastapi import BackgroundTasks, Body, Request, Response
+from . import feature_core as features, user_sessions, user_activity, user_mail, user_recovery, user_resources
 from psycopg.errors import UniqueViolation
 from pydantic import Field, SecretStr, StringConstraints, field_validator
 
@@ -76,18 +76,27 @@ def profile(identity):
 
 
 @app.post('/api/users/register', status_code=201)
-def register(body: RegisterRequest, request: Request):
+def register(body: RegisterRequest, request: Request, background_tasks: BackgroundTasks):
     features.same_origin(request)
     features.throttle("register:" + features.client_key(request), 30, 600)
+    require_verification = str(features.setting('require_email_verification', 'false')).lower() == 'true'
+    if require_verification and not user_mail.configured():
+        fail(503, 'email_not_configured', 'Dịch vụ email chưa được cấu hình.')
     identity = uuid4()
+    token = None
     try:
         with connect() as db:
-            db.execute('INSERT INTO users(id,email,password_hash,role) VALUES (%s,%s,%s,%s)',
-                       (identity,body.email,hasher.hash(body.password.get_secret_value()),'learner'))
+            db.execute('''INSERT INTO users(id,email,password_hash,role,email_verification_required)
+                          VALUES (%s,%s,%s,%s,%s)''',
+                       (identity,body.email,hasher.hash(body.password.get_secret_value()),'learner',require_verification))
             db.execute('INSERT INTO user_profiles(user_id,display_name) VALUES (%s,%s)', (identity,body.display_name))
+            if require_verification:
+                token = user_recovery.issue(db, identity, 'signup_email', body.email)
     except UniqueViolation:
         fail(409, 'email_exists', 'Email đã được đăng ký.')
-    return {'user': profile(identity)}
+    if token:
+        user_recovery.send_signup_verification(background_tasks, body.email, token)
+    return {'user': profile(identity), 'email_verification_required': require_verification}
 
 
 @app.post('/api/users/login')
@@ -96,10 +105,13 @@ def login(body: LoginRequest, request: Request, response: Response):
     features.throttle("login-ip:" + features.client_key(request), 100, 300)
     features.throttle("login-email:" + body.email, 30, 300)
     with connect() as db:
-        row = db.execute('SELECT id,role,password_hash FROM users WHERE email=%s', (body.email,)).fetchone()
+        row = db.execute('''SELECT id,role,password_hash,email_verification_required,email_verified_at
+                            FROM users WHERE email=%s''', (body.email,)).fetchone()
         valid = verify_password(row['password_hash'] if row else dummy_hash, body.password.get_secret_value())
         if not row or not valid:
             fail(401, 'invalid_credentials', 'Email hoặc mật khẩu chưa đúng.')
+        if row.get('email_verification_required') and not row.get('email_verified_at'):
+            fail(403, 'email_verification_required', 'Vui lòng xác minh email trước khi đăng nhập.')
         if hasher.check_needs_rehash(row['password_hash']):
             db.execute('UPDATE users SET password_hash=%s WHERE id=%s', (hasher.hash(body.password.get_secret_value()),row['id']))
     token, lifetime = user_sessions.create_session(row, request, response)

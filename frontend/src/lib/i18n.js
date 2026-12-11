@@ -91,6 +91,7 @@ const englishErrors = {
   csrf_failed: 'The request could not be verified. Please reload the page.',
   rate_limited: 'Too many requests. Please try again later.',
   email_not_configured: 'Email delivery is not configured.',
+  email_verification_required: 'Verify your email before signing in.',
   invalid_action_token: 'This link is invalid or has expired.',
   invalid_avatar: 'Please choose a valid JPEG, PNG or WebP image.',
   avatar_too_large: 'Images must be no larger than 2 MB.',

@@ -1,7 +1,7 @@
 from typing import Annotated, Literal
 from uuid import UUID, uuid4
 
-from fastapi import Header, HTTPException, Response
+from fastapi import Header, HTTPException, Query, Response
 from psycopg.errors import UniqueViolation
 from pydantic import Field
 
@@ -37,6 +37,24 @@ def existing_request(db,user_id,key,course_id):
 def my_transactions(actor: Actor):
     with connect() as db:
         return {'items':db.execute('SELECT * FROM transactions WHERE user_id=%s ORDER BY created_at DESC',(actor['id'],)).fetchall()}
+
+
+@app.get('/api/payments/admin/transactions')
+def admin_transactions(
+    _actor: Admin,
+    response: Response,
+    status: Literal['PENDING', 'SUCCESS', 'FAILED'] | None = None,
+    limit: Annotated[int, Query(ge=1, le=100)] = 20,
+    offset: Annotated[int, Query(ge=0)] = 0,
+):
+    fields = '''SELECT id, user_id, course_id, course_title, amount, currency,
+                       status, enrollment_confirmed, created_at FROM transactions'''
+    where = ' WHERE status=%s' if status else ''
+    parameters = (status, limit + 1, offset) if status else (limit + 1, offset)
+    with connect() as db:
+        rows = db.execute(fields + where + ' ORDER BY created_at DESC, id DESC LIMIT %s OFFSET %s', parameters).fetchall()
+    response.headers['Cache-Control'] = 'no-store'
+    return {'items': rows[:limit], 'has_more': len(rows) > limit}
 
 
 @app.post('/api/payments',status_code=201)

@@ -2830,5 +2830,61 @@
   "Trang sau": {
     "vi": "Trang sau",
     "en": "Next page"
+  },
+  "Quản trị giao dịch": {
+    "vi": "Quản trị giao dịch",
+    "en": "Manage transactions"
+  },
+  "Xem giao dịch của học viên và xử lý trực tiếp các giao dịch đang chờ.": {
+    "vi": "Xem giao dịch của học viên và xử lý trực tiếp các giao dịch đang chờ.",
+    "en": "View learner transactions and process pending payments directly."
+  },
+  "Trạng thái giao dịch": {
+    "vi": "Trạng thái giao dịch",
+    "en": "Transaction status"
+  },
+  "Tất cả trạng thái": {
+    "vi": "Tất cả trạng thái",
+    "en": "All statuses"
+  },
+  "Đang chờ": {
+    "vi": "Đang chờ",
+    "en": "Pending"
+  },
+  "Thành công": {
+    "vi": "Thành công",
+    "en": "Success"
+  },
+  "Thất bại": {
+    "vi": "Thất bại",
+    "en": "Failed"
+  },
+  "Không có giao dịch ở trạng thái đã chọn.": {
+    "vi": "Không có giao dịch ở trạng thái đã chọn.",
+    "en": "No transactions match the selected status."
+  },
+  "Mã học viên {0}": {
+    "vi": "Mã học viên {0}",
+    "en": "Learner ID {0}"
+  },
+  "Thử lại cấp quyền học": {
+    "vi": "Thử lại cấp quyền học",
+    "en": "Retry granting course access"
+  },
+  "Gửi lại email xác minh": {
+    "vi": "Gửi lại email xác minh",
+    "en": "Resend verification email"
+  },
+  "Email đã được xác minh. Bạn có thể đăng nhập.": {
+    "vi": "Email đã được xác minh. Bạn có thể đăng nhập.",
+    "en": "Your email is verified. You can sign in."
+  },
+  "Xác minh địa chỉ email để hoàn tất đăng ký tài khoản.": {
+    "vi": "Xác minh địa chỉ email để hoàn tất đăng ký tài khoản.",
+    "en": "Verify your email address to finish creating your account."
+  },
+  "Tài khoản đã được tạo. Hãy kiểm tra email để xác minh trước khi đăng nhập.": {
+    "vi": "Tài khoản đã được tạo. Hãy kiểm tra email để xác minh trước khi đăng nhập.",
+    "en": "Your account is ready. Check your email to verify it before signing in."
   }
 }

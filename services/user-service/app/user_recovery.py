@@ -23,6 +23,53 @@ def issue(db,user_id,purpose,new_email=None):
       VALUES (%s,%s,%s,%s,%s,%s)''',(f.digest(value),user_id,purpose,new_email,timestamp,timestamp+timedelta(minutes=20)))
     return value
 
+def send_signup_verification(background_tasks, email, token):
+    base_url = f.setting('public_app_url', 'http://localhost:8088').rstrip('/')
+    background_tasks.add_task(user_mail.send, email, 'OELP: Verify your email',
+                              base_url + '/#/verify-registration-email?token=' + token)
+
+
+@router.post('/resend-verification', status_code=202)
+def resend_verification(body: Forgot, request: Request, background_tasks: BackgroundTasks):
+    f.same_origin(request)
+    if not user_mail.configured():
+        fail(503, 'email_not_configured', 'Dịch vụ email chưa được cấu hình.')
+    f.throttle('signup-resend-ip:' + f.client_key(request), 30, 600)
+    f.throttle('signup-resend-email:' + body.email, 5, 600)
+    token = None
+    with f.connect() as db:
+        user = db.execute('''SELECT id FROM users WHERE email=%s AND email_verification_required
+                             AND email_verified_at IS NULL FOR UPDATE''', (body.email,)).fetchone()
+        if user:
+            token = issue(db, user['id'], 'signup_email', body.email)
+    if token:
+        send_signup_verification(background_tasks, body.email, token)
+    return GENERIC
+
+
+@router.post('/verify-registration-email')
+def verify_registration_email(body: Token, request: Request):
+    f.same_origin(request)
+    f.throttle('signup-verify-ip:' + f.client_key(request), 30, 600)
+    token_hash = f.digest(body.token.get_secret_value())
+    invalid = 'Liên kết không hợp lệ hoặc đã hết hạn.'
+    with f.connect() as db:
+        target = db.execute("SELECT user_id FROM user_action_tokens WHERE token_hash=%s AND purpose='signup_email'",
+                            (token_hash,)).fetchone()
+        if not target:
+            fail(400, 'invalid_action_token', invalid)
+        user = db.execute('SELECT email,email_verified_at FROM users WHERE id=%s FOR UPDATE',
+                          (target['user_id'],)).fetchone()
+        token = db.execute('SELECT new_email,used_at,expires_at FROM user_action_tokens WHERE token_hash=%s FOR UPDATE',
+                           (token_hash,)).fetchone()
+        timestamp = f.now()
+        if not token or not user or user['email_verified_at'] or user['email'] != token['new_email'] or token['used_at'] or token['expires_at'] <= timestamp:
+            fail(400, 'invalid_action_token', invalid)
+        db.execute('UPDATE users SET email_verified_at=%s WHERE id=%s', (timestamp, target['user_id']))
+        db.execute('UPDATE user_action_tokens SET used_at=%s WHERE token_hash=%s', (timestamp, token_hash))
+    return {'verified': True}
+
+
 @router.post('/me/email-change',status_code=202)
 def change_email(body:ChangeEmail,actor:Actor,request:Request,background_tasks:BackgroundTasks):
     f.same_origin(request)
@@ -48,7 +95,7 @@ def verify_email(body:Token,request:Request):
         with f.connect() as db:
             row=db.execute('SELECT * FROM user_action_tokens WHERE token_hash=%s AND purpose=%s FOR UPDATE',(f.digest(body.token.get_secret_value()),'email_change')).fetchone()
             if not row or row['used_at'] or row['expires_at']<=f.now():fail(400,'invalid_action_token','Liên kết không hợp lệ hoặc đã hết hạn.')
-            db.execute('UPDATE users SET email=%s WHERE id=%s',(row['new_email'],row['user_id']))
+            db.execute('UPDATE users SET email=%s,email_verified_at=%s WHERE id=%s',(row['new_email'],f.now(),row['user_id']))
             db.execute('UPDATE user_action_tokens SET used_at=%s WHERE token_hash=%s',(f.now(),row['token_hash']))
             f.revoke_sessions(db,row['user_id'])
             f.notify(db,row['user_id'],'email_verified','Email đã được xác minh','Email đăng nhập của bạn đã được cập nhật. Các phiên đăng nhập đã được thu hồi.')

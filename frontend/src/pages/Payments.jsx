@@ -1,14 +1,14 @@
 import { t } from '../lib/i18n.js';
 import React, { useRef, useState } from 'react';
-import { CreditCard, RefreshCw, ShieldCheck, Wallet } from 'lucide-react';
+import { CreditCard, RefreshCw, Wallet } from 'lucide-react';
 import { api, message } from '../api/client.js';
 import { useAuth } from '../auth.jsx';
+import AdminPayments from './AdminPayments.jsx';
 import {
   Button,
   Card,
   Empty,
   ErrorBox,
-  Input,
   Loading,
   PageTitle,
   Select,
@@ -20,14 +20,16 @@ import {
 } from '../components/UI.jsx';
 export default function Payments({ initialCourse }) {
   const { user } = useAuth();
+  return user.role === 'admin' ? <AdminPayments /> : <LearnerPayments initialCourse={initialCourse} />;
+}
+
+function LearnerPayments({ initialCourse }) {
   const courses = useResource('/api/courses');
   const history = useResource('/api/payments/my-transactions');
   const [courseId, setCourseId] = useState(initialCourse || '');
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
-  const [paymentId, setPaymentId] = useState('');
-  const [result, setResult] = useState(null);
   const idempotency = useRef({
     course: '',
     key: '',
@@ -68,28 +70,6 @@ export default function Payments({ initialCourse }) {
       setSaving(false);
     }
   }
-  async function simulate(scenario) {
-    setSaving(true);
-    setError('');
-    setResult(null);
-    try {
-      const response = await api(
-        `/api/payments/${encodeURIComponent(paymentId)}/simulate-result`,
-        {
-          method: 'POST',
-          body: {
-            scenario,
-          },
-        },
-      );
-      setResult(response);
-      history.reload();
-    } catch (error) {
-      setError(message(error));
-    } finally {
-      setSaving(false);
-    }
-  }
   return (
     <>
       <PageTitle
@@ -102,7 +82,7 @@ export default function Payments({ initialCourse }) {
       </PageTitle>
       <ErrorBox>{t(error || history.error || t(courses.error))}</ErrorBox>
       <SuccessBox>{t(notice)}</SuccessBox>
-      <div className="grid items-start gap-6 xl:grid-cols-2">
+      <div className="max-w-2xl">
         <Card>
           <div className="mb-5 flex items-center gap-3">
             <span className="rounded-xl bg-orange-light p-3 text-primary-hover">
@@ -163,70 +143,6 @@ export default function Payments({ initialCourse }) {
             ),
           )}
         </Card>
-        {t(
-          user.role === 'admin' && (
-            <Card className="admin-panel">
-              <div className="mb-5 flex items-center gap-3">
-                <ShieldCheck size={23} className="text-primary-hover" />
-                <div>
-                  <p className="text-[10px] font-semibold tracking-widest text-primary-hover">
-                    {t('ADMIN / MÔI TRƯỜNG DEMO')}
-                  </p>
-                  <h2 className="mt-1 text-lg font-bold">
-                    {t('Mô phỏng kết quả giao dịch')}
-                  </h2>
-                </div>
-              </div>
-              <p className="mb-5 text-xs leading-relaxed text-muted">
-                {t(
-                  'Nhập mã giao dịch của người học. Máy chủ kiểm tra quyền Admin và chế độ demo.',
-                )}
-              </p>
-              <Input
-                label={t('Mã giao dịch')}
-                value={paymentId}
-                onChange={(event) => setPaymentId(event.target.value)}
-                placeholder={t('UUID giao dịch')}
-              />
-              <div className="mt-5 flex flex-wrap gap-3">
-                <Button
-                  disabled={saving || !paymentId}
-                  onClick={() => simulate('success')}
-                >
-                  {t('Mô phỏng thành công')}
-                </Button>
-                <Button
-                  variant="secondary"
-                  disabled={saving || !paymentId}
-                  onClick={() => simulate('failure')}
-                >
-                  {t('Mô phỏng thất bại')}
-                </Button>
-              </div>
-              {t(
-                result && (
-                  <div
-                    className="simulation-result mt-5 rounded-xl border border-border p-4"
-                    role="status"
-                  >
-                    <StatusBadge status={result.transaction.status} />
-                    <p className="mt-3 text-xs leading-relaxed text-muted">
-                      {t(
-                        result.transaction.enrollment_confirmed
-                          ? t('Course Service đã xác nhận cấp quyền học.')
-                          : result.transaction.status === 'SUCCESS'
-                            ? t(
-                                'Thanh toán đã ghi nhận; quyền học đang chờ xác nhận. Thử lại cùng giao dịch để gửi lại thông báo.',
-                              )
-                            : t('Giao dịch chưa được cấp quyền học.'),
-                      )}
-                    </p>
-                  </div>
-                ),
-              )}
-            </Card>
-          ),
-        )}
       </div>
       <section className="mt-8">
         <div className="mb-4 flex items-center justify-between gap-3">

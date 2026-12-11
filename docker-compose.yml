@@ -62,6 +62,7 @@ services:
       DEMO_LEARNER_PASSWORD: ${DEMO_LEARNER_PASSWORD:-}
       DEMO_ADMIN_EMAIL: ${DEMO_ADMIN_EMAIL:-admin@oelp.local}
       DEMO_ADMIN_PASSWORD: ${DEMO_ADMIN_PASSWORD:-}
+      USER_PUBLIC_APP_URL:
 
   course-service:
     <<: *api

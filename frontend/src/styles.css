@@ -116,6 +116,7 @@
 }
 .sidebar-scroll {
   color-scheme: dark;
+  scrollbar-gutter: stable;
   scrollbar-width: thin;
   scrollbar-color: #7587a2 transparent;
 }

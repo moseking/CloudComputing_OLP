@@ -54,7 +54,7 @@ function unauthorized() {
   window.dispatchEvent(new Event('oelp:unauthorized'));
 }
 export async function api(path, options = {}) {
-  const authEndpoint = /^\/api\/users\/(login|register|refresh|logout|forgot-password|reset-password|verify-email)$/.test(path);
+  const authEndpoint = /^\/api\/users\/(login|register|refresh|logout|forgot-password|reset-password|verify-email|verify-registration-email|resend-verification)$/.test(path);
   let token = readToken();
   if (!authEndpoint && token && tokenExpiresSoon(token) && csrfToken()) {
     try { token = await refreshAccessToken(); }

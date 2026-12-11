@@ -1,0 +1,16 @@
+# User Service needs outbound connectivity when using an external SMTP provider.
+services:
+  user-service:
+    networks: [backend, mail-egress]
+    environment:
+      USER_PUBLIC_APP_URL: ${USER_PUBLIC_APP_URL:?Set USER_PUBLIC_APP_URL}
+      USER_REQUIRE_EMAIL_VERIFICATION: ${USER_REQUIRE_EMAIL_VERIFICATION:-false}
+      USER_SMTP_HOST: ${USER_SMTP_HOST:?Set USER_SMTP_HOST}
+      USER_SMTP_PORT: ${USER_SMTP_PORT:-587}
+      USER_SMTP_SECURITY: ${USER_SMTP_SECURITY:-starttls}
+      USER_SMTP_FROM: ${USER_SMTP_FROM:?Set USER_SMTP_FROM}
+      USER_SMTP_USERNAME: ${USER_SMTP_USERNAME:-}
+      USER_SMTP_PASSWORD: ${USER_SMTP_PASSWORD:-}
+
+networks:
+  mail-egress:

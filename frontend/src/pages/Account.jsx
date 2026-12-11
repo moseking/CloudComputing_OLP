@@ -68,11 +68,13 @@ export function AccountForm({ register = false, returnTo }) {
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
   const [registered, setRegistered] = useState(false);
+  const [needsVerification, setNeedsVerification] = useState(false);
   async function submit(event) {
     event.preventDefault();
     if (submitLock.current) return;
     setError('');
     setRegistered(false);
+    setNeedsVerification(false);
     const data = Object.fromEntries(new FormData(event.currentTarget));
     if (register && data.password !== data.confirm_password) {
       setError('Mật khẩu xác nhận chưa khớp.');
@@ -88,17 +90,19 @@ export function AccountForm({ register = false, returnTo }) {
     setSaving(true);
     try {
       if (register) {
-        await api('/api/users/register', {
+        const result = await api('/api/users/register', {
           method: 'POST',
           body: data,
         });
         setRegistered(true);
+        setNeedsVerification(result.email_verification_required === true);
       } else {
         await login(data);
         navigate(destination);
       }
     } catch (error) {
       setError(message(error));
+      setNeedsVerification(error.code === 'email_verification_required');
     } finally {
       submitLock.current = false;
       setSaving(false);
@@ -144,15 +148,16 @@ export function AccountForm({ register = false, returnTo }) {
             {t(
               registered && (
                 <>
-                  {t('Tài khoản đã được tạo.')}
+                  {t(needsVerification ? 'Tài khoản đã được tạo. Hãy kiểm tra email để xác minh trước khi đăng nhập.' : 'Tài khoản đã được tạo.')}
                   {t(' ')}
-                  <a className="font-semibold underline" href={`#/login?returnTo=${encodeURIComponent(destination)}`}>
+                  {!needsVerification && <a className="font-semibold underline" href={`#/login?returnTo=${encodeURIComponent(destination)}`}>
                     {t('Đăng nhập để bắt đầu học.')}
-                  </a>
+                  </a>}
                 </>
               ),
             )}
           </SuccessBox>
+          {needsVerification && <a href="#/resend-verification" className="block text-sm font-semibold text-primary-hover">{t('Gửi lại email xác minh')}</a>}
         </div>
         <form onSubmit={submit} className="space-y-5">
           {t(

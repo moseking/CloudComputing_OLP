@@ -24,6 +24,10 @@ import Payments from './pages/Payments.jsx';
 import Admin from './pages/Admin.jsx';
 import { RecentLessons, ActivityPanel, Leaderboard, Notifications, Sessions, Plus } from './pages/UserFeatures.jsx';
 import UserSecurity from './pages/UserSecurity.jsx';
+import RegistrationEmail from './pages/RegistrationEmail.jsx';
+const securityModes = { '/forgot-password': 'forgot', '/reset-password': 'reset', '/verify-email': 'verify', '/change-email': 'email' };
+const registrationEmailRoutes = ['/verify-registration-email', '/resend-verification'];
+
 function Shell() {
   const { user, loading, sessionNotice, bootstrapError, retryBootstrap, logout } = useAuth();
   const route = useHashRoute();
@@ -92,7 +96,8 @@ function Shell() {
   else if (path === '/notifications') page = <Notifications />;
   else if (path === '/sessions') page = <Sessions />;
   else if (path === '/plus') page = <Plus />;
-  else if (['/forgot-password','/reset-password','/verify-email','/change-email'].includes(path)) page = <UserSecurity key={path} mode={{'/forgot-password':'forgot','/reset-password':'reset','/verify-email':'verify','/change-email':'email'}[path]} token={query.get('token')} />;
+  else if (registrationEmailRoutes.includes(path)) page = <RegistrationEmail key={path} resend={path === '/resend-verification'} token={query.get('token')} />;
+  else if (securityModes[path]) page = <UserSecurity key={path} mode={securityModes[path]} token={query.get('token')} />;
   else if (path === '/profile') page = <Profile />;
   else if (path === '/my-learning') page = <MyLearning />;
   else if (path === '/learn') page = <Library section={query.get('section')} />;
@@ -115,7 +120,7 @@ function Shell() {
         {t('Đường dẫn này chưa có trên OELP.')}
       </Empty>
     );
-  if (['/forgot-password','/reset-password','/verify-email'].includes(path)) return <PublicLayout location={route.location}>{page}</PublicLayout>;
+  if (registrationEmailRoutes.includes(path) || (securityModes[path] && path !== '/change-email')) return <PublicLayout location={route.location}>{page}</PublicLayout>;
   return user ? (
     <AppLayout route={route}>{t(page)}</AppLayout>
   ) : (
