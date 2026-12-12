@@ -36,7 +36,7 @@ The server asks Course Service for the current course price and enrollment statu
 
 ## Demo QR với VNPAY Sandbox
 
-1. Đăng ký thông tin kết nối trên trang [VNPAY Sandbox](https://sandbox.vnpayment.vn/apis/docs/gioi-thieu/) để lấy mã merchant và khóa ký sandbox. Đặt các biến sau trong `.env` của môi trường demo.
+1. Đăng ký thông tin kết nối trên trang [VNPAY Sandbox](https://pay.vnpaytest.vn/dev-registration) để lấy mã merchant và khóa ký sandbox. Bản demo gửi người dùng sang `https://sandbox.vnpaytest.vn/paymentv2/vpcpay.html`. Đặt các biến sau trong `.env` của môi trường demo.
 
    ```dotenv
    VNPAY_SANDBOX_ENABLED=true
@@ -48,7 +48,7 @@ The server asks Course Service for the current course price and enrollment statu
 
 2. Khai báo IPN URL của merchant là `https://oelp-demo.vercel.app/api/payments/vnpay/ipn`. VNPAY gửi kết quả đến URL này từ máy chủ của họ. URL quay lại trình duyệt là `https://oelp-demo.vercel.app/api/payments/vnpay/return`. Dùng cùng tên miền cho hai URL và đặt `VNPAY_PUBLIC_APP_URL` thành gốc HTTPS của bản demo.
 3. Build lại `payment-service` và `frontend` trong cấu hình Compose đang dùng. Migration tự bổ sung cột `provider` và giữ nguyên dữ liệu giao dịch cũ.
-4. Đăng nhập bằng học viên chưa sở hữu một khóa trả phí. Tạo thanh toán rồi chọn **Ứng dụng thanh toán hỗ trợ VNPAYQR** nếu merchant sandbox có bật phương thức này. Khi cần thử kịch bản thành công hoặc thất bại bằng thẻ mẫu, chọn **Thẻ nội địa và tài khoản ngân hàng**, rồi dùng dữ liệu trên [trang demo VNPAY](https://sandbox.vnpayment.vn/apis/vnpay-demo/). Đặt `VNPAY_BANK_CODE=VNPAYQR` để vào thẳng phương thức QR. Giá trị trống cho phép chọn cả QR và thẻ test.
+4. Đăng nhập bằng học viên chưa sở hữu một khóa trả phí. Tạo thanh toán rồi chọn **Ứng dụng thanh toán hỗ trợ VNPAYQR** nếu merchant sandbox có bật phương thức này. Khi cần thử kịch bản thành công hoặc thất bại bằng thẻ mẫu, chọn **Thẻ nội địa và tài khoản ngân hàng**, rồi dùng dữ liệu trên [trang demo VNPAY](https://sandbox.vnpaytest.vn/apis/vnpay-demo/). Đặt `VNPAY_BANK_CODE=VNPAYQR` để vào thẳng phương thức QR. Giá trị trống cho phép chọn cả QR và thẻ test.
 5. Khi quay lại OELP, bấm **Kiểm tra trạng thái** nếu IPN chưa đến. Kịch bản thành công hiển thị quyền vào khóa học sau khi Course Service xác nhận. Kịch bản thất bại hiển thị nút thử lại. Liên kết checkout hết hạn sau 15 phút. Có thể tạo giao dịch mới nếu link đã hết hạn.
 
 VNPAY Sandbox dùng dữ liệu thử nghiệm. Tài liệu VNPAY cung cấp thẻ thành công và thẻ không đủ số dư, cùng các kịch bản khác. Khả năng quét QR cần được xác minh trực tiếp với phương thức thử nghiệm được bật cho merchant.

@@ -9,7 +9,7 @@ from urllib.parse import urlencode, urlsplit
 from uuid import UUID
 
 
-CHECKOUT_URL = 'https://sandbox.vnpayment.vn/paymentv2/vpcpay.html'
+CHECKOUT_URL = 'https://sandbox.vnpaytest.vn/paymentv2/vpcpay.html'
 VIETNAM_TIMEZONE = timezone(timedelta(hours=7))
 CHECKOUT_DURATION = timedelta(minutes=15)
 SIGNATURE_FIELDS = {'vnp_SecureHash', 'vnp_SecureHashType'}

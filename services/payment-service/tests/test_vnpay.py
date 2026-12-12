@@ -49,7 +49,7 @@ def test_checkout_url_and_expiry(monkeypatch, sandbox):
     params = {key: values[0] for key, values in parse_qs(url.query).items()}
     signature = params.pop('vnp_SecureHash')
     expected = hmac.new(TEST_SECRET.encode(), urlencode(sorted(params.items())).encode(), 'sha512').hexdigest()
-    assert (url.scheme, url.netloc, url.path) == ('https', 'sandbox.vnpayment.vn', '/paymentv2/vpcpay.html')
+    assert (url.scheme, url.netloc, url.path) == ('https', 'sandbox.vnpaytest.vn', '/paymentv2/vpcpay.html')
     assert params['vnp_BankCode'] == 'VNPAYQR'
     assert params['vnp_Amount'] == '14900000'
     assert params['vnp_ReturnUrl'] == PUBLIC_APP + '/api/payments/vnpay/return'

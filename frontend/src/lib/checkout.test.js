@@ -3,10 +3,14 @@ import { test } from 'node:test';
 import { checkoutAttemptSlot, isPaymentId, paymentDetailsPath, sandboxCheckoutUrl } from './checkout.js';
 
 test('checkout keeps the signed Sandbox query when accepting the payment URL', () => {
-  const url = 'https://sandbox.vnpayment.vn/paymentv2/vpcpay.html?vnp_TxnRef=abc&vnp_OrderInfo=A%2BB&vnp_SecureHash=example';
-  assert.equal(sandboxCheckoutUrl(url), url);
+  for (const host of ['sandbox.vnpaytest.vn', 'sandbox.vnpayment.vn']) {
+    const url = `https://${host}/paymentv2/vpcpay.html?vnp_TxnRef=abc&vnp_OrderInfo=A%2BB&vnp_SecureHash=example`;
+    assert.equal(sandboxCheckoutUrl(url), url);
+  }
   for (const other of [
     'http://sandbox.vnpayment.vn/paymentv2/vpcpay.html',
+    'http://sandbox.vnpaytest.vn/paymentv2/vpcpay.html',
+    'https://sandbox.vnpaytest.vn.example.com/paymentv2/vpcpay.html',
     'https://sandbox.vnpayment.vn.example.com/paymentv2/vpcpay.html',
     'https://sandbox.vnpayment.vn@example.com/paymentv2/vpcpay.html',
     'https://example.com@sandbox.vnpayment.vn/paymentv2/vpcpay.html',

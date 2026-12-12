@@ -1,4 +1,4 @@
-const sandboxOrigin = 'https://sandbox.vnpayment.vn';
+const sandboxOrigins = new Set(['https://sandbox.vnpaytest.vn', 'https://sandbox.vnpayment.vn']);
 const sandboxCheckoutPath = '/paymentv2/vpcpay.html';
 const uuid = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
 
@@ -10,7 +10,7 @@ export function sandboxCheckoutUrl(value) {
   if (typeof value !== 'string') return null;
   try {
     const url = new URL(value);
-    if (url.origin !== sandboxOrigin || url.pathname !== sandboxCheckoutPath
+    if (!sandboxOrigins.has(url.origin) || url.pathname !== sandboxCheckoutPath
       || url.username || url.password || url.hash) return null;
     return url.href;
   } catch {
