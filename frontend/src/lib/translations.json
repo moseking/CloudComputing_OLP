@@ -211,9 +211,9 @@
     "vi": "Liên kết thanh toán VNPAY Sandbox không hợp lệ.",
     "en": "The VNPAY Sandbox checkout link is invalid."
   },
-  "Đã lưu giao dịch. Cổng VNPAY Sandbox chưa trả về liên kết thanh toán.": {
-    "vi": "Đã lưu giao dịch. Cổng VNPAY Sandbox chưa trả về liên kết thanh toán.",
-    "en": "Transaction saved. A VNPAY Sandbox checkout link is unavailable."
+  "Liên kết VNPAY đã hết hạn. Bạn có thể tạo giao dịch mới.": {
+    "vi": "Liên kết VNPAY đã hết hạn. Bạn có thể tạo giao dịch mới.",
+    "en": "The VNPAY checkout link has expired. You can start a new payment."
   },
   "Chi tiết giao dịch": {
     "vi": "Chi tiết giao dịch",

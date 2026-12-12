@@ -1,6 +1,6 @@
 # Payment Service
 
-Payment Service is a FastAPI service for simulated course purchases. It stores transaction metadata in its own PostgreSQL database (`payment_db`), verifies the shared RS256 access tokens, and never accepts or stores card numbers, CVV values, or real payment credentials.
+Payment Service is a FastAPI service for course purchases in demo mode or through VNPAY Sandbox. It stores transaction metadata in its own PostgreSQL database (`payment_db`) and verifies the shared RS256 access tokens. Any test card data is entered on VNPAY's hosted checkout.
 
 ## API
 
@@ -8,9 +8,11 @@ All `/api` routes require `Authorization: Bearer <access_token>` unless noted. A
 
 | Method and path | Purpose |
 | --- | --- |
-| `POST /api/payments` | Create a simulated payment in `PENDING` state. Requires `Idempotency-Key: <UUID>` and JSON `{"course_id": 2}`. |
+| `POST /api/payments` | Create a payment in `PENDING` state. Requires `Idempotency-Key: <UUID>` and JSON `{"course_id": 2}`. A VNPAY payment includes a signed `payment_url`. |
 | `GET /api/payments/{id}` | Read a transaction owned by the caller; admins may read any transaction. |
 | `GET /api/payments/my-transactions` | List the caller's transaction history. |
+| `GET /api/payments/vnpay/ipn` | Public VNPAY notification endpoint. A valid signed notification is required to settle a VNPAY order. |
+| `GET /api/payments/vnpay/return` | Public browser return endpoint. Redirects to the payment details in OELP after validating the signed response. |
 | `GET /health` | Liveness check; does not claim that PostgreSQL is ready. |
 | `GET /ready` | Readiness check, including a database connection. Used by Compose health checks. |
 | `POST /api/payments/{id}/simulate-result` | Demo-only, admin-only result simulation; JSON `{"scenario":"success"}` or `{"scenario":"failure"}`. |
@@ -31,6 +33,27 @@ Create response example:
 ```
 
 The server asks Course Service for the current course price and enrollment status. Free courses and courses the user already owns cannot be purchased. A repeated idempotency key for the same user and course returns the original transaction; reusing it for a different course is rejected.
+
+## Demo QR với VNPAY Sandbox
+
+1. Đăng ký thông tin kết nối trên trang [VNPAY Sandbox](https://sandbox.vnpayment.vn/apis/docs/gioi-thieu/) để lấy mã merchant và khóa ký sandbox. Đặt các biến sau trong `.env` của môi trường demo.
+
+   ```dotenv
+   VNPAY_SANDBOX_ENABLED=true
+   VNPAY_TMN_CODE=<mã merchant sandbox>
+   VNPAY_HASH_SECRET=<khóa ký sandbox>
+   VNPAY_PUBLIC_APP_URL=https://oelp-demo.vercel.app
+   VNPAY_BANK_CODE=
+   ```
+
+2. Khai báo IPN URL của merchant là `https://oelp-demo.vercel.app/api/payments/vnpay/ipn`. VNPAY gửi kết quả đến URL này từ máy chủ của họ. URL quay lại trình duyệt là `https://oelp-demo.vercel.app/api/payments/vnpay/return`. Dùng cùng tên miền cho hai URL và đặt `VNPAY_PUBLIC_APP_URL` thành gốc HTTPS của bản demo.
+3. Build lại `payment-service` và `frontend` trong cấu hình Compose đang dùng. Migration tự bổ sung cột `provider` và giữ nguyên dữ liệu giao dịch cũ.
+4. Đăng nhập bằng học viên chưa sở hữu một khóa trả phí. Tạo thanh toán rồi chọn **Ứng dụng thanh toán hỗ trợ VNPAYQR** nếu merchant sandbox có bật phương thức này. Khi cần thử kịch bản thành công hoặc thất bại bằng thẻ mẫu, chọn **Thẻ nội địa và tài khoản ngân hàng**, rồi dùng dữ liệu trên [trang demo VNPAY](https://sandbox.vnpayment.vn/apis/vnpay-demo/). Đặt `VNPAY_BANK_CODE=VNPAYQR` để vào thẳng phương thức QR. Giá trị trống cho phép chọn cả QR và thẻ test.
+5. Khi quay lại OELP, bấm **Kiểm tra trạng thái** nếu IPN chưa đến. Kịch bản thành công hiển thị quyền vào khóa học sau khi Course Service xác nhận. Kịch bản thất bại hiển thị nút thử lại. Liên kết checkout hết hạn sau 15 phút. Có thể tạo giao dịch mới nếu link đã hết hạn.
+
+VNPAY Sandbox dùng dữ liệu thử nghiệm. Tài liệu VNPAY cung cấp thẻ thành công và thẻ không đủ số dư, cùng các kịch bản khác. Khả năng quét QR cần được xác minh trực tiếp với phương thức thử nghiệm được bật cho merchant.
+
+Payment Service kiểm tra chữ ký HMAC-SHA512, mã merchant, mã giao dịch và số tiền trước khi ghi nhận IPN. Việc mở URL quay lại chỉ điều hướng trình duyệt. IPN hợp lệ có thể được gửi lại nếu Course Service chưa cấp quyền. Giao dịch VNPAY không nhận kết quả qua API `simulate-result`.
 
 ## Transaction states and course access
 

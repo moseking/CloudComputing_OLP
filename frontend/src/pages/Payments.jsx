@@ -45,7 +45,7 @@ function Checkout({ initialCourse }) {
         headers: { 'Idempotency-Key': key },
       });
       if (!isPaymentId(transaction?.id)) throw new Error(t('Không nhận được mã giao dịch từ máy chủ.'));
-      if (transaction.status !== 'PENDING') {
+      if (transaction.status !== 'PENDING' || !paymentUrl) {
         if (transaction.status === 'FAILED') sessionStorage.removeItem(slot);
         navigate(paymentDetailsPath(transaction.id));
         return;
@@ -56,9 +56,7 @@ function Checkout({ initialCourse }) {
         return;
       }
       setCreatedId(transaction.id);
-      setError(paymentUrl
-        ? 'Liên kết thanh toán VNPAY Sandbox không hợp lệ.'
-        : 'Đã lưu giao dịch. Cổng VNPAY Sandbox chưa trả về liên kết thanh toán.');
+      setError(t('Liên kết thanh toán VNPAY Sandbox không hợp lệ.'));
       history.reload();
     } catch (error) {
       setError(message(error));
@@ -191,8 +189,9 @@ function PaymentDetails({ id }) {
   const payment = useResource(valid ? `/api/payments/${id}` : null);
   const transaction = payment.data?.transaction;
   const resumeUrl = sandboxCheckoutUrl(payment.data?.payment_url);
+  const expired = payment.data?.checkout_expired === true;
 
-  function clearFailedAttempt() {
+  function clearAttempt() {
     const slot = checkoutAttemptSlot(user.id, transaction.course_id);
     if (sessionStorage.getItem(slot) === transaction.idempotency_key) sessionStorage.removeItem(slot);
   }
@@ -218,8 +217,11 @@ function PaymentDetails({ id }) {
           <p className="mt-1 text-sm text-muted">{dateTime(transaction.created_at)}</p>
 
           <div className="mt-5 space-y-4 border-t border-border pt-4">
-            {transaction.status === 'PENDING' && (
+            {transaction.status === 'PENDING' && !expired && (
               <p>{t('Giao dịch đang chờ xác nhận. Bạn có thể kiểm tra lại trạng thái.')}</p>
+            )}
+            {transaction.status === 'PENDING' && expired && (
+              <p>{t('Liên kết VNPAY đã hết hạn. Bạn có thể tạo giao dịch mới.')}</p>
             )}
             {transaction.status === 'SUCCESS' && (
               <p>{t(transaction.enrollment_confirmed ? 'Đã được cấp quyền học.' : 'Đang chờ xác nhận quyền học.')}</p>
@@ -233,8 +235,8 @@ function PaymentDetails({ id }) {
                   <RefreshCw size={16} aria-hidden="true" /> {t('Kiểm tra trạng thái')}
                 </Button>
               )}
-              {transaction.status === 'FAILED' && (
-                <Button href={`#/payments?course=${transaction.course_id}`} onClick={clearFailedAttempt}>
+              {(transaction.status === 'FAILED' || (transaction.status === 'PENDING' && expired)) && (
+                <Button href={`#/payments?course=${transaction.course_id}`} onClick={clearAttempt}>
                   {t('Thử thanh toán lại')}
                 </Button>
               )}
