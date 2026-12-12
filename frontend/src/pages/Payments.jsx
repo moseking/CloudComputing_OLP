@@ -1,9 +1,9 @@
 import { useRef, useState } from 'react';
-import { ArrowLeft, ArrowRight, BookOpen, CreditCard, RefreshCw, ShieldCheck } from 'lucide-react';
+import { ArrowLeft, ArrowRight, BookOpen, CreditCard, RefreshCw } from 'lucide-react';
 import { api, message } from '../api/client.js';
 import { useAuth } from '../auth.jsx';
 import {
-  Badge, Button, Card, Empty, ErrorBox, Loading, PageTitle, Select, StatusBadge,
+  Button, Card, Empty, ErrorBox, Loading, PageTitle, Select, StatusBadge,
   dateTime, money, navigate, useResource,
 } from '../components/UI.jsx';
 import { checkoutAttemptSlot, isPaymentId, paymentDetailsPath, sandboxCheckoutUrl } from '../lib/checkout.js';
@@ -111,12 +111,7 @@ function Checkout({ initialCourse }) {
                   <CreditCard size={23} aria-hidden="true" />
                 </span>
                 <strong className="text-lg text-navy">VNPAY Sandbox</strong>
-                <Badge tone="orange">{t('Thử nghiệm')}</Badge>
               </div>
-              <p className="mt-4 flex items-start gap-2 text-sm leading-relaxed text-muted">
-                <ShieldCheck size={18} className="mt-0.5 shrink-0" aria-hidden="true" />
-                <span>{t('Khi kết nối VNPAY Sandbox, bạn sẽ thanh toán trên cổng thử nghiệm. Giao dịch không trừ tiền thật.')}</span>
-              </p>
             </Card>
           </div>
 

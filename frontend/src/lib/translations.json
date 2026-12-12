@@ -175,14 +175,6 @@
     "vi": "Phương thức thanh toán",
     "en": "Payment method"
   },
-  "Thử nghiệm": {
-    "vi": "Thử nghiệm",
-    "en": "Test mode"
-  },
-  "Khi kết nối VNPAY Sandbox, bạn sẽ thanh toán trên cổng thử nghiệm. Giao dịch không trừ tiền thật.": {
-    "vi": "Khi kết nối VNPAY Sandbox, bạn sẽ thanh toán trên cổng thử nghiệm. Giao dịch không trừ tiền thật.",
-    "en": "Once VNPAY Sandbox is connected, you will pay on its test gateway. No real money is charged."
-  },
   "Tóm tắt đơn hàng": {
     "vi": "Tóm tắt đơn hàng",
     "en": "Order summary"
