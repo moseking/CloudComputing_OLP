@@ -1,5 +1,5 @@
 import { t, useLanguage } from './lib/i18n.js';
-import React from 'react';
+import React, { lazy, Suspense, useEffect } from 'react';
 import { AuthProvider, useAuth } from './auth.jsx';
 import { message } from './api/client.js';
 import {
@@ -14,24 +14,36 @@ import {
 import useHashRoute from './hooks/useHashRoute.js';
 import AppLayout, { PublicLayout } from './layouts/AppLayout.jsx';
 import Home from './pages/Home.jsx';
-import Dashboard from './pages/Dashboard.jsx';
 import { CourseDetail, Courses, MyLearning } from './pages/Courses.jsx';
 import { AccountForm, Profile } from './pages/Account.jsx';
 import { Lesson, Quiz, Results } from './pages/Learning.jsx';
 import Library from './pages/Library.jsx';
 import ProgressPage from './pages/Progress.jsx';
-import Payments from './pages/Payments.jsx';
 import Admin from './pages/Admin.jsx';
+import AdminPayments from './pages/AdminPayments.jsx';
 import { RecentLessons, ActivityPanel, Leaderboard, Notifications, Sessions, Plus } from './pages/UserFeatures.jsx';
 import UserSecurity from './pages/UserSecurity.jsx';
 import RegistrationEmail from './pages/RegistrationEmail.jsx';
+const AdminOverview = lazy(() => import('./pages/AdminOverview.jsx'));
+const Dashboard = lazy(() => import('./pages/Dashboard.jsx'));
+const Payments = lazy(() => import('./pages/Payments.jsx'));
 const securityModes = { '/forgot-password': 'forgot', '/reset-password': 'reset', '/verify-email': 'verify', '/change-email': 'email' };
 const registrationEmailRoutes = ['/verify-registration-email', '/resend-verification'];
+const adminRoutes = ['/admin', '/admin/overview', '/admin/payments'];
+const adminWorkspaceRoutes = [
+  '/', '/login', '/register', ...adminRoutes, '/payments', '/sessions',
+  ...registrationEmailRoutes, ...Object.keys(securityModes),
+];
 
 function Shell() {
   const { user, loading, sessionNotice, bootstrapError, retryBootstrap, logout } = useAuth();
   const route = useHashRoute();
   const { path, query } = route;
+  const isAdmin = user?.role === 'admin';
+  const leaveLearnerRoute = isAdmin && !adminWorkspaceRoutes.includes(path);
+  useEffect(() => {
+    if (leaveLearnerRoute) window.location.replace('#/admin/overview');
+  }, [leaveLearnerRoute, path]);
   const course = path.match(/^\/courses\/(\d+)$/);
   const lesson = path.match(/^\/lessons\/(\d+)$/);
   const quiz = path.match(/^\/quizzes\/(\d+)$/);
@@ -44,7 +56,7 @@ function Shell() {
       '/learn',
       '/quizzes',
       '/progress',
-      '/admin',
+      ...adminRoutes,
     ].includes(path) ||
     lesson ||
     quiz;
@@ -70,7 +82,13 @@ function Shell() {
       </PublicLayout>
     );
   if (protectedRoute && !user) page = <SignInRequired returnTo={route.location} sessionNotice={sessionNotice} />;
-  else if (path === '/') page = user ? <Dashboard /> : <Home />;
+  else if (leaveLearnerRoute) page = <Loading />;
+  else if (adminRoutes.includes(path) && !isAdmin) page = <AccessDenied />;
+  else if (path === '/admin') page = <Admin />;
+  else if (path === '/admin/overview' || (isAdmin && path === '/'))
+    page = <Suspense fallback={<Loading />}><AdminOverview /></Suspense>;
+  else if (path === '/admin/payments' || (isAdmin && path === '/payments')) page = <AdminPayments />;
+  else if (path === '/') page = user ? <Suspense fallback={<Loading />}><Dashboard /></Suspense> : <Home />;
   else if (path === '/courses')
     page = (
       <Courses
@@ -85,7 +103,7 @@ function Shell() {
         title={t('Bạn đã đăng nhập')}
         action={<Button href="#/">{t('Về Dashboard')}</Button>}
       >
-        {t('Tiếp tục hành trình học của bạn.')}
+        {!isAdmin && t('Tiếp tục hành trình học của bạn.')}
       </Empty>
     ) : (
       <AccountForm key={path} register={path === '/register'} returnTo={query.get('returnTo')} />
@@ -108,9 +126,9 @@ function Shell() {
   else if (quiz) page = <Quiz id={quiz[1]} />;
   else if (path === '/results') page = <Results quizId={query.get('quiz')} />;
   else if (path === '/payments')
-    page = <Payments initialCourse={query.get('course')} />;
-  else if (path === '/admin')
-    page = user.role === 'admin' ? <Admin /> : <AccessDenied />;
+    page = <Suspense fallback={<Loading />}>
+      <Payments initialCourse={query.get('course')} paymentId={query.get('transaction')} />
+    </Suspense>;
   else
     page = (
       <Empty

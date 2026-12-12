@@ -103,12 +103,18 @@ const englishErrors = {
   invalid_token:
     'Your session is invalid or has expired. Please sign in again.',
   admin_required: 'Only an Admin can perform this action.',
+  learner_required: 'This action is only available to learners.',
   email_exists: 'This email is already registered.',
   invalid_credentials: 'The email or password is incorrect.',
   validation_error: 'Please check the information you entered.',
   course_not_found: 'Course not found.',
+  unknown_language: 'This language is not in the catalog.',
   lesson_not_found: 'Lesson not found.',
   quiz_not_found: 'Quiz not found.',
+  quiz_course_mismatch: 'Choose an active quiz from this course.',
+  quiz_course_locked: 'A quiz cannot be moved to another course.',
+  quiz_service_unavailable: 'Could not load the available quizzes. Please try again.',
+  quiz_changed: 'This quiz was updated. Reload to answer the new version.',
   enrollment_required:
     'Enroll in this course before opening its lessons or quizzes.',
   payment_required: 'This course requires a simulated payment.',

@@ -34,9 +34,10 @@ import {
   useResource,
 } from '../components/UI.jsx';
 import { lessonNeighbors, SKILLS } from '../lib/learning.js';
-import StudyContent, {
-  PronunciationPractice,
-} from '../components/StudyContent.jsx';
+import StudyContent from '../components/StudyContent.jsx';
+import SentencePronunciation from '../components/LessonPronunciation.jsx';
+import LessonReview from '../components/LessonReview.jsx';
+import VocabularyFlashcards from '../components/VocabularyFlashcards.jsx';
 import useLearningAudio from '../hooks/useLearningAudio.js';
 import { normalizeAudioText, parseStudyContent } from '../lib/studyContent.js';
 const sectionIcons = {
@@ -45,46 +46,9 @@ const sectionIcons = {
   grammar: Layers,
   practice: Pencil,
 };
-function Flashcard({ word }) {
-  const [flipped, setFlipped] = useState(false);
-  return (
-    <button
-      type="button"
-      aria-label={t('Flashcard {0}', {
-        0: word.term,
-      })}
-      aria-pressed={flipped}
-      onClick={() => setFlipped((value) => !value)}
-      className="flex min-h-52 w-full flex-col items-center justify-center rounded-2xl border border-orange-100 bg-orange-light/60 p-6 text-center transition hover:border-orange focus-visible:ring-4 focus-visible:ring-orange-100"
-    >
-      <span className="mb-4 text-[10px] font-semibold uppercase tracking-widest text-primary-hover">
-        {t(flipped ? t('Meaning & example') : t('Vocabulary'))}
-      </span>
-      <strong className="text-2xl text-navy">
-        {t(flipped ? t(word.meaning) : t(word.term))}
-      </strong>
-      {t(
-        !flipped && word.ipa && (
-          <span className="mt-2 text-sm text-muted">{t(word.ipa)}</span>
-        ),
-      )}
-      {t(
-        flipped && word.example && (
-          <span className="mt-3 text-sm italic leading-relaxed text-slate-600">
-            “{t(word.example)}”
-          </span>
-        ),
-      )}
-      <span className="mt-5 flex items-center gap-1.5 text-[11px] text-muted">
-        <RotateCcw size={12} />
-        {t('Chạm để lật thẻ')}
-      </span>
-    </button>
-  );
-}
 export function Lesson({ id, initialSection }) {
   const tabRefs = useRef([]);
-  const audio = useLearningAudio();
+  const audio = useLearningAudio(id);
   const resource = useResource(`/api/lessons/${id}`);
   const lesson = resource.data?.lesson;
   const course = useResource(
@@ -133,7 +97,7 @@ export function Lesson({ id, initialSection }) {
   const hasReadingAudio = studySections.some(({ kind, body }) =>
     kind === 'reading' && audioByText?.[normalizeAudioText(body)]?.uk,
   );
-  const hasPronunciation = lesson.vocabulary.some(({ term }) => audioByText?.[normalizeAudioText(term)]?.uk);
+  const hasPronunciation = lesson.vocabulary.some(({ example }) => example.trim());
   const audioTabLabels = {
     theory: hasReadingAudio ? 'Lý thuyết & Nghe' : null,
     vocabulary: hasPronunciation ? 'Từ vựng & Phát âm' : null,
@@ -249,27 +213,8 @@ export function Lesson({ id, initialSection }) {
         {t(
           section === 'vocabulary' && (
             <>
-              <div className="mb-6">
-                <h2 className="text-xl font-bold">
-                  {t('Vocabulary flashcards')}
-                </h2>
-                <p className="mt-2 text-sm text-muted">
-                  {t('Lật thẻ để khám phá nghĩa và câu ví dụ.')}
-                </p>
-              </div>
-              <PronunciationPractice words={lesson.vocabulary} audio={audio} />
-              <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-                {t(
-                  lesson.vocabulary.map((word, index) => (
-                    <Flashcard word={word} key={index} />
-                  )),
-                )}
-              </div>
-              {t(
-                !lesson.vocabulary.length && (
-                  <Empty compact>{t('Chưa có từ vựng cho bài học này.')}</Empty>
-                ),
-              )}
+              <SentencePronunciation key={lesson.id} words={lesson.vocabulary} audio={audio} />
+              <VocabularyFlashcards key={lesson.id} words={lesson.vocabulary} audio={audio} />
             </>
           ),
         )}
@@ -325,7 +270,8 @@ export function Lesson({ id, initialSection }) {
         {t(
           section === 'practice' && (
             <>
-              <h2 className="text-xl font-bold">{t('Practice / Tự luyện')}</h2>
+              <LessonReview key={lesson.id} words={lesson.vocabulary} />
+              <h2 className="text-xl font-bold">{t('Luyện viết')}</h2>
               <p className="mt-2 text-sm leading-relaxed text-muted">
                 {t(
                   'Câu trả lời nháp chỉ nằm trong trang hiện tại, không được lưu hoặc chấm điểm. Bạn có thể dùng Quiz để kiểm tra kiến thức.',
@@ -453,6 +399,7 @@ export function Quiz({ id }) {
   const [confirm, setConfirm] = useState(false);
   const [saving, setSaving] = useState(false);
   const [actionError, setActionError] = useState('');
+  const [stale, setStale] = useState(false);
   const quiz = resource.data?.quiz;
   const answered = Object.values(answers).filter((value) =>
     value.trim(),
@@ -465,11 +412,13 @@ export function Quiz({ id }) {
         method: 'POST',
         body: {
           answers,
+          version: quiz.version,
         },
       });
       navigate(`/results?quiz=${id}`);
     } catch (error) {
       setActionError(message(error));
+      setStale(error.code === 'quiz_changed');
       setConfirm(false);
     } finally {
       setSaving(false);
@@ -507,7 +456,12 @@ export function Quiz({ id }) {
           label={t('Tiến độ trả lời Quiz')}
         />
       </Card>
-      <ErrorBox>{t(actionError)}</ErrorBox>
+      <ErrorBox onRetry={stale ? () => {
+        setAnswers({});
+        setStale(false);
+        setActionError('');
+        resource.reload();
+      } : undefined}>{t(actionError)}</ErrorBox>
       <form
         className="quiz-form mx-auto max-w-4xl space-y-5"
         onSubmit={(event) => {
@@ -587,7 +541,7 @@ export function Quiz({ id }) {
         {t(
           quiz.questions.length ? (
             <div className="flex justify-end">
-              <Button type="submit" busy={saving}>
+              <Button type="submit" busy={saving} disabled={stale}>
                 <Send size={16} />
                 {t('Nộp bài kiểm tra')}
               </Button>
@@ -637,7 +591,7 @@ export function Results({ quizId }) {
         eyebrow={t('MỖI BƯỚC ĐỀU CÓ Ý NGHĨA')}
         title={t(data?.quiz?.title || t('Kết quả học tập'))}
         action={
-          quizId && (
+          quizId && data?.quiz && !data.quiz.archived_at && (
             <Button variant="secondary" href={`#/quizzes/${quizId}`}>
               <RotateCcw size={15} />
               {t('Làm lại Quiz')}

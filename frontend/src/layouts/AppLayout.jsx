@@ -12,7 +12,6 @@ import {
   ChevronRight,
   CircleUserRound,
   Crown,
-  House,
   Layers,
   LayoutDashboard,
   LogOut,
@@ -38,9 +37,9 @@ import {
 import { useAuth } from '../auth.jsx';
 const navigation = [
   {
-    label: 'Home',
+    label: 'Tổng quan học tập',
     href: '/',
-    icon: House,
+    icon: LayoutDashboard,
     active: (path) => path === '/',
   },
   {
@@ -89,6 +88,11 @@ const navigation = [
     active: (path) => path === '/profile',
   },
 ];
+const adminNavigation = [
+  { label: 'Tổng quan', href: '/admin/overview', icon: LayoutDashboard, active: (path) => path === '/' || path === '/admin/overview' },
+  { label: 'Quản trị nội dung', href: '/admin', icon: ShieldCheck, active: (path) => path === '/admin' },
+  { label: 'Giao dịch', href: '/admin/payments', icon: Wallet, active: (path) => path === '/admin/payments' || path === '/payments' },
+];
 export function Brand({ dark = false, collapsed = false }) {
   return (
     <a
@@ -136,6 +140,8 @@ const plusDismissalKey = 'oelp.sidebar.plus-dismissed';
 
 function Sidebar({ route, user, collapsed, onCollapse, onClose, plusDismissed, onDismissPlus }) {
   const plusLink = useRef(null);
+  const isAdmin = user.role === 'admin';
+  const accountHref = isAdmin ? '#/sessions' : '#/profile';
   const showPlusCard = !collapsed && !plusDismissed;
 
   function dismissPlus() {
@@ -173,7 +179,7 @@ function Sidebar({ route, user, collapsed, onCollapse, onClose, plusDismissed, o
       >
         <nav aria-label={t('Điều hướng chính')} className="space-y-1">
           {t(
-            navigation.map(({ label, href, icon: Icon, active }) => (
+            (isAdmin ? adminNavigation : navigation).map(({ label, href, icon: Icon, active }) => (
               <a
                 key={label}
                 href={`#${href}`}
@@ -183,7 +189,8 @@ function Sidebar({ route, user, collapsed, onCollapse, onClose, plusDismissed, o
                   active(route.path, route.query) ? 'page' : undefined
                 }
                 className={cx(
-                  'flex min-h-11 items-center gap-3 rounded-xl px-3.5 text-sm font-medium transition-colors',
+                  'flex min-h-11 items-center gap-3 rounded-xl px-3.5 transition-colors',
+                  isAdmin ? 'text-sm font-semibold' : 'text-sm font-medium',
                   active(route.path, route.query)
                     ? 'bg-orange text-white shadow-orange'
                     : 'text-slate-200 hover:bg-white/8 hover:text-white',
@@ -195,6 +202,7 @@ function Sidebar({ route, user, collapsed, onCollapse, onClose, plusDismissed, o
               </a>
             )),
           )}
+          {!isAdmin && <>
           <div className="my-4 border-t border-white/10" />
           {[['/recent-lessons','Bài học gần đây'],['/activity','Hoạt động học tập'],['/leaderboard','Bảng hoạt động cộng đồng'],['/notifications','Thông báo'],['/sessions','Phiên đăng nhập']].map(([href,label]) => <a key={href} href={`#${href}`} onClick={onClose} aria-current={route.path===href?'page':undefined} title={t(label)} className={cx('flex min-h-11 items-center gap-3 rounded-xl px-3.5 text-sm transition hover:bg-white/8',route.path===href?'bg-orange text-white':'text-slate-200',collapsed&&'justify-center px-0')}><BookOpen size={20}/><span className={collapsed?'sr-only':''}>{t(label)}</span></a>)}
           <a
@@ -212,27 +220,6 @@ function Sidebar({ route, user, collapsed, onCollapse, onClose, plusDismissed, o
             <Wallet size={20} />
             <span className={collapsed ? 'sr-only' : ''}>{t('Giao dịch')}</span>
           </a>
-          {t(
-            user.role === 'admin' && (
-              <a
-                href="#/admin"
-                onClick={onClose}
-                title={t('Quản trị nội dung')}
-                className={cx(
-                  'flex min-h-11 items-center gap-3 rounded-xl px-3.5 text-sm transition hover:bg-white/8',
-                  route.path === '/admin'
-                    ? 'bg-white/12 text-white'
-                    : 'text-slate-300',
-                  collapsed && 'justify-center px-0',
-                )}
-              >
-                <ShieldCheck size={20} />
-                <span className={collapsed ? 'sr-only' : ''}>
-                  {t('Quản trị nội dung')}
-                </span>
-              </a>
-            ),
-          )}
           <div
             className={cx(
               'mt-3',
@@ -280,6 +267,7 @@ function Sidebar({ route, user, collapsed, onCollapse, onClose, plusDismissed, o
               {showPlusCard && <ArrowRight size={14} aria-hidden="true" />}
             </a>
           </div>
+          </>}
         </nav>
       </div>
       <div
@@ -288,7 +276,7 @@ function Sidebar({ route, user, collapsed, onCollapse, onClose, plusDismissed, o
           collapsed && 'justify-center px-1',
         )}
       >
-        <a href="#/profile" onClick={onClose}>
+        <a href={accountHref} onClick={onClose}>
           <Avatar src={user.avatar_url} name={user.display_name} />
         </a>
         {t(
@@ -306,8 +294,8 @@ function Sidebar({ route, user, collapsed, onCollapse, onClose, plusDismissed, o
                 </p>
               </div>
               <a
-                href="#/profile"
-                aria-label={t('Hồ sơ và cài đặt')}
+                href={accountHref}
+                aria-label={t(isAdmin ? 'Phiên đăng nhập' : 'Hồ sơ và cài đặt')}
                 onClick={onClose}
                 className="rounded-lg p-1.5 text-slate-300 hover:bg-white/10"
               >
@@ -341,6 +329,7 @@ function Sidebar({ route, user, collapsed, onCollapse, onClose, plusDismissed, o
 }
 export default function AppLayout({ children, route }) {
   const { user, logout } = useAuth();
+  const isAdmin = user.role === 'admin';
   const [collapsed, setCollapsed] = useState(false);
   const [drawer, setDrawer] = useState(false);
   const [plusDismissed, setPlusDismissed] = useState(() => {
@@ -367,7 +356,7 @@ export default function AppLayout({ children, route }) {
     navigate(`/courses?q=${encodeURIComponent(search.trim())}`);
   }
   return (
-    <div className="min-h-dvh bg-background">
+    <div className={cx('min-h-dvh bg-background', isAdmin && 'admin-workspace')}>
       <aside
         className={cx(
           'fixed inset-y-0 left-0 z-40 hidden transition-[width] lg:block',
@@ -399,7 +388,7 @@ export default function AppLayout({ children, route }) {
       </Modal>
       <div
         className={cx(
-          'min-w-0 lg:transition-[margin]',
+          'flex min-h-dvh min-w-0 flex-col lg:transition-[margin]',
           collapsed ? 'lg:ml-[88px]' : 'lg:ml-[244px]',
         )}
       >
@@ -411,7 +400,7 @@ export default function AppLayout({ children, route }) {
           >
             <Menu size={21} />
           </button>
-          <form
+          {!isAdmin && <form
             onSubmit={submit}
             role="search"
             className="col-span-2 row-start-2 flex min-w-0 flex-1 items-center gap-3 rounded-full border border-border bg-white px-4 py-2.5 shadow-card sm:max-w-xl"
@@ -432,14 +421,14 @@ export default function AppLayout({ children, route }) {
             >
               {t('Tìm')}
             </button>
-          </form>
+          </form>}
           <div className="col-start-2 row-start-1 ml-auto flex shrink-0 items-center gap-2 sm:gap-4">
-            <span className="hidden items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-[11px] text-muted xl:flex">
-              <BookOpen size={15} className="text-orange" />
-              {t('My learning space')}
+            <span className="hidden items-center gap-2 rounded-full bg-white px-3 py-1.5 text-sm font-semibold text-muted xl:flex">
+              {isAdmin ? <ShieldCheck size={17} className="text-orange" /> : <BookOpen size={17} className="text-orange" />}
+              {t(isAdmin ? 'Không gian quản trị' : 'My learning space')}
             </span>
             <LanguageSelect />
-            <NotificationBell />
+            {!isAdmin && <NotificationBell />}
             <button
               aria-label={accountAccessibleName(user.display_name)}
               onClick={() => setModal('account')}
@@ -452,13 +441,12 @@ export default function AppLayout({ children, route }) {
         </header>
         <main
           key={`${route.location}-${user.id}`}
-          className="mx-auto min-w-0 max-w-[1580px] px-4 pb-10 pt-5 sm:px-6 xl:px-7"
+          className={cx('mx-auto w-full min-w-0 max-w-[1580px] px-4 pb-10 pt-5 sm:px-6 xl:px-7', isAdmin && 'text-base')}
         >
           {t(children)}
         </main>
-        <footer className="mx-4 flex flex-wrap justify-between gap-2 border-t border-border py-5 text-[10px] text-muted sm:mx-6 xl:mx-7">
+        <footer className="mx-4 mt-auto border-t border-border py-4 text-xs text-muted sm:mx-6 xl:mx-7">
           <span>{t('© OELP · Online English Learning Platform')}</span>
-          <span>{t('Learn a little. Explore a lot.')}</span>
         </footer>
       </div>
       <Modal
@@ -507,14 +495,19 @@ export default function AppLayout({ children, route }) {
                   </p>
                 </div>
               </div>
+              {isAdmin && (
+                <Button href="#/change-email" variant="secondary" onClick={() => setModal(null)} className="w-full">
+                  {t('Đổi email')}
+                </Button>
+              )}
               <Button
-                href="#/profile"
+                href={isAdmin ? '#/sessions' : '#/profile'}
                 variant="secondary"
                 onClick={() => setModal(null)}
                 className="w-full"
               >
                 <CircleUserRound size={17} />
-                {t('Hồ sơ')}
+                {t(isAdmin ? 'Phiên đăng nhập' : 'Hồ sơ')}
               </Button>
               <Button
                 variant="soft"

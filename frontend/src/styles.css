@@ -42,6 +42,12 @@
   --shadow-orange: 0 5px 14px rgb(255 107 0 / 0.14);
 }
 
+.admin-workspace {
+  --text-xs: 0.9375rem;
+  --text-sm: 1.0625rem;
+  --text-base: 1.125rem;
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;

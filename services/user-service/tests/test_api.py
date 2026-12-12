@@ -43,6 +43,22 @@ def test_protected_endpoint_requires_authentication():
     assert client.get('/api/users/me',headers={'Authorization':'Bearer broken'}).status_code == 401
 
 
+def test_learner_directory_requires_authentication():
+    assert client.get('/api/users/admin/learners').status_code == 401
+
+
+def test_learner_directory_requires_admin(learner):
+    response = client.get('/api/users/admin/learners')
+    assert response.status_code == 403
+    assert response.json()['error']['code'] == 'admin_required'
+
+
+def test_learner_directory_validates_pagination():
+    app.dependency_overrides[core.current_user] = lambda: {'id': IDENTITY, 'role': 'admin'}
+    for query in ('limit=0', 'limit=51', 'offset=-1'):
+        assert client.get('/api/users/admin/learners?' + query).status_code == 422
+
+
 def test_learner_cannot_self_promote_via_signed_claims(tmp_path,monkeypatch):
     from cryptography.hazmat.primitives.asymmetric import rsa
     from cryptography.hazmat.primitives import serialization

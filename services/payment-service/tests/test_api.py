@@ -94,3 +94,15 @@ def test_simulation_disabled_outside_demo(monkeypatch):
 
 def test_static_transaction_history_route_requires_authentication():
     assert client.get('/api/payments/my-transactions').status_code==401
+
+
+def test_monthly_revenue_requires_admin(learner):
+    response = client.get('/api/payments/admin/revenue?year=2026')
+    assert response.status_code == 403
+    assert response.json()['error']['code'] == 'admin_required'
+
+
+def test_monthly_revenue_rejects_invalid_year():
+    app.dependency_overrides[core.current_user] = lambda: {'id': IDENTITY, 'role': 'admin'}
+    for query in ('', '?year=1999', '?year=2100', '?year=foo'):
+        assert client.get('/api/payments/admin/revenue' + query).status_code == 422

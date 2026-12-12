@@ -1,4 +1,340 @@
 {
+  "Chỉ số tổng quan": {
+    "vi": "Chỉ số tổng quan",
+    "en": "Key metrics"
+  },
+  "Tổng học viên": {
+    "vi": "Tổng học viên",
+    "en": "Total learners"
+  },
+  "Học viên mới": {
+    "vi": "Học viên mới",
+    "en": "New learners"
+  },
+  "Tổng khóa học": {
+    "vi": "Tổng khóa học",
+    "en": "Total courses"
+  },
+  "Tổng doanh thu": {
+    "vi": "Tổng doanh thu",
+    "en": "Total revenue"
+  },
+  "{0} có hoạt động học": {
+    "vi": "{0} có hoạt động học",
+    "en": "{0} have recorded study time"
+  },
+  "{0} mục tiêu {1} học viên · 30 ngày": {
+    "vi": "{0} mục tiêu {1} học viên · 30 ngày",
+    "en": "{0} of the {1}-learner goal · 30 days"
+  },
+  "{0} khóa có lượt ghi danh": {
+    "vi": "{0} khóa có lượt ghi danh",
+    "en": "{0} of courses have enrollments"
+  },
+  "{0} từ năm {1}": {
+    "vi": "{0} từ năm {1}",
+    "en": "{0} came from {1}"
+  },
+  "Danh sách học viên": {
+    "vi": "Danh sách học viên",
+    "en": "Learner list"
+  },
+  "Chưa có tài khoản học viên.": {
+    "vi": "Chưa có tài khoản học viên.",
+    "en": "No learner accounts yet."
+  },
+  "Học viên": {
+    "vi": "Học viên",
+    "en": "Learner"
+  },
+  "Trình độ": {
+    "vi": "Trình độ",
+    "en": "Level"
+  },
+  "Ngày đăng ký": {
+    "vi": "Ngày đăng ký",
+    "en": "Joined on"
+  },
+  "Tổng quan học tập": {
+    "vi": "Tổng quan học tập",
+    "en": "Dashboard"
+  },
+  "Chưa có bài học.": {
+    "vi": "Chưa có bài học.",
+    "en": "No lessons yet."
+  },
+  "Các khóa đã đăng ký chưa có bài học.": {
+    "vi": "Các khóa đã đăng ký chưa có bài học.",
+    "en": "Your enrolled courses do not have lessons yet."
+  },
+  "Thống kê học tập": {
+    "vi": "Thống kê học tập",
+    "en": "Study statistics"
+  },
+  "Xem hoạt động": {
+    "vi": "Xem hoạt động",
+    "en": "View activity"
+  },
+  "Thời gian học hôm nay": {
+    "vi": "Thời gian học hôm nay",
+    "en": "Study time today"
+  },
+  "Thời gian học 7 ngày qua": {
+    "vi": "Thời gian học 7 ngày qua",
+    "en": "Study time over the last 7 days"
+  },
+  "Thời gian học theo ngày": {
+    "vi": "Thời gian học theo ngày",
+    "en": "Study time by day"
+  },
+  "Chưa ghi nhận thời gian học.": {
+    "vi": "Chưa ghi nhận thời gian học.",
+    "en": "No study time recorded yet."
+  },
+  "Một ngày được tính vào chuỗi khi có ít nhất {0} hoạt động học.": {
+    "vi": "Một ngày được tính vào chuỗi khi có ít nhất {0} hoạt động học.",
+    "en": "A day counts toward your streak after at least {0} of study activity."
+  },
+  "Khóa chưa hoàn thành": {
+    "vi": "Khóa chưa hoàn thành",
+    "en": "Unfinished courses"
+  },
+  "Bạn chưa có kết quả bài kiểm tra.": {
+    "vi": "Bạn chưa có kết quả bài kiểm tra.",
+    "en": "You do not have any quiz results yet."
+  },
+  "Chưa chọn ngôn ngữ": {
+    "vi": "Chưa chọn ngôn ngữ",
+    "en": "No language selected"
+  },
+  "Khóa học và kết quả của bạn": {
+    "vi": "Khóa học và kết quả của bạn",
+    "en": "Your courses and results"
+  },
+  "Lịch sử giao dịch của học viên, mới nhất trước.": {
+    "vi": "Lịch sử giao dịch của học viên, mới nhất trước.",
+    "en": "Learner transaction history, newest first."
+  },
+  "Số tiền": {
+    "vi": "Số tiền",
+    "en": "Amount"
+  },
+  "Thời điểm tạo": {
+    "vi": "Thời điểm tạo",
+    "en": "Created at"
+  },
+  "Các khóa còn lại": {
+    "vi": "Các khóa còn lại",
+    "en": "Other courses"
+  },
+  "Lượt ghi danh theo khóa học": {
+    "vi": "Lượt ghi danh theo khóa học",
+    "en": "Enrollments by course"
+  },
+  "Gồm ghi danh khóa miễn phí và trả phí.": {
+    "vi": "Gồm ghi danh khóa miễn phí và trả phí.",
+    "en": "Includes enrollments in free and paid courses."
+  },
+  "Chưa có lượt ghi danh.": {
+    "vi": "Chưa có lượt ghi danh.",
+    "en": "No enrollments yet."
+  },
+  "Tổng doanh thu năm": {
+    "vi": "Tổng doanh thu năm",
+    "en": "Annual revenue"
+  },
+  "Doanh thu từng tháng": {
+    "vi": "Doanh thu từng tháng",
+    "en": "Revenue for each month"
+  },
+  "Chưa có doanh thu trong năm đã chọn.": {
+    "vi": "Chưa có doanh thu trong năm đã chọn.",
+    "en": "No revenue in the selected year."
+  },
+  "Doanh thu theo tháng": {
+    "vi": "Doanh thu theo tháng",
+    "en": "Monthly revenue"
+  },
+  "Giao dịch thử nghiệm thành công, tính theo giờ Việt Nam.": {
+    "vi": "Giao dịch thử nghiệm thành công, tính theo giờ Việt Nam.",
+    "en": "Successful test transactions, grouped by Vietnam time."
+  },
+  "Năm": {
+    "vi": "Năm",
+    "en": "Year"
+  },
+  "Thanh toán khóa học": {
+    "vi": "Thanh toán khóa học",
+    "en": "Course checkout"
+  },
+  "Kiểm tra khóa học và số tiền trước khi tiếp tục.": {
+    "vi": "Kiểm tra khóa học và số tiền trước khi tiếp tục.",
+    "en": "Review your course and total before continuing."
+  },
+  "Phương thức thanh toán": {
+    "vi": "Phương thức thanh toán",
+    "en": "Payment method"
+  },
+  "Thử nghiệm": {
+    "vi": "Thử nghiệm",
+    "en": "Test mode"
+  },
+  "Khi kết nối VNPAY Sandbox, bạn sẽ thanh toán trên cổng thử nghiệm. Giao dịch không trừ tiền thật.": {
+    "vi": "Khi kết nối VNPAY Sandbox, bạn sẽ thanh toán trên cổng thử nghiệm. Giao dịch không trừ tiền thật.",
+    "en": "Once VNPAY Sandbox is connected, you will pay on its test gateway. No real money is charged."
+  },
+  "Tóm tắt đơn hàng": {
+    "vi": "Tóm tắt đơn hàng",
+    "en": "Order summary"
+  },
+  "Trình độ {0}": {
+    "vi": "Trình độ {0}",
+    "en": "Level {0}"
+  },
+  "Tổng thanh toán": {
+    "vi": "Tổng thanh toán",
+    "en": "Total"
+  },
+  "Chọn khóa học để xem số tiền thanh toán.": {
+    "vi": "Chọn khóa học để xem số tiền thanh toán.",
+    "en": "Choose a course to see the total."
+  },
+  "Tiếp tục thanh toán": {
+    "vi": "Tiếp tục thanh toán",
+    "en": "Continue to payment"
+  },
+  "Không nhận được mã giao dịch từ máy chủ.": {
+    "vi": "Không nhận được mã giao dịch từ máy chủ.",
+    "en": "The server did not return a transaction ID."
+  },
+  "Liên kết thanh toán VNPAY Sandbox không hợp lệ.": {
+    "vi": "Liên kết thanh toán VNPAY Sandbox không hợp lệ.",
+    "en": "The VNPAY Sandbox checkout link is invalid."
+  },
+  "Đã lưu giao dịch. Cổng VNPAY Sandbox chưa trả về liên kết thanh toán.": {
+    "vi": "Đã lưu giao dịch. Cổng VNPAY Sandbox chưa trả về liên kết thanh toán.",
+    "en": "Transaction saved. A VNPAY Sandbox checkout link is unavailable."
+  },
+  "Chi tiết giao dịch": {
+    "vi": "Chi tiết giao dịch",
+    "en": "Transaction details"
+  },
+  "Xem chi tiết giao dịch": {
+    "vi": "Xem chi tiết giao dịch",
+    "en": "View transaction details"
+  },
+  "Về trang thanh toán": {
+    "vi": "Về trang thanh toán",
+    "en": "Back to checkout"
+  },
+  "Mã giao dịch không hợp lệ.": {
+    "vi": "Mã giao dịch không hợp lệ.",
+    "en": "Invalid transaction ID."
+  },
+  "Giao dịch đang chờ xác nhận. Bạn có thể kiểm tra lại trạng thái.": {
+    "vi": "Giao dịch đang chờ xác nhận. Bạn có thể kiểm tra lại trạng thái.",
+    "en": "The transaction is awaiting confirmation. You can check its status again."
+  },
+  "Kiểm tra trạng thái": {
+    "vi": "Kiểm tra trạng thái",
+    "en": "Check status"
+  },
+  "Thử thanh toán lại": {
+    "vi": "Thử thanh toán lại",
+    "en": "Retry payment"
+  },
+  "Vào khóa học": {
+    "vi": "Vào khóa học",
+    "en": "Open course"
+  },
+  "Tổng quan": {
+    "vi": "Tổng quan",
+    "en": "Overview"
+  },
+  "Tổng quan quản trị": {
+    "vi": "Tổng quan quản trị",
+    "en": "Admin overview"
+  },
+  "Không gian quản trị": {
+    "vi": "Không gian quản trị",
+    "en": "Admin workspace"
+  },
+  "7 ngày gần đây": {
+    "vi": "7 ngày gần đây",
+    "en": "Last 7 days"
+  },
+  "30 ngày gần đây": {
+    "vi": "30 ngày gần đây",
+    "en": "Last 30 days"
+  },
+  "90 ngày gần đây": {
+    "vi": "90 ngày gần đây",
+    "en": "Last 90 days"
+  },
+  "Học viên và khóa học": {
+    "vi": "Học viên và khóa học",
+    "en": "Learners and courses"
+  },
+  "Tài khoản học viên": {
+    "vi": "Tài khoản học viên",
+    "en": "Learner accounts"
+  },
+  "Ghi danh và khóa học": {
+    "vi": "Ghi danh và khóa học",
+    "en": "Enrollments and courses"
+  },
+  "Học viên có hoạt động học": {
+    "vi": "Học viên có hoạt động học",
+    "en": "Learners with recorded study time"
+  },
+  "Lượt ghi danh": {
+    "vi": "Lượt ghi danh",
+    "en": "Enrollments"
+  },
+  "Khóa học trong danh mục": {
+    "vi": "Khóa học trong danh mục",
+    "en": "Courses in the catalog"
+  },
+  "Tổng quan giao dịch": {
+    "vi": "Tổng quan giao dịch",
+    "en": "Transaction overview"
+  },
+  "Số liệu thử nghiệm theo giờ Việt Nam. Tổng tiền chỉ tính giao dịch thành công.": {
+    "vi": "Số liệu thử nghiệm theo giờ Việt Nam. Tổng tiền chỉ tính giao dịch thành công.",
+    "en": "Test data uses Vietnam time. The total includes successful transactions only."
+  },
+  "Khoảng thời gian giao dịch": {
+    "vi": "Khoảng thời gian giao dịch",
+    "en": "Transaction period"
+  },
+  "Tổng tiền đã thanh toán": {
+    "vi": "Tổng tiền đã thanh toán",
+    "en": "Total paid"
+  },
+  "Người đã mua khóa học": {
+    "vi": "Người đã mua khóa học",
+    "en": "Course buyers"
+  },
+  "Giao dịch thành công": {
+    "vi": "Giao dịch thành công",
+    "en": "Successful transactions"
+  },
+  "Doanh số theo khóa học": {
+    "vi": "Doanh số theo khóa học",
+    "en": "Sales by course"
+  },
+  "Chưa có giao dịch trong khoảng đã chọn.": {
+    "vi": "Chưa có giao dịch trong khoảng đã chọn.",
+    "en": "No transactions in this period."
+  },
+  "Chưa có giao dịch thành công trong khoảng đã chọn.": {
+    "vi": "Chưa có giao dịch thành công trong khoảng đã chọn.",
+    "en": "No successful transactions in this period."
+  },
+  "{0} người mua · {1} giao dịch thành công": {
+    "vi": "{0} người mua · {1} giao dịch thành công",
+    "en": "{0} buyers · {1} successful transactions"
+  },
   "(Bỏ trống)": {
     "vi": "(Bỏ trống)",
     "en": "(Blank)"
@@ -275,17 +611,33 @@
     "vi": "Chưa đúng",
     "en": "Incorrect"
   },
-  "Chạm để lật thẻ": {
-    "vi": "Chạm để lật thẻ",
-    "en": "Tap to flip the card"
-  },
   "Chậm · 0.75×": {
     "vi": "Chậm · 0.75×",
     "en": "Slow · 0.75×"
   },
-  "Chỉ liên kết Quiz thuộc đúng khóa học. Bạn có thể tạo Quiz tại mục Quizzes rồi quay lại điền ID.": {
-    "vi": "Chỉ liên kết bài kiểm tra thuộc đúng khóa học. Bạn có thể tạo bài kiểm tra tại mục Bài kiểm tra rồi quay lại điền ID.",
-    "en": "Link only a quiz from this course. Create a quiz in Quizzes, then return here and enter its ID."
+  "Chọn theo tên để hiện nút Làm bài kiểm tra ở cuối bài học.": {
+    "vi": "Chọn theo tên để hiện nút Làm bài kiểm tra ở cuối bài học.",
+    "en": "Choose a quiz by name to show a Take quiz button at the end of the lesson."
+  },
+  "Bài kiểm tra của bài học": {
+    "vi": "Bài kiểm tra của bài học",
+    "en": "Quiz for this lesson"
+  },
+  "Không gắn bài kiểm tra": {
+    "vi": "Không gắn bài kiểm tra",
+    "en": "No linked quiz"
+  },
+  "Xóa bài học": {
+    "vi": "Xóa bài học",
+    "en": "Delete lesson"
+  },
+  "Bài học sẽ biến mất khỏi khóa học. Hệ thống giữ dữ liệu hoàn thành đã ghi nhận.": {
+    "vi": "Bài học sẽ biến mất khỏi khóa học. Hệ thống giữ dữ liệu hoàn thành đã ghi nhận.",
+    "en": "The lesson will be removed from the course. Existing completion records will be kept."
+  },
+  "Đã xóa bài học “{0}”.": {
+    "vi": "Đã xóa bài học “{0}”.",
+    "en": "Removed lesson “{0}”."
   },
   "Chọn bài học để sửa": {
     "vi": "Chọn bài học để sửa",
@@ -410,10 +762,6 @@
   "FIND YOUR NEXT ADVENTURE": {
     "vi": "TÌM HÀNH TRÌNH TIẾP THEO",
     "en": "FIND YOUR NEXT ADVENTURE"
-  },
-  "Flashcard {0}": {
-    "vi": "Thẻ từ vựng {0}",
-    "en": "Flashcard {0}"
   },
   "Giao dịch": {
     "vi": "Giao dịch",
@@ -599,9 +947,49 @@
     "vi": "Khóa học",
     "en": "Course"
   },
-  "Khóa học chưa có API sửa hoặc xóa.": {
-    "vi": "Khóa học chưa có API sửa hoặc xóa.",
-    "en": "Course editing and deletion APIs are not available yet."
+  "Chưa có khóa học trong danh mục.": {
+    "vi": "Chưa có khóa học trong danh mục.",
+    "en": "There are no courses in the catalog yet."
+  },
+  "Sửa khóa học": {
+    "vi": "Sửa khóa học",
+    "en": "Edit course"
+  },
+  "Sửa khóa học {0}": {
+    "vi": "Sửa khóa học {0}",
+    "en": "Edit course {0}"
+  },
+  "Lưu thay đổi khóa học": {
+    "vi": "Lưu thay đổi khóa học",
+    "en": "Save course changes"
+  },
+  "Đã cập nhật khóa học “{0}”.": {
+    "vi": "Đã cập nhật khóa học “{0}”.",
+    "en": "Updated course “{0}”."
+  },
+  "Hủy thao tác": {
+    "vi": "Hủy thao tác",
+    "en": "Cancel"
+  },
+  "Xóa khóa học": {
+    "vi": "Xóa khóa học",
+    "en": "Delete course"
+  },
+  "Xóa khóa học {0}": {
+    "vi": "Xóa khóa học {0}",
+    "en": "Delete course {0}"
+  },
+  "Xóa khóa học “{0}” khỏi danh mục?": {
+    "vi": "Xóa khóa học “{0}” khỏi danh mục?",
+    "en": "Delete course “{0}” from the catalog?"
+  },
+  "Khóa học sẽ ngừng nhận đăng ký mới. Người đã đăng ký vẫn học tiếp được.": {
+    "vi": "Khóa học sẽ ngừng nhận đăng ký mới. Người đã đăng ký vẫn học tiếp được.",
+    "en": "The course will close to new enrollments. Enrolled learners can continue studying."
+  },
+  "Đã xóa khóa học “{0}” khỏi danh mục.": {
+    "vi": "Đã xóa khóa học “{0}” khỏi danh mục.",
+    "en": "Removed course “{0}” from the catalog."
   },
   "Khóa học chưa có bài học.": {
     "vi": "Khóa học chưa có bài học.",
@@ -698,10 +1086,6 @@
   "Learn English Online": {
     "vi": "Học tiếng Anh trực tuyến",
     "en": "Learn English Online"
-  },
-  "Learn a little. Explore a lot.": {
-    "vi": "Học mỗi ngày. Khám phá mỗi ngày.",
-    "en": "Learn a little. Explore a lot."
   },
   "Learner": {
     "vi": "Người học",
@@ -907,6 +1291,106 @@
     "vi": "Nghe phát âm từ",
     "en": "Listen to word pronunciation"
   },
+  "Nghe {0} bằng giọng {1}": {
+    "vi": "Nghe {0} bằng giọng {1}",
+    "en": "Listen to {0} in {1}"
+  },
+  "Chưa có giọng {0} cho từ này.": {
+    "vi": "Chưa có giọng {0} cho từ này.",
+    "en": "No {0} voice is available for this word."
+  },
+  "Không phát được giọng {0}. Bạn có thể thử lại.": {
+    "vi": "Không phát được giọng {0}. Bạn có thể thử lại.",
+    "en": "Could not play the {0} pronunciation. You can try again."
+  },
+  "Lật thẻ": {
+    "vi": "Lật thẻ",
+    "en": "Flip card"
+  },
+  "Lật thẻ {0}": {
+    "vi": "Lật thẻ {0}",
+    "en": "Flip card {0}"
+  },
+  "Ôn tập từ vựng": {
+    "vi": "Ôn tập từ vựng",
+    "en": "Vocabulary review"
+  },
+  "Câu {0}/{1}": {
+    "vi": "Câu {0}/{1}",
+    "en": "Question {0}/{1}"
+  },
+  "Tiến độ ôn tập": {
+    "vi": "Tiến độ ôn tập",
+    "en": "Review progress"
+  },
+  "Chọn nghĩa đúng của từ": {
+    "vi": "Chọn nghĩa đúng của từ",
+    "en": "Choose the correct meaning"
+  },
+  "Chọn từ để điền vào chỗ trống": {
+    "vi": "Chọn từ để điền vào chỗ trống",
+    "en": "Choose a word to fill the blank"
+  },
+  "Chỗ trống": {
+    "vi": "Chỗ trống",
+    "en": "Blank"
+  },
+  "Gợi ý nghĩa": {
+    "vi": "Gợi ý nghĩa",
+    "en": "Meaning hint"
+  },
+  "Kiểm tra đáp án": {
+    "vi": "Kiểm tra đáp án",
+    "en": "Check answer"
+  },
+  "Đúng rồi!": {
+    "vi": "Đúng rồi!",
+    "en": "Correct!"
+  },
+  "Chưa đúng.": {
+    "vi": "Chưa đúng.",
+    "en": "Not quite."
+  },
+  "Câu tiếp theo": {
+    "vi": "Câu tiếp theo",
+    "en": "Next question"
+  },
+  "Xem tổng kết": {
+    "vi": "Xem tổng kết",
+    "en": "See summary"
+  },
+  "Đã hoàn thành lượt ôn tập": {
+    "vi": "Đã hoàn thành lượt ôn tập",
+    "en": "Review complete"
+  },
+  "Bạn trả lời đúng {0}/{1} câu.": {
+    "vi": "Bạn trả lời đúng {0}/{1} câu.",
+    "en": "You answered {0}/{1} questions correctly."
+  },
+  "Ôn lại": {
+    "vi": "Ôn lại",
+    "en": "Review again"
+  },
+  "Luyện viết": {
+    "vi": "Luyện viết",
+    "en": "Writing practice"
+  },
+  "Luyện phát âm theo câu": {
+    "vi": "Luyện phát âm theo câu",
+    "en": "Sentence pronunciation"
+  },
+  "Nghe trọn câu ví dụ rồi đọc theo.": {
+    "vi": "Nghe trọn câu ví dụ rồi đọc theo.",
+    "en": "Listen to the whole example sentence, then read it aloud."
+  },
+  "Nghe câu ví dụ bằng giọng {0}": {
+    "vi": "Nghe câu ví dụ bằng giọng {0}",
+    "en": "Listen to the example sentence in {0}"
+  },
+  "Chưa có giọng {0} cho câu này.": {
+    "vi": "Chưa có giọng {0} cho câu này.",
+    "en": "No {0} voice is available for this sentence."
+  },
   "Nghĩa": {
     "vi": "Nghĩa",
     "en": "Meaning"
@@ -1054,10 +1538,6 @@
   "QUIZ / KIỂM TRA KIẾN THỨC": {
     "vi": "BÀI KIỂM TRA KIẾN THỨC",
     "en": "QUIZ / CHECK YOUR KNOWLEDGE"
-  },
-  "Quiz ID liên kết (để trống nếu chưa có)": {
-    "vi": "bài kiểm tra ID liên kết (để trống nếu chưa có)",
-    "en": "Linked quiz ID (leave blank if none)"
   },
   "Quiz result": {
     "vi": "Kết quả bài kiểm tra",
@@ -1395,9 +1875,9 @@
     "vi": "Tạo khóa học",
     "en": "Create course"
   },
-  "Tạo khóa học, biên soạn bài học và thiết lập Quiz cho hành trình OELP.": {
-    "vi": "Tạo khóa học, biên soạn bài học và thiết lập bài kiểm tra cho hành trình OELP.",
-    "en": "Create courses, write lessons and set up quizzes for OELP learners."
+  "Quản lý khóa học, biên soạn bài học và thiết lập bài kiểm tra.": {
+    "vi": "Quản lý khóa học, biên soạn bài học và thiết lập bài kiểm tra.",
+    "en": "Manage courses, write lessons, and set up quizzes."
   },
   "Tạo tài khoản": {
     "vi": "Tạo tài khoản",
@@ -1735,9 +2215,37 @@
     "vi": "Đánh dấu hoàn thành",
     "en": "Mark as complete"
   },
-  "Đáp án do Admin nhập khi tạo nội dung; người học chỉ nhận đáp án sau khi nộp bài. Quiz hiện chưa hỗ trợ sửa hoặc xóa.": {
-    "vi": "Đáp án do Quản trị viên nhập khi tạo nội dung; người học chỉ nhận đáp án sau khi nộp bài. bài kiểm tra hiện chưa hỗ trợ sửa hoặc xóa.",
-    "en": "Admins set the answer keys when creating content. Learners receive answers only after submission. Quiz editing and deletion are not available yet."
+  "Quản lý bài kiểm tra": {
+    "vi": "Quản lý bài kiểm tra",
+    "en": "Manage quizzes"
+  },
+  "Chọn bài kiểm tra để sửa": {
+    "vi": "Chọn bài kiểm tra để sửa",
+    "en": "Choose a quiz to edit"
+  },
+  "+ Tạo bài kiểm tra mới": {
+    "vi": "+ Tạo bài kiểm tra mới",
+    "en": "+ New quiz"
+  },
+  "Lưu thay đổi bài kiểm tra": {
+    "vi": "Lưu thay đổi bài kiểm tra",
+    "en": "Save quiz changes"
+  },
+  "Xóa bài kiểm tra": {
+    "vi": "Xóa bài kiểm tra",
+    "en": "Delete quiz"
+  },
+  "Học viên sẽ không thể làm bài này nữa. Điểm và câu trả lời đã nộp vẫn còn trong lịch sử.": {
+    "vi": "Học viên sẽ không thể làm bài này nữa. Điểm và câu trả lời đã nộp vẫn còn trong lịch sử.",
+    "en": "Learners will no longer be able to take this quiz. Their scores and submitted answers will stay in their history."
+  },
+  "Đã lưu bài kiểm tra “{0}”.": {
+    "vi": "Đã lưu bài kiểm tra “{0}”.",
+    "en": "Saved quiz “{0}”."
+  },
+  "Đã xóa bài kiểm tra “{0}”.": {
+    "vi": "Đã xóa bài kiểm tra “{0}”.",
+    "en": "Removed quiz “{0}”."
   },
   "Đáp án đúng": {
     "vi": "Đáp án đúng",
@@ -1767,9 +2275,13 @@
     "vi": "Đã lưu bài học “{0}” (ID {1}).",
     "en": "Saved lesson “{0}” (ID {1})."
   },
-  "Đã tạo Quiz ID {0}. Để Quiz xuất hiện trong bài học, mở mục Lessons, chọn bài tương ứng và lưu Quiz ID {1}.": {
-    "vi": "Đã tạo bài kiểm tra ID {0}. Để bài kiểm tra xuất hiện trong bài học, mở mục Bài học, chọn bài tương ứng và lưu bài kiểm tra ID {1}.",
-    "en": "Created quiz ID {0}. To show it in a lesson, open Lessons, select the lesson and save quiz ID {1}."
+  "Sau khi lưu, vào mục Bài học và chọn tên bài kiểm tra để gắn vào bài học.": {
+    "vi": "Sau khi lưu, vào mục Bài học và chọn tên bài kiểm tra để gắn vào bài học.",
+    "en": "After saving, open Lessons and select the quiz by name to link it to a lesson."
+  },
+  "Đang gắn với": {
+    "vi": "Đang gắn với",
+    "en": "Linked to"
   },
   "Đã tạo giao dịch {0}. Trạng thái: {1}.": {
     "vi": "Đã tạo giao dịch {0}. Trạng thái: {1}.",

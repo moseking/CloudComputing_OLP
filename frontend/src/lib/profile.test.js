@@ -23,7 +23,7 @@ test('empty profile keeps a language picker without becoming dirty', () => {
   assert.equal(draft.language_preferences.length,1); assert.equal(profileChanged(draft,empty),false);
 });
 test('safe return accepts only internal application destinations', () => {
-  for (const value of ['/profile','/lessons/41?section=grammar','/admin','/courses/4','/results?quiz=4']) assert.equal(safeReturnTo(value),value);
+  for (const value of ['/profile','/lessons/41?section=grammar','/admin','/admin/overview','/admin/payments','/courses/4','/results?quiz=4']) assert.equal(safeReturnTo(value),value);
   for (const value of [null,'//evil.test','https://evil.test','javascript:alert(1)','/login','/register','/profile#other','/profile\\other','/profile\n']) assert.equal(safeReturnTo(value),'/');
 });
 test('navigation guard blocks a draft, permits one confirmed destination and releases on cleanup', () => {

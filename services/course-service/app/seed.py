@@ -69,7 +69,8 @@ def upgrade_legacy_course(db, row, previous):
     identity, language, level, title, description, price, prerequisites, goals = row
     _, _, _, _, original_description, _, _, original_goals = previous
     db.execute('''UPDATE courses SET description=%s, learning_goals=%s
-                  WHERE id=%s AND language_code=%s AND level=%s AND title=%s
+                  WHERE id=%s AND archived_at IS NULL AND edited_at IS NULL
+                    AND language_code=%s AND level=%s AND title=%s
                     AND description=%s AND price=%s AND prerequisites=%s AND learning_goals=%s''',
                (description, goals, identity, language, level, title, original_description, price, prerequisites, original_goals))
 
@@ -77,7 +78,7 @@ def upgrade_legacy_course(db, row, previous):
 def upgrade_legacy_lesson(db, row, previous):
     identity, course_id, title, position, theory, vocabulary, grammar, practice, quiz_id = row
     db.execute('''UPDATE lessons SET theory=%s, vocabulary=%s, grammar=%s, practice=%s
-                  WHERE id=%s AND course_id=%s AND title=%s AND position=%s
+                  WHERE id=%s AND course_id=%s AND title=%s AND position=%s AND archived_at IS NULL AND edited_at IS NULL
                     AND theory=%s AND vocabulary=%s AND grammar=%s AND practice=%s
                     AND quiz_id IS NOT DISTINCT FROM %s''',
                (theory, Jsonb(vocabulary), Jsonb(grammar), Jsonb(practice), identity, course_id, title, position,

@@ -334,9 +334,9 @@ export function CourseDetail({ id }) {
               ) : (
                 <Button
                   className="w-full rounded-full"
-                  href={user ? `#/payments?course=${id}` : '#/login'}
+                  href={`#/payments?course=${id}`}
                 >
-                  {t('Mua khóa học mô phỏng')}
+                  {t('Thanh toán khóa học')}
                   <ArrowRight size={16} />
                 </Button>
               ),

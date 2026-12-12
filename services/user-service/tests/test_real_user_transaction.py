@@ -6,6 +6,7 @@ Run in the User container with OELP_USER_TRANSACTION_TESTS=1 and existing DB/key
 """
 import os
 from contextlib import contextmanager
+from datetime import timedelta
 from uuid import uuid4
 import pytest
 from fastapi.testclient import TestClient
@@ -30,6 +31,28 @@ def register(client):
     result=client.post('/api/users/register',json=body)
     assert result.status_code==201
     return body,result.json()['user']
+
+
+def test_admin_dashboard_counts_new_learners_from_vietnam_day_boundary(actual_user_api):
+    _, db = actual_user_api
+    db.execute('CREATE TEMP TABLE users (id uuid PRIMARY KEY, role text, created_at timestamptz)')
+    db.execute('CREATE TEMP TABLE user_activity_daily (user_id uuid, active_seconds integer)')
+    boundary = db.execute("""
+        SELECT ((now() AT TIME ZONE 'Asia/Ho_Chi_Minh')::date - 29)::timestamp
+               AT TIME ZONE 'Asia/Ho_Chi_Minh' AS age_limit
+    """).fetchone()['age_limit']
+    active = uuid4()
+    for user_id, role, created_at in [
+        (active, 'learner', boundary),
+        (uuid4(), 'learner', boundary - timedelta(seconds=1)),
+        (uuid4(), 'learner', boundary + timedelta(days=10)),
+        (uuid4(), 'admin', boundary + timedelta(days=10)),
+    ]:
+        db.execute('INSERT INTO users VALUES (%s, %s, %s)', (user_id, role, created_at))
+    db.execute('INSERT INTO user_activity_daily VALUES (%s, 90)', (active,))
+    assert main.admin_stats({'role': 'admin'}) == {
+        'learner_accounts': 3, 'new_learners_30d': 2, 'learners_with_activity': 1,
+    }
 
 def test_registration_login_and_duplicate_are_real_sql(actual_user_api):
     client,conn=actual_user_api;body,user=register(client)

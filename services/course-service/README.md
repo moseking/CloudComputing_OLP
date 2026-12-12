@@ -29,14 +29,21 @@ Giá trị thật nằm trong `.env` (tạo bằng `scripts/setup_demo.py`), kh�
 | Method | Đường dẫn | Quyền | Mô tả |
 | --- | --- | --- | --- |
 | GET | `/api/languages` | Công khai | Danh sách ngôn ngữ |
-| GET | `/api/courses?level=&language_code=` | Công khai | Danh sách khóa học, có `is_free` |
-| GET | `/api/courses/{id}` | Công khai | Chi tiết khóa học |
-| GET | `/api/courses/{id}/lessons` | Công khai | Mục lục bài học (không có nội dung) |
+| GET | `/api/courses?level=&language_code=` | Công khai | Danh sách khóa học đang mở, có `is_free` |
+| GET | `/api/courses/{id}` | Công khai khi khóa đang mở | Chi tiết khóa học |
+| GET | `/api/courses/{id}/lessons` | Công khai khi khóa đang mở | Mục lục bài học (không có nội dung) |
 | POST | `/api/enrollments` | Đăng nhập | Đăng ký khóa **miễn phí**. Khóa trả phí trả `402 payment_required` |
 | GET | `/api/enrollments/my-courses` | Đăng nhập | Khóa đã đăng ký + tiến độ % |
 | GET | `/api/lessons/{id}` | Đã đăng ký (hoặc admin) | Nội dung bài học |
 | POST | `/api/lessons/{id}/complete` | Đã đăng ký | Đánh dấu hoàn thành (idempotent) |
-| POST | `/api/courses`, `/api/courses/{id}/lessons`; PUT `/api/lessons/{id}` | Admin | Quản trị nội dung |
+| POST | `/api/courses`, `/api/courses/{id}/lessons`; PUT `/api/lessons/{id}` | Admin | Tạo khóa học, tạo hoặc sửa bài học |
+| DELETE | `/api/lessons/{id}` | Admin | Gỡ bài học khỏi khóa (`204`) và giữ dữ liệu hoàn thành đã ghi nhận |
+| PUT | `/api/courses/{id}` | Admin | Cập nhật thông tin khóa học đang mở |
+| DELETE | `/api/courses/{id}` | Admin | Gỡ khóa học khỏi danh mục và đóng đăng ký mới (`204`) |
+
+Khóa học đã gỡ vẫn mở cho người có quyền học và Admin. Hệ thống giữ lại bài học, tiến độ và giao dịch. Course Service tự áp dụng migration `002_course_management.sql` khi khởi động.
+
+Trường `quiz_id` của bài học có thể để trống. Nếu có, Course Service kiểm tra qua Quiz Service rằng bài kiểm tra đang mở và thuộc đúng khóa. Giao diện Admin hiển thị tên thay cho mã. Danh sách bài học và tỷ lệ hoàn thành chỉ tính các bài học đang mở.
 
 `user_id` **không bao giờ** nằm trong body: service lấy danh tính từ JWT (`Authorization: Bearer <token>`). Body có trường lạ trả `422`.
 
@@ -50,7 +57,7 @@ Cần header `X-Service-Token`. Chỉ các service trong mạng Docker gọi đ�
 | POST | `/internal/enrollments/confirm-payment` | Payment | Mở quyền học khi giao dịch `SUCCESS` |
 | GET | `/internal/courses/{id}/access?user_id=` | Quiz | Người dùng đã đăng ký chưa, danh sách `lesson_ids` |
 
-`confirm-payment` kiểm tra số tiền/tiền tệ khớp giá khóa học (`409 payment_mismatch`), an toàn khi gửi lặp (`replayed: true`) và từ chối `payment_id` bị dùng lại với thông tin khác (`409 payment_conflict`).
+`confirm-payment` đối chiếu số tiền do Payment Service gửi với giá hiện tại hoặc giá đã lưu của khóa học (`409 payment_mismatch`). Đổi giá hoặc gỡ khóa học vẫn cho phép xác nhận giao dịch đã tạo. API hỗ trợ gửi lặp (`replayed: true`) và từ chối `payment_id` bị dùng lại với thông tin khác (`409 payment_conflict`).
 
 ## Ví dụ
 

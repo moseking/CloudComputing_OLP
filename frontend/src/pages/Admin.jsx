@@ -9,6 +9,7 @@ import {
   Trophy,
 } from 'lucide-react';
 import { api, message } from '../api/client.js';
+import AdminCourses from './AdminCourses.jsx';
 import {
   Badge,
   Button,
@@ -17,6 +18,7 @@ import {
   ErrorBox,
   Input,
   Loading,
+  Modal,
   PageTitle,
   Select,
   SuccessBox,
@@ -24,10 +26,9 @@ import {
   cx,
   useResource,
 } from '../components/UI.jsx';
-import { LEVELS } from '../lib/learning.js';
 const emptyLesson = () => ({
   title: '',
-  position: 1,
+  position: '',
   theory: '',
   vocabulary: [],
   grammar: [],
@@ -122,107 +123,24 @@ function ArrayEditor({ title, items, onChange, blank, children, max = 30 }) {
     </section>
   );
 }
-function NewCourse({ onCreated }) {
-  const languages = useResource('/api/languages');
-  const [saving, setSaving] = useState(false);
-  const [error, setError] = useState('');
-  const [notice, setNotice] = useState('');
-  async function submit(event) {
-    event.preventDefault();
-    const form = event.currentTarget;
-    const values = Object.fromEntries(new FormData(form));
-    setSaving(true);
-    setError('');
-    setNotice('');
-    try {
-      const result = await api('/api/courses', {
-        method: 'POST',
-        body: {
-          ...values,
-          price: Number(values.price),
-          currency: 'VND',
-        },
-      });
-      setNotice(
-        `Đã tạo khóa học “${result.course.title}” (ID ${result.course.id}).`,
-      );
-      form.reset();
-      onCreated();
-    } catch (error) {
-      setError(message(error));
-    } finally {
-      setSaving(false);
-    }
-  }
+function ContentDeleteDialog({ title, name, description, open, busy, error, onClose, onDelete }) {
   return (
-    <Card>
-      <h2 className="mb-5 text-xl font-bold">{t('Tạo khóa học')}</h2>
-      <ErrorBox>{t(error || t(languages.error))}</ErrorBox>
-      <SuccessBox>{t(notice)}</SuccessBox>
-      <form onSubmit={submit} className="space-y-5">
-        <Input
-          label={t('Tên khóa học')}
-          name="title"
-          maxLength={150}
-          required
-        />
-        <div className="grid gap-4 sm:grid-cols-3">
-          <Select label={t('Ngôn ngữ')} name="language_code" required>
-            <option value="">{t('Chọn ngôn ngữ')}</option>
-            {t(
-              languages.data?.items.map((item) => (
-                <option key={item.code} value={item.code}>
-                  {t(item.name)}
-                </option>
-              )),
-            )}
-          </Select>
-          <Select label={t('CEFR')} name="level">
-            {t(
-              LEVELS.map((item) => (
-                <option key={item.code}>{t(item.code)}</option>
-              )),
-            )}
-          </Select>
-          <Input
-            label={t('Giá (VND)')}
-            name="price"
-            type="number"
-            min="0"
-            max="1000000000"
-            step="1"
-            defaultValue="0"
-            required
-          />
-        </div>
-        <Textarea
-          label={t('Mô tả khóa học')}
-          name="description"
-          rows={3}
-          maxLength={5000}
-          required
-        />
-        <Textarea
-          label={t('Điều kiện đầu vào')}
-          name="prerequisites"
-          rows={2}
-          maxLength={2000}
-        />
-        <Textarea
-          label={t('Mục tiêu học tập')}
-          name="learning_goals"
-          rows={2}
-          maxLength={2000}
-        />
-        <Button busy={saving}>
-          <Plus size={16} />
-          {t('Tạo khóa học')}
-        </Button>
-      </form>
-    </Card>
+    <Modal open={open} title={title} onClose={() => { if (!busy) onClose(); }}>
+      <p className="font-semibold [overflow-wrap:anywhere]">{name}</p>
+      <p className="my-3 text-sm text-muted">{description}</p>
+      <ErrorBox>{error}</ErrorBox>
+      <div className="mt-4 flex flex-wrap justify-end gap-2">
+        <Button type="button" variant="secondary" disabled={busy} onClick={onClose}>{t('Hủy thao tác')}</Button>
+        <Button type="button" variant="danger" busy={busy} onClick={onDelete}>{title}</Button>
+      </div>
+    </Modal>
   );
 }
-function LessonEditor({ courseId, lessons, onSaved }) {
+
+function LessonEditor({ courseId, lessonList, quizzes, onSaved }) {
+  const lessons = lessonList.data?.items ?? [];
+  const availableQuizzes = quizzes.data?.items ?? [];
+  const nextPosition = Math.max(0, ...lessons.map(({ position }) => position)) + 1;
   const [selected, setSelected] = useState('');
   const [draft, setDraft] = useState(emptyLesson);
   const [loading, setLoading] = useState(false);
@@ -230,6 +148,9 @@ function LessonEditor({ courseId, lessons, onSaved }) {
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
   const [loadedId, setLoadedId] = useState('');
+  const [deleteOpen, setDeleteOpen] = useState(false);
+  const [deleteError, setDeleteError] = useState('');
+  const selectedQuiz = availableQuizzes.find((item) => item.id === Number(draft.quiz_id));
   function update(field, value) {
     setDraft((current) => ({
       ...current,
@@ -250,7 +171,7 @@ function LessonEditor({ courseId, lessons, onSaved }) {
       const result = await api(`/api/lessons/${id}`);
       setDraft({
         ...lessonBody(result.lesson),
-        quiz_id: result.lesson.quiz_id || '',
+        quiz_id: result.lesson.saved_quiz_id || result.lesson.quiz_id || '',
       });
       setLoadedId(id);
     } catch (error) {
@@ -261,6 +182,7 @@ function LessonEditor({ courseId, lessons, onSaved }) {
   }
   async function submit(event) {
     event.preventDefault();
+    if (saving || !quizzes.data || (selected && loadedId !== selected)) return;
     setSaving(true);
     setError('');
     setNotice('');
@@ -271,18 +193,34 @@ function LessonEditor({ courseId, lessons, onSaved }) {
           : `/api/courses/${courseId}/lessons`,
         {
           method: selected ? 'PUT' : 'POST',
-          body: lessonBody(draft),
+          body: lessonBody({ ...draft, position: draft.position || nextPosition, quiz_id: selectedQuiz?.id }),
         },
       );
       setNotice(
         `Đã lưu bài học “${result.lesson.title}” (ID ${result.lesson.id}).`,
       );
       if (!selected) setDraft(emptyLesson());
-      onSaved(
-        `Đã lưu bài học “${result.lesson.title}” (ID ${result.lesson.id}).`,
-      );
+      if (!selectedQuiz) update('quiz_id', '');
+      onSaved();
     } catch (error) {
       setError(message(error));
+    } finally {
+      setSaving(false);
+    }
+  }
+  async function remove() {
+    if (saving) return;
+    setSaving(true);
+    setDeleteError('');
+    try {
+      await api(`/api/lessons/${selected}`, { method: 'DELETE' });
+      const title = draft.title;
+      await load('');
+      setDeleteOpen(false);
+      setNotice(t('Đã xóa bài học “{0}”.', [title]));
+      onSaved();
+    } catch (failure) {
+      setDeleteError(message(failure));
     } finally {
       setSaving(false);
     }
@@ -293,7 +231,7 @@ function LessonEditor({ courseId, lessons, onSaved }) {
       <Select
         label={t('Chọn bài học để sửa')}
         value={selected}
-        disabled={saving || loading}
+        disabled={saving || loading || !lessonList.data}
         onChange={(event) => load(event.target.value)}
       >
         <option value="">{t('+ Tạo bài học mới')}</option>
@@ -305,7 +243,7 @@ function LessonEditor({ courseId, lessons, onSaved }) {
           )),
         )}
       </Select>
-      <ErrorBox>{t(error)}</ErrorBox>
+      <ErrorBox onRetry={selected && loadedId !== selected ? () => load(selected) : undefined}>{t(error)}</ErrorBox>
       <SuccessBox>{t(notice)}</SuccessBox>
       {t(
         loading ? (
@@ -329,8 +267,9 @@ function LessonEditor({ courseId, lessons, onSaved }) {
                 type="number"
                 min="1"
                 value={draft.position}
+                placeholder={selected ? undefined : String(nextPosition)}
                 onChange={(event) => update('position', event.target.value)}
-                required
+                required={Boolean(selected)}
               />
             </div>
             <Textarea
@@ -452,44 +391,86 @@ function LessonEditor({ courseId, lessons, onSaved }) {
                 </>
               ))}
             </ArrayEditor>
-            <Input
-              label={t('Quiz ID liên kết (để trống nếu chưa có)')}
-              type="number"
-              min="1"
-              value={draft.quiz_id}
+            <Select
+              label={t('Bài kiểm tra của bài học')}
+              value={selectedQuiz?.id ?? ''}
+              disabled={!quizzes.data || saving}
               onChange={(event) => update('quiz_id', event.target.value)}
-              hint={t(
-                'Chỉ liên kết Quiz thuộc đúng khóa học. Bạn có thể tạo Quiz tại mục Quizzes rồi quay lại điền ID.',
+              hint={t('Chọn theo tên để hiện nút Làm bài kiểm tra ở cuối bài học.')}
+            >
+              <option value="">{t('Không gắn bài kiểm tra')}</option>
+              {availableQuizzes.map((quiz) => <option key={quiz.id} value={quiz.id}>{quiz.title}</option>)}
+            </Select>
+            <div className="flex flex-wrap gap-2">
+              <Button type="submit" busy={saving} disabled={!quizzes.data || !lessonList.data}>
+                <Save size={16} />
+                {t(selected ? 'Lưu thay đổi bài học' : 'Tạo bài học')}
+              </Button>
+              {selected && (
+                <Button type="button" variant="danger" disabled={saving} onClick={() => {
+                  setDeleteError('');
+                  setDeleteOpen(true);
+                }}><Trash2 size={16} />{t('Xóa bài học')}</Button>
               )}
-            />
-            <Button busy={saving}>
-              <Save size={16} />
-              {t(selected ? t('Lưu thay đổi bài học') : t('Tạo bài học'))}
-            </Button>
+            </div>
           </form>
         ),
       )}
+      <ContentDeleteDialog title={t('Xóa bài học')} name={draft.title}
+        description={t('Bài học sẽ biến mất khỏi khóa học. Hệ thống giữ dữ liệu hoàn thành đã ghi nhận.')}
+        open={deleteOpen} busy={saving} error={deleteError} onClose={() => setDeleteOpen(false)} onDelete={remove} />
     </Card>
   );
 }
-function NewQuiz({ courseId, lessons }) {
+function QuizEditor({ courseId, lessons, quizzes, onSaved }) {
+  const [selected, setSelected] = useState('');
+  const [loadedId, setLoadedId] = useState('');
+  const [loading, setLoading] = useState(false);
   const [title, setTitle] = useState('');
-  const [lessonId, setLessonId] = useState('');
   const [questions, setQuestions] = useState([makeQuestion()]);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
+  const [deleteOpen, setDeleteOpen] = useState(false);
+  const [deleteError, setDeleteError] = useState('');
+  const linkedLessons = lessons.filter((lesson) => lesson.quiz_id === Number(selected));
+
+  async function load(id) {
+    setSelected(id);
+    setLoadedId('');
+    setError('');
+    setNotice('');
+    if (!id) {
+      setTitle('');
+      setQuestions([makeQuestion()]);
+      return;
+    }
+    setLoading(true);
+    try {
+      const { quiz } = await api(`/api/quizzes/admin/${id}`);
+      setTitle(quiz.title);
+      setQuestions(quiz.questions.map(({ kind, prompt, options, correct_answer, points }) => ({
+        kind, prompt, options, correct_answer, points,
+      })));
+      setLoadedId(id);
+    } catch (failure) {
+      setError(message(failure));
+    } finally {
+      setLoading(false);
+    }
+  }
+
   async function submit(event) {
     event.preventDefault();
+    if (saving || (selected && loadedId !== selected)) return;
     setSaving(true);
     setError('');
     setNotice('');
     try {
-      const result = await api('/api/quizzes', {
-        method: 'POST',
+      const { quiz } = await api(selected ? `/api/quizzes/${selected}` : '/api/quizzes', {
+        method: selected ? 'PUT' : 'POST',
         body: {
           course_id: Number(courseId),
-          lesson_id: lessonId ? Number(lessonId) : null,
           title,
           questions: questions.map((item) => ({
             ...item,
@@ -497,28 +478,53 @@ function NewQuiz({ courseId, lessons }) {
           })),
         },
       });
-      setNotice(
-        `Đã tạo Quiz ID ${result.quiz.id}. Để Quiz xuất hiện trong bài học, mở mục Lessons, chọn bài tương ứng và lưu Quiz ID ${result.quiz.id}.`,
-      );
-      setTitle('');
-      setQuestions([makeQuestion()]);
+      setTitle(quiz.title);
+      setSelected(String(quiz.id));
+      setLoadedId(String(quiz.id));
+      setNotice(t('Đã lưu bài kiểm tra “{0}”.', [quiz.title]));
+      onSaved();
     } catch (error) {
       setError(message(error));
     } finally {
       setSaving(false);
     }
   }
+  async function remove() {
+    if (saving) return;
+    setSaving(true);
+    setDeleteError('');
+    try {
+      await api(`/api/quizzes/${selected}`, { method: 'DELETE' });
+      await load('');
+      setDeleteOpen(false);
+      setNotice(t('Đã xóa bài kiểm tra “{0}”.', [title]));
+      onSaved();
+    } catch (failure) {
+      setDeleteError(message(failure));
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  function updateOptions(question, options) {
+    setQuestions((current) => current.map((item) => item === question ? {
+      ...item,
+      options,
+      correct_answer: options.some((option) => option.id === item.correct_answer) ? item.correct_answer : '',
+    } : item));
+  }
   return (
     <Card>
-      <h2 className="mb-2 text-xl font-bold">{t('Tạo Quiz')}</h2>
-      <p className="mb-5 text-xs leading-relaxed text-muted">
-        {t(
-          'Đáp án do Admin nhập khi tạo nội dung; người học chỉ nhận đáp án sau khi nộp bài. Quiz hiện chưa hỗ trợ sửa hoặc xóa.',
-        )}
-      </p>
-      <ErrorBox>{t(error)}</ErrorBox>
+      <h2 className="mb-5 text-xl font-bold">{t('Quản lý bài kiểm tra')}</h2>
+      <Select label={t('Chọn bài kiểm tra để sửa')} value={selected} disabled={saving || loading || !quizzes.data}
+        onChange={(event) => load(event.target.value)}>
+        <option value="">{t('+ Tạo bài kiểm tra mới')}</option>
+        {quizzes.data?.items.map((quiz) => <option key={quiz.id} value={quiz.id}>{quiz.title}</option>)}
+      </Select>
+      <ErrorBox onRetry={selected && loadedId !== selected ? () => load(selected) : undefined}>{t(error)}</ErrorBox>
       <SuccessBox>{t(notice)}</SuccessBox>
-      <form onSubmit={submit} className="space-y-5">
+      {loading ? <Loading /> : (!selected || loadedId === selected) && (
+      <form onSubmit={submit} className="mt-6 space-y-5">
         <Input
           label={t('Tên Quiz')}
           value={title}
@@ -526,20 +532,10 @@ function NewQuiz({ courseId, lessons }) {
           required
           maxLength={150}
         />
-        <Select
-          label={t('Bài học liên quan')}
-          value={lessonId}
-          onChange={(event) => setLessonId(event.target.value)}
-        >
-          <option value="">{t('Không chọn bài học')}</option>
-          {t(
-            lessons.map((item) => (
-              <option key={item.id} value={item.id}>
-                {t(item.title)}
-              </option>
-            )),
-          )}
-        </Select>
+        <p className="text-sm text-muted">
+          {linkedLessons.length ? `${t('Đang gắn với')} · ${linkedLessons.map((lesson) => lesson.title).join(', ')}`
+            : t('Sau khi lưu, vào mục Bài học và chọn tên bài kiểm tra để gắn vào bài học.')}
+        </p>
         <ArrayEditor
           title={t('Câu hỏi')}
           items={questions}
@@ -609,9 +605,9 @@ function NewQuiz({ courseId, lessons }) {
                     title={t('Lựa chọn')}
                     items={item.options}
                     max={6}
-                    onChange={(value) => set('options', value)}
+                    onChange={(value) => updateOptions(item, value)}
                     blank={() => ({
-                      id: String.fromCharCode(97 + item.options.length),
+                      id: [...'abcdefg'].find((id) => !item.options.some((option) => option.id === id)),
                       text: '',
                     })}
                   >
@@ -674,11 +670,23 @@ function NewQuiz({ courseId, lessons }) {
             </>
           ))}
         </ArrayEditor>
-        <Button busy={saving} disabled={!questions.length}>
-          <Plus size={16} />
-          {t('Tạo Quiz')}
-        </Button>
+        <div className="flex flex-wrap gap-2">
+          <Button type="submit" busy={saving} disabled={!questions.length || !quizzes.data}>
+            {selected ? <Save size={16} /> : <Plus size={16} />}
+            {t(selected ? 'Lưu thay đổi bài kiểm tra' : 'Tạo Quiz')}
+          </Button>
+          {selected && (
+            <Button type="button" variant="danger" disabled={saving} onClick={() => {
+              setDeleteError('');
+              setDeleteOpen(true);
+            }}><Trash2 size={16} />{t('Xóa bài kiểm tra')}</Button>
+          )}
+        </div>
       </form>
+      )}
+      <ContentDeleteDialog title={t('Xóa bài kiểm tra')} name={title}
+        description={t('Học viên sẽ không thể làm bài này nữa. Điểm và câu trả lời đã nộp vẫn còn trong lịch sử.')}
+        open={deleteOpen} busy={saving} error={deleteError} onClose={() => setDeleteOpen(false)} onDelete={remove} />
     </Card>
   );
 }
@@ -686,10 +694,10 @@ export default function Admin() {
   const catalog = useResource('/api/courses');
   const [tab, setTab] = useState('courses');
   const [courseId, setCourseId] = useState('');
-  const [notice, setNotice] = useState('');
   const lessons = useResource(
     courseId ? `/api/courses/${courseId}/lessons` : null,
   );
+  const quizzes = useResource(courseId ? `/api/quizzes/admin?course_id=${courseId}` : null);
   const tabs = [
     {
       id: 'courses',
@@ -720,7 +728,7 @@ export default function Admin() {
         }
       >
         {t(
-          'Tạo khóa học, biên soạn bài học và thiết lập Quiz cho hành trình OELP.',
+          'Quản lý khóa học, biên soạn bài học và thiết lập bài kiểm tra.',
         )}
       </PageTitle>
       <div className="mb-6 flex flex-wrap gap-2">
@@ -740,46 +748,18 @@ export default function Admin() {
       <ErrorBox onRetry={catalog.reload}>{t(catalog.error)}</ErrorBox>
       {t(
         tab === 'courses' ? (
-          <div className="space-y-6">
-            <NewCourse onCreated={catalog.reload} />
-            <Card>
-              <h2 className="mb-4 text-lg font-bold">
-                {t('Danh mục hiện có')}
-              </h2>
-              {t(catalog.loading && <Loading />)}
-              <div className="divide-y divide-border">
-                {t(
-                  catalog.data?.items.map((item) => (
-                    <a
-                      href={`#/courses/${item.id}`}
-                      key={item.id}
-                      className="flex items-center justify-between gap-3 py-3 text-sm"
-                    >
-                      <span>{t(item.title)}</span>
-                      <Badge tone="blue">
-                        {t(item.level)}
-                        {t(' · ID ')}
-                        {t(item.id)}
-                      </Badge>
-                    </a>
-                  )),
-                )}
-              </div>
-              <p className="mt-4 text-xs text-muted">
-                {t('Khóa học chưa có API sửa hoặc xóa.')}
-              </p>
-            </Card>
-          </div>
+          <AdminCourses catalog={catalog} onDeleted={(id) => {
+            if (String(id) === courseId) {
+              setCourseId('');
+            }
+          }} />
         ) : (
           <>
             <Card className="mb-5">
               <Select
                 label={t('Khóa học quản trị')}
                 value={courseId}
-                onChange={(event) => {
-                  setNotice('');
-                  setCourseId(event.target.value);
-                }}
+                onChange={(event) => setCourseId(event.target.value)}
               >
                 <option value="">{t('Chọn khóa học')}</option>
                 {t(
@@ -791,35 +771,16 @@ export default function Admin() {
                 )}
               </Select>
             </Card>
-            <SuccessBox>{t(notice)}</SuccessBox>
             <ErrorBox onRetry={lessons.reload}>{t(lessons.error)}</ErrorBox>
-            {t(
-              lessons.loading ? (
-                <Loading />
-              ) : !courseId ? (
-                <Empty compact>
-                  {t('Chọn một khóa học để quản lý nội dung.')}
-                </Empty>
-              ) : (
-                lessons.data &&
-                (tab === 'lessons' ? (
-                  <LessonEditor
-                    key={courseId}
-                    courseId={courseId}
-                    lessons={lessons.data.items}
-                    onSaved={(text) => {
-                      setNotice(text);
-                      lessons.reload();
-                    }}
-                  />
-                ) : (
-                  <NewQuiz
-                    key={courseId}
-                    courseId={courseId}
-                    lessons={lessons.data.items}
-                  />
-                ))
-              ),
+            <ErrorBox onRetry={quizzes.reload}>{t(quizzes.error)}</ErrorBox>
+            {(lessons.loading || quizzes.loading) && <Loading />}
+            {!courseId ? (
+              <Empty compact>{t('Chọn một khóa học để quản lý nội dung.')}</Empty>
+            ) : tab === 'lessons' ? (
+              <LessonEditor key={courseId} courseId={courseId} lessonList={lessons} quizzes={quizzes} onSaved={lessons.reload} />
+            ) : (
+              <QuizEditor key={courseId} courseId={courseId} lessons={lessons.data?.items ?? []} quizzes={quizzes}
+                onSaved={() => { quizzes.reload(); lessons.reload(); }} />
             )}
           </>
         ),
