@@ -20,5 +20,5 @@ export function profileChanged(draft, user) {
 export function safeReturnTo(value) {
   if (typeof value !== 'string' || /[\\#\s\u0000-\u001f]/.test(value)) return '/';
   const path = value.split('?')[0];
-  return /^(?:\/(?:profile|my-learning|results|payments|learn|quizzes|progress|admin|courses|recent-lessons|activity|leaderboard|notifications|sessions|change-email|plus)?|\/(?:courses|lessons|quizzes)\/\d+)$/.test(path) ? value : '/';
+  return /^(?:\/(?:profile|my-learning|results|payments|learn|quizzes|progress|admin(?:\/(?:overview|payments))?|courses|recent-lessons|activity|leaderboard|notifications|sessions|change-email|plus)?|\/(?:courses|lessons|quizzes)\/\d+)$/.test(path) ? value : '/';
 }

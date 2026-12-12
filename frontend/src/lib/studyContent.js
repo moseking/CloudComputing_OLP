@@ -1,6 +1,12 @@
 export const normalizeAudioText = (text = '') =>
   text.trim().replace(/\s+/g, ' ');
 
+export function pauseOtherAudio(player) {
+  document.querySelectorAll('audio').forEach((element) => {
+    if (element !== player) element.pause();
+  });
+}
+
 export function parseStudyContent(text = '') {
   if (!/^## /m.test(text)) return [{ heading: '', body: text, kind: 'text' }];
   const sections = [];

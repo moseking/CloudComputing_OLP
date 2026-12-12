@@ -22,6 +22,12 @@ Gửi header `Authorization: Bearer <access_token>` cho các API nghiệp vụ. 
 | GET | `/api/quizzes/{quiz_id}/results` | Xem lịch sử làm quiz của chính người gọi. |
 | GET | `/api/quizzes/my-results` | Liệt kê các lần làm bài của người gọi. |
 | POST | `/api/quizzes` | Tạo quiz và câu hỏi. Yêu cầu quyền admin. |
+| GET | `/api/quizzes/admin?course_id={id}` | Liệt kê các bài kiểm tra đang mở theo khóa. Yêu cầu quyền admin. |
+| GET | `/api/quizzes/admin/{quiz_id}` | Mở đề và đáp án trong trình biên soạn. Yêu cầu quyền admin. |
+| PUT | `/api/quizzes/{quiz_id}` | Sửa tiêu đề, câu hỏi và đáp án trong cùng khóa. Yêu cầu quyền admin. |
+| DELETE | `/api/quizzes/{quiz_id}` | Gỡ đề và ngừng nhận lượt làm mới (`204`). Yêu cầu quyền admin. |
+
+Điểm, câu trả lời và nội dung câu hỏi của các lượt đã nộp được giữ khi sửa hoặc gỡ đề. Khi gửi kèm `version` từ lần tải đề, API trả `409 quiz_changed` nếu nội dung đã thay đổi. Course Service gọi `GET /internal/courses/{course_id}/quizzes` qua mạng nội bộ để lọc danh sách bài kiểm tra đang mở.
 
 Ví dụ nộp bài cho quiz demo số 1, sau khi đã đăng ký khóa miễn phí số 1:
 

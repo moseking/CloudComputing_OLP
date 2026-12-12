@@ -67,8 +67,15 @@ def test_get_quiz_requires_enrollment(enrolled):
     enrolled['enrolled'] = False
     response = client.get(f'/api/quizzes/{QUIZ_ID}')
     assert response.status_code == 403 and response.json()['error']['code'] == 'enrollment_required'
+
+
+def test_admin_can_edit_but_cannot_take_quizzes():
     login_as('admin')
-    assert client.get(f'/api/quizzes/{QUIZ_ID}').status_code == 200
+    path = f'/api/quizzes/{QUIZ_ID}'
+    for response in (client.get(path), submit(CORRECT), client.get(path + '/results'), client.get('/api/quizzes/my-results')):
+        assert response.status_code == 403
+        assert response.json()['error']['code'] == 'learner_required'
+    assert client.get(f'/api/quizzes/admin/{QUIZ_ID}').status_code == 200
 
 
 def test_unknown_quiz_returns_404(enrolled):
@@ -155,3 +162,52 @@ def test_quiz_authoring_validation(enrolled):
     assert client.post('/api/quizzes', json={**QUIZ_BODY, 'questions': []}).status_code == 422
     wrong_lesson = {**QUIZ_BODY, 'lesson_id': 4242}
     assert client.post('/api/quizzes', json=wrong_lesson).status_code == 422
+
+
+def test_revision_and_archive_preserve_attempt_prompts_and_scores(enrolled):
+    login_as('admin')
+    created = client.post('/api/quizzes', json=QUIZ_BODY)
+    quiz_id = created.json()['quiz']['id']
+    path = f'/api/quizzes/{quiz_id}'
+    editor_path = f'/api/quizzes/admin/{quiz_id}'
+    original = client.get(editor_path).json()['quiz']
+    assert original['questions'][0]['correct_answer'] == 'a'
+    assert quiz_id in [q['id'] for q in client.get('/api/quizzes/admin?course_id=1').json()['items']]
+
+    learner = login_as()
+    assert client.get(editor_path).status_code == 403
+    assert client.get('/api/quizzes/admin?course_id=1').status_code == 403
+    assert client.put(path, json=QUIZ_BODY).status_code == 403
+    assert client.delete(path).status_code == 403
+    initial = client.get(path).json()['quiz']
+    assert all('correct_answer' not in item for item in initial['questions'])
+    answers = {str(item['id']): answer for item, answer in zip(initial['questions'], ('a', 'x'))}
+    submitted = client.post(path + '/submit', json={'answers': answers, 'version': initial['version']})
+    assert submitted.status_code == 201 and submitted.json()['attempt']['score'] == 4
+
+    login_as('admin')
+    assert client.put(path, json={**QUIZ_BODY, 'course_id': 2}).status_code == 422
+    renamed = client.put(path, json={**QUIZ_BODY, 'title': 'Renamed'}).json()['quiz']
+    assert renamed['version'] == initial['version']
+    new_question = {'kind': 'fill_blank', 'prompt': 'Enter the new word', 'correct_answer': 'new', 'points': 7}
+    revised = client.put(path, json={**QUIZ_BODY, 'questions': [new_question]}).json()['quiz']
+    assert revised['version'] == initial['version'] + 1
+    app.dependency_overrides[core.current_user] = lambda: {'id': learner, 'role': 'learner'}
+    stale = client.post(path + '/submit', json={'answers': answers, 'version': initial['version']})
+    assert stale.status_code == 409 and stale.json()['error']['code'] == 'quiz_changed'
+    quiz = client.get(path).json()['quiz']
+    current_answers = {str(quiz['questions'][0]['id']): 'new'}
+    assert client.post(path + '/submit', json={'answers': current_answers, 'version': quiz['version']}).json()['attempt']['score'] == 7
+
+    login_as('admin')
+    assert client.delete(path).status_code == 204
+    assert client.delete(path).status_code == 204
+    assert client.get(editor_path).status_code == 404
+    assert quiz_id not in [q['id'] for q in client.get('/api/quizzes/admin?course_id=1').json()['items']]
+    app.dependency_overrides[core.current_user] = lambda: {'id': learner, 'role': 'learner'}
+    assert client.get(path).status_code == 404
+    assert client.post(path + '/submit', json={'answers': current_answers}).status_code == 404
+    history = client.get(path + '/results').json()
+    assert history['quiz']['archived_at']
+    oldest = history['items'][-1]
+    assert oldest['score'] == 4 and oldest['answers'][0]['prompt'] == 'Pick a'

@@ -2317,6 +2317,2293 @@
         "bytes": 11232,
         "sha256": "63ec70debf5a12e50e57f33773bb76705d785753fdf1bdfcb535744809ea0473"
       }
+    },
+    "Hello! I’m Linh.": {
+      "uk": {
+        "src": "/audio/learning/example-5caad780f8cfbd233404-uk.mp3",
+        "voice": "en_GB-alba-medium",
+        "locale": "en-GB",
+        "bytes": 12112,
+        "sha256": "4a5ade946d66f7004fcc586f864debcf1e40977e9068e495797bc022c01dac10",
+        "generator": "Piper 1.9.1"
+      },
+      "us": {
+        "src": "/audio/learning/example-5caad780f8cfbd233404-us.mp3",
+        "voice": "en_US-joe-medium",
+        "locale": "en-US",
+        "bytes": 11485,
+        "sha256": "18e6b45cfc2be8b89564a4b67de95d579b0ab025605fc96fbfe3005b78b883e0",
+        "generator": "Piper 1.9.1"
+      }
+    },
+    "My name is Sam.": {
+      "uk": {
+        "src": "/audio/learning/example-8af5886de710c5e4aedd-uk.mp3",
+        "voice": "en_GB-alba-medium",
+        "locale": "en-GB",
+        "bytes": 11329,
+        "sha256": "8c059fc3a7cf7ef06babff3cc69a5f0cf54811b88d8071542774a3547bd73044",
+        "generator": "Piper 1.9.1"
+      },
+      "us": {
+        "src": "/audio/learning/example-8af5886de710c5e4aedd-us.mp3",
+        "voice": "en_US-joe-medium",
+        "locale": "en-US",
+        "bytes": 9134,
+        "sha256": "b44a825edafa94ff6bd1e25423bc1b4e8f5d367b3fb608622d5fbcb90974481f",
+        "generator": "Piper 1.9.1"
+      }
+    },
+    "Could you spell your name?": {
+      "uk": {
+        "src": "/audio/learning/example-b0563873b754e2f8ddf4-uk.mp3",
+        "voice": "en_GB-alba-medium",
+        "locale": "en-GB",
+        "bytes": 9134,
+        "sha256": "125d6e54599cf3e7d320531815fb60014031a93c62017f6dcb64ac156dfd4491",
+        "generator": "Piper 1.9.1"
+      },
+      "us": {
+        "src": "/audio/learning/example-b0563873b754e2f8ddf4-us.mp3",
+        "voice": "en_US-joe-medium",
+        "locale": "en-US",
+        "bytes": 9918,
+        "sha256": "384103f6f8c92812256690f0dfee4c2826263bd159175ef784268d48c3ef131f",
+        "generator": "Piper 1.9.1"
+      }
+    },
+    "Good morning, everyone.": {
+      "uk": {
+        "src": "/audio/learning/example-f3e2211d21232f39690e-uk.mp3",
+        "voice": "en_GB-alba-medium",
+        "locale": "en-GB",
+        "bytes": 13053,
+        "sha256": "5e79299b55c46bba316863168650cc9e9e072719ea3d031bb12b17626718d0b7",
+        "generator": "Piper 1.9.1"
+      },
+      "us": {
+        "src": "/audio/learning/example-f3e2211d21232f39690e-us.mp3",
+        "voice": "en_US-joe-medium",
+        "locale": "en-US",
+        "bytes": 12583,
+        "sha256": "1cdae045cc4a88a2147c76f9ac276b5a54f12c6ddf2512da965e72eff7742a3d",
+        "generator": "Piper 1.9.1"
+      }
+    },
+    "Sam is a new student.": {
+      "uk": {
+        "src": "/audio/learning/example-cadc231bc4a67b98639b-uk.mp3",
+        "voice": "en_GB-alba-medium",
+        "locale": "en-GB",
+        "bytes": 12896,
+        "sha256": "a27901fa09bab7b62735f00cb34d04b88d06ccfdcace27daf9a68046e129f288",
+        "generator": "Piper 1.9.1"
+      },
+      "us": {
+        "src": "/audio/learning/example-cadc231bc4a67b98639b-us.mp3",
+        "voice": "en_US-joe-medium",
+        "locale": "en-US",
+        "bytes": 10702,
+        "sha256": "c3970bad4a50cd98c5cefbd9e4541dc30328e7dbb2659f34217615d120e56c2c",
+        "generator": "Piper 1.9.1"
+      }
+    },
+    "Nice to meet you.": {
+      "uk": {
+        "src": "/audio/learning/example-39954823f73a76e35ec7-uk.mp3",
+        "voice": "en_GB-alba-medium",
+        "locale": "en-GB",
+        "bytes": 9605,
+        "sha256": "ff49c0a64102a35e2e7d0001ef8b895f8b554fb135e3cd364be0d82d3ccd7920",
+        "generator": "Piper 1.9.1"
+      },
+      "us": {
+        "src": "/audio/learning/example-39954823f73a76e35ec7-us.mp3",
+        "voice": "en_US-joe-medium",
+        "locale": "en-US",
+        "bytes": 8821,
+        "sha256": "94f944d31ee969c7b295a4d28a5828f5cc7f78443ec2b17909c2104689bf756b",
+        "generator": "Piper 1.9.1"
+      }
+    },
+    "Mai is from Hue.": {
+      "uk": {
+        "src": "/audio/learning/example-44aa53043e92e5814165-uk.mp3",
+        "voice": "en_GB-alba-medium",
+        "locale": "en-GB",
+        "bytes": 9134,
+        "sha256": "dcfe0d01c74c3547ae707eee06cc77a18ed0215e22a5542808075a99be05e01e",
+        "generator": "Piper 1.9.1"
+      },
+      "us": {
+        "src": "/audio/learning/example-44aa53043e92e5814165-us.mp3",
+        "voice": "en_US-joe-medium",
+        "locale": "en-US",
+        "bytes": 9291,
+        "sha256": "0f4888f21ec6cce6d30680965769ea7e0d01d03eed797c1f49c9e824064eff01",
+        "generator": "Piper 1.9.1"
+      }
+    },
+    "Leo lives in Da Nang.": {
+      "uk": {
+        "src": "/audio/learning/example-c36b64f40babe263d34f-uk.mp3",
+        "voice": "en_GB-alba-medium",
+        "locale": "en-GB",
+        "bytes": 12739,
+        "sha256": "857b47ac58fe7830399afedbd245190dc0b266761d2f2ee243d748af535bc40c",
+        "generator": "Piper 1.9.1"
+      },
+      "us": {
+        "src": "/audio/learning/example-c36b64f40babe263d34f-us.mp3",
+        "voice": "en_US-joe-medium",
+        "locale": "en-US",
+        "bytes": 11485,
+        "sha256": "53709e9aca4855563d7eb6207c86aeb54d5cd422c00b93c09943434e0bfdd73f",
+        "generator": "Piper 1.9.1"
+      }
+    },
+    "Hue is a city in Viet Nam.": {
+      "uk": {
+        "src": "/audio/learning/example-92251f167aa84202265b-uk.mp3",
+        "voice": "en_GB-alba-medium",
+        "locale": "en-GB",
+        "bytes": 14777,
+        "sha256": "fd8a5d5539cbf9d177d6fb2bd60f5eabe07180252bf820e90a6fb3e4e30e415a",
+        "generator": "Piper 1.9.1"
+      },
+      "us": {
+        "src": "/audio/learning/example-92251f167aa84202265b-us.mp3",
+        "voice": "en_US-joe-medium",
+        "locale": "en-US",
+        "bytes": 13053,
+        "sha256": "01965b2059c5daf0fc2e2337e96adbd7cb2cf2c27b4571852341aa688f66abfe",
+        "generator": "Piper 1.9.1"
+      }
+    },
+    "Which country are you from?": {
+      "uk": {
+        "src": "/audio/learning/example-43afef7d437fae04f131-uk.mp3",
+        "voice": "en_GB-alba-medium",
+        "locale": "en-GB",
+        "bytes": 10545,
+        "sha256": "ea900f0f7ebe601eed93b4473b393b837d8b9317374ed43fa1d269656e952ff7",
+        "generator": "Piper 1.9.1"
+      },
+      "us": {
+        "src": "/audio/learning/example-43afef7d437fae04f131-us.mp3",
+        "voice": "en_US-joe-medium",
+        "locale": "en-US",
+        "bytes": 11329,
+        "sha256": "59cba1afd1867fc85d6bb0e6d903aad307b233007657ad9bc2152418a00eb785",
+        "generator": "Piper 1.9.1"
+      }
+    },
+    "Please check your form.": {
+      "uk": {
+        "src": "/audio/learning/example-5b7710d915722bc25244-uk.mp3",
+        "voice": "en_GB-alba-medium",
+        "locale": "en-GB",
+        "bytes": 11329,
+        "sha256": "f01800af2f2900807ad50658639327b4abb696d8a3dc8174a42f0c999793327e",
+        "generator": "Piper 1.9.1"
+      },
+      "us": {
+        "src": "/audio/learning/example-5b7710d915722bc25244-us.mp3",
+        "voice": "en_US-joe-medium",
+        "locale": "en-US",
+        "bytes": 9918,
+        "sha256": "97dfe1f06420dc221306ad38bdb61510a19444251b05d48a6f59449e3606cf51",
+        "generator": "Piper 1.9.1"
+      }
+    },
+    "Let’s check the two names.": {
+      "uk": {
+        "src": "/audio/learning/example-8e1394c3d6935cff03ba-uk.mp3",
+        "voice": "en_GB-alba-medium",
+        "locale": "en-GB",
+        "bytes": 12739,
+        "sha256": "87ebf2f53c78027b8a4ad6b4bfb771b894b5306b93e9f2846203ef41261fbd85",
+        "generator": "Piper 1.9.1"
+      },
+      "us": {
+        "src": "/audio/learning/example-8e1394c3d6935cff03ba-us.mp3",
+        "voice": "en_US-joe-medium",
+        "locale": "en-US",
+        "bytes": 12269,
+        "sha256": "e3b7c81f1d96301d280551123ef1d9bdfd5691688d816755b210262e2f39a466",
+        "generator": "Piper 1.9.1"
+      }
+    },
+    "My routine changes on Sundays.": {
+      "uk": {
+        "src": "/audio/learning/example-cc7977a0b56f33fe7f8a-uk.mp3",
+        "voice": "en_GB-alba-medium",
+        "locale": "en-GB",
+        "bytes": 14777,
+        "sha256": "8a324dd199da9b6f7eec57cf85513ace402e3c0cf025d264ea33b26a51e48017",
+        "generator": "Piper 1.9.1"
+      },
+      "us": {
+        "src": "/audio/learning/example-cc7977a0b56f33fe7f8a-us.mp3",
+        "voice": "en_US-joe-medium",
+        "locale": "en-US",
+        "bytes": 15717,
+        "sha256": "9583ca7f340c9a967cb838276475273cf03e98e9bd62d39f20cf0a91590a4567",
+        "generator": "Piper 1.9.1"
+      }
+    },
+    "The shop opens early on weekdays.": {
+      "uk": {
+        "src": "/audio/learning/example-50cdaaa2d73577e02bff-uk.mp3",
+        "voice": "en_GB-alba-medium",
+        "locale": "en-GB",
+        "bytes": 16187,
+        "sha256": "c92f03a906cc64a037ad443ab18a3a658f617aec53e41056c7a678cca90652bf",
+        "generator": "Piper 1.9.1"
+      },
+      "us": {
+        "src": "/audio/learning/example-50cdaaa2d73577e02bff-us.mp3",
+        "voice": "en_US-joe-medium",
+        "locale": "en-US",
+        "bytes": 15874,
+        "sha256": "9135cd8ee35c5ce7a507741d9a97d67dcea74cc1004467ce400ca4abe0f52515",
+        "generator": "Piper 1.9.1"
+      }
+    },
+    "I usually leave home early.": {
+      "uk": {
+        "src": "/audio/learning/example-836f2dc56306241a0b9b-uk.mp3",
+        "voice": "en_GB-alba-medium",
+        "locale": "en-GB",
+        "bytes": 11172,
+        "sha256": "1fbd590ce9342a916c6eec35776c14daf2c0d9e33aaadfb32b3765488cf2b0cf",
+        "generator": "Piper 1.9.1"
+      },
+      "us": {
+        "src": "/audio/learning/example-836f2dc56306241a0b9b-us.mp3",
+        "voice": "en_US-joe-medium",
+        "locale": "en-US",
+        "bytes": 12896,
+        "sha256": "b79ccccb85dd78cf22470f71013b6db7ebae96ea77138a2c26a18ce70b9c2aa2",
+        "generator": "Piper 1.9.1"
+      }
+    },
+    "We make breakfast at home.": {
+      "uk": {
+        "src": "/audio/learning/example-d58b2adb4b3fcf3996ee-uk.mp3",
+        "voice": "en_GB-alba-medium",
+        "locale": "en-GB",
+        "bytes": 12583,
+        "sha256": "55820c365d619440e5e663e187d14bc29bff8299b10e665565abb6501fb384d8",
+        "generator": "Piper 1.9.1"
+      },
+      "us": {
+        "src": "/audio/learning/example-d58b2adb4b3fcf3996ee-us.mp3",
+        "voice": "en_US-joe-medium",
+        "locale": "en-US",
+        "bytes": 11799,
+        "sha256": "3fe52d8c56cb7245acffe9d50b8ce63a0b7c79f2d2bce7b45bb834432768960d",
+        "generator": "Piper 1.9.1"
+      }
+    },
+    "What time do you leave home?": {
+      "uk": {
+        "src": "/audio/learning/example-77181687ea387f61da90-uk.mp3",
+        "voice": "en_GB-alba-medium",
+        "locale": "en-GB",
+        "bytes": 9918,
+        "sha256": "fae40f2fb3cbe99671d750fe639c41793b76a78b5a21d6ea355ef050b5580f9c",
+        "generator": "Piper 1.9.1"
+      },
+      "us": {
+        "src": "/audio/learning/example-77181687ea387f61da90-us.mp3",
+        "voice": "en_US-joe-medium",
+        "locale": "en-US",
+        "bytes": 10545,
+        "sha256": "105ebf6c5835dc79e141b7e663093845c2816c8a4c36c87e5eed18400e2cbac2",
+        "generator": "Piper 1.9.1"
+      }
+    },
+    "I set an alarm for six.": {
+      "uk": {
+        "src": "/audio/learning/example-110d876731a4ca748cb9-uk.mp3",
+        "voice": "en_GB-alba-medium",
+        "locale": "en-GB",
+        "bytes": 12896,
+        "sha256": "f3cf07f4d31edade4ba27f1f1aa0c5a8854bb32fd35ca399667f9aa925a25021",
+        "generator": "Piper 1.9.1"
+      },
+      "us": {
+        "src": "/audio/learning/example-110d876731a4ca748cb9-us.mp3",
+        "voice": "en_US-joe-medium",
+        "locale": "en-US",
+        "bytes": 12269,
+        "sha256": "379cbaff896f6deca18cbe28cb3b96356b94899272bdb1c6c89efe3ce09c9438",
+        "generator": "Piper 1.9.1"
+      }
+    },
+    "What are you doing this weekend?": {
+      "uk": {
+        "src": "/audio/learning/example-5e4ee8343e08afaeddb8-uk.mp3",
+        "voice": "en_GB-alba-medium",
+        "locale": "en-GB",
+        "bytes": 11485,
+        "sha256": "69d3b1a12230310c1d5235ce56ae209fcf7070d9af0b2c689d992da36873acac",
+        "generator": "Piper 1.9.1"
+      },
+      "us": {
+        "src": "/audio/learning/example-5e4ee8343e08afaeddb8-us.mp3",
+        "voice": "en_US-joe-medium",
+        "locale": "en-US",
+        "bytes": 12112,
+        "sha256": "e10c53e26180a75e017a6b8f7c017090105065e437f87353139be451de8191d5",
+        "generator": "Piper 1.9.1"
+      }
+    },
+    "The museum closes at five.": {
+      "uk": {
+        "src": "/audio/learning/example-6112b82e29f8611e4ad5-uk.mp3",
+        "voice": "en_GB-alba-medium",
+        "locale": "en-GB",
+        "bytes": 14777,
+        "sha256": "47f709818f100251f7ea19543bba0de90f2c74ca5b2f98b0e56cf8e155417df5",
+        "generator": "Piper 1.9.1"
+      },
+      "us": {
+        "src": "/audio/learning/example-6112b82e29f8611e4ad5-us.mp3",
+        "voice": "en_US-joe-medium",
+        "locale": "en-US",
+        "bytes": 14307,
+        "sha256": "502a226746787e069a40c360230e155527b9eed9b0dac31820ccd3c06b30606b",
+        "generator": "Piper 1.9.1"
+      }
+    },
+    "I’ll wait at the main entrance.": {
+      "uk": {
+        "src": "/audio/learning/example-db92817770d13a41ff89-uk.mp3",
+        "voice": "en_GB-alba-medium",
+        "locale": "en-GB",
+        "bytes": 13523,
+        "sha256": "363dd1f9fd1120d7227476454c5f01343c56bc34268b5f86a9b0c8eaeb86726d",
+        "generator": "Piper 1.9.1"
+      },
+      "us": {
+        "src": "/audio/learning/example-db92817770d13a41ff89-us.mp3",
+        "voice": "en_US-joe-medium",
+        "locale": "en-US",
+        "bytes": 13053,
+        "sha256": "eaf796a33a2b9efc5d1f038a6d5ffa610d7a1bf5d3fd8ee2a8fa8726b76eb88f",
+        "generator": "Piper 1.9.1"
+      }
+    },
+    "Could we go on Sunday instead?": {
+      "uk": {
+        "src": "/audio/learning/example-379b89bae0fe2a87691b-uk.mp3",
+        "voice": "en_GB-alba-medium",
+        "locale": "en-GB",
+        "bytes": 12583,
+        "sha256": "57faf5e85349bea85b8670be8bd2130152cfaeb2e2a1bc6f0c25fb8a00e34cbe",
+        "generator": "Piper 1.9.1"
+      },
+      "us": {
+        "src": "/audio/learning/example-379b89bae0fe2a87691b-us.mp3",
+        "voice": "en_US-joe-medium",
+        "locale": "en-US",
+        "bytes": 13053,
+        "sha256": "1746c6d647420d04f5b2d8ca681d03a72a3e02e859a8693f37b14d1ef4799a7d",
+        "generator": "Piper 1.9.1"
+      }
+    },
+    "There’s a student discount.": {
+      "uk": {
+        "src": "/audio/learning/example-a2b928964abb0c183bd3-uk.mp3",
+        "voice": "en_GB-alba-medium",
+        "locale": "en-GB",
+        "bytes": 10702,
+        "sha256": "4f8463fc712267a2d4028d1ab21f242cb8d679948214097530e74ac495a770fb",
+        "generator": "Piper 1.9.1"
+      },
+      "us": {
+        "src": "/audio/learning/example-a2b928964abb0c183bd3-us.mp3",
+        "voice": "en_US-joe-medium",
+        "locale": "en-US",
+        "bytes": 11956,
+        "sha256": "69703b31f297f94b804802da18362c1897a753ef3b0ed9314a4e18d30608c49f",
+        "generator": "Piper 1.9.1"
+      }
+    },
+    "Please bring your student card.": {
+      "uk": {
+        "src": "/audio/learning/example-76e484e245ecbb0db12e-uk.mp3",
+        "voice": "en_GB-alba-medium",
+        "locale": "en-GB",
+        "bytes": 12896,
+        "sha256": "27b70a49d5f9ae776c76c6137b0ee3ed8b2647652af97bf570c7b3cfa7bab336",
+        "generator": "Piper 1.9.1"
+      },
+      "us": {
+        "src": "/audio/learning/example-76e484e245ecbb0db12e-us.mp3",
+        "voice": "en_US-joe-medium",
+        "locale": "en-US",
+        "bytes": 12426,
+        "sha256": "ea2741a1ac70c1963efe666a558c0ceba93ea7f0efd2d310d4a525abd7f48eaf",
+        "generator": "Piper 1.9.1"
+      }
+    },
+    "I’m writing to follow up on my request.": {
+      "uk": {
+        "src": "/audio/learning/example-463be4c41a0b12811739-uk.mp3",
+        "voice": "en_GB-alba-medium",
+        "locale": "en-GB",
+        "bytes": 15874,
+        "sha256": "a3c43ce3b7d0f926bd429129b57a006de9c3946930513fbb96e27c30d9975a67",
+        "generator": "Piper 1.9.1"
+      },
+      "us": {
+        "src": "/audio/learning/example-463be4c41a0b12811739-us.mp3",
+        "voice": "en_US-joe-medium",
+        "locale": "en-US",
+        "bytes": 15874,
+        "sha256": "7d20abebab5ffec2fc0acbf5518aa31a0f3bc9e379210a353ccabadbff81488c",
+        "generator": "Piper 1.9.1"
+      }
+    },
+    "The deadline is Thursday at three.": {
+      "uk": {
+        "src": "/audio/learning/example-3cc2e12154e9e04b70ae-uk.mp3",
+        "voice": "en_GB-alba-medium",
+        "locale": "en-GB",
+        "bytes": 15247,
+        "sha256": "bfe625ac50473f18373002d10ef549041de4554c387e259f3d2575e3c5b9ed35",
+        "generator": "Piper 1.9.1"
+      },
+      "us": {
+        "src": "/audio/learning/example-3cc2e12154e9e04b70ae-us.mp3",
+        "voice": "en_US-joe-medium",
+        "locale": "en-US",
+        "bytes": 14620,
+        "sha256": "ea99840e63526ea4a2dc8bfce0f871d94d5efaa51dcd515965db1639b53a191d",
+        "generator": "Piper 1.9.1"
+      }
+    },
+    "Please send the updated table.": {
+      "uk": {
+        "src": "/audio/learning/example-e924de6f293312ca4faa-uk.mp3",
+        "voice": "en_GB-alba-medium",
+        "locale": "en-GB",
+        "bytes": 13680,
+        "sha256": "6e96bdb7e0461dbdb0ac89b31bfc7f13bbbef1eeaca6f90af0ba9a18a79f64b9",
+        "generator": "Piper 1.9.1"
+      },
+      "us": {
+        "src": "/audio/learning/example-e924de6f293312ca4faa-us.mp3",
+        "voice": "en_US-joe-medium",
+        "locale": "en-US",
+        "bytes": 13366,
+        "sha256": "e22fe307143fca1d32e5873137c400ed5425ce4b417004ee734a8ae85deb551d",
+        "generator": "Piper 1.9.1"
+      }
+    },
+    "Put the file in the shared folder.": {
+      "uk": {
+        "src": "/audio/learning/example-14622aa995943fbf2f3e-uk.mp3",
+        "voice": "en_GB-alba-medium",
+        "locale": "en-GB",
+        "bytes": 14934,
+        "sha256": "d830e9dca08a1479f806cbc069abde92df866516553f8c6f907f226502001467",
+        "generator": "Piper 1.9.1"
+      },
+      "us": {
+        "src": "/audio/learning/example-14622aa995943fbf2f3e-us.mp3",
+        "voice": "en_US-joe-medium",
+        "locale": "en-US",
+        "bytes": 13523,
+        "sha256": "19fa0d29969705071c46fe4afb1cbf853b35728bc288881696606ea3ece2721b",
+        "generator": "Piper 1.9.1"
+      }
+    },
+    "Could you confirm the totals?": {
+      "uk": {
+        "src": "/audio/learning/example-6eee18a85d1f0b723244-uk.mp3",
+        "voice": "en_GB-alba-medium",
+        "locale": "en-GB",
+        "bytes": 11642,
+        "sha256": "8c3369a827688673165f5edd469ab11689900a3193651c831744a18062438830",
+        "generator": "Piper 1.9.1"
+      },
+      "us": {
+        "src": "/audio/learning/example-6eee18a85d1f0b723244-us.mp3",
+        "voice": "en_US-joe-medium",
+        "locale": "en-US",
+        "bytes": 11956,
+        "sha256": "3b4eb237d020e2abde8d503f6cb1b4982dd9425b81baef965692191c06c79e16",
+        "generator": "Piper 1.9.1"
+      }
+    },
+    "Use the latest version of the report.": {
+      "uk": {
+        "src": "/audio/learning/example-c3199bee5811b2ad1c44-uk.mp3",
+        "voice": "en_GB-alba-medium",
+        "locale": "en-GB",
+        "bytes": 15874,
+        "sha256": "caa8c75bbec2e77626f0ecdc20012764faa8cdf1fea8ce5a4f95beed7c1c2ee9",
+        "generator": "Piper 1.9.1"
+      },
+      "us": {
+        "src": "/audio/learning/example-c3199bee5811b2ad1c44-us.mp3",
+        "voice": "en_US-joe-medium",
+        "locale": "en-US",
+        "bytes": 15247,
+        "sha256": "ca1314c83d35ec870cc4dd5757d8f71ac29ddcd5277fab70cf4e31b694f65ddb",
+        "generator": "Piper 1.9.1"
+      }
+    },
+    "I’m available on Wednesday morning.": {
+      "uk": {
+        "src": "/audio/learning/example-3bbf51771867475bdba9-uk.mp3",
+        "voice": "en_GB-alba-medium",
+        "locale": "en-GB",
+        "bytes": 14307,
+        "sha256": "f92950738afed72a96f48f848877a7d8a800ad3d1a31f621730fcf40745e3c2b",
+        "generator": "Piper 1.9.1"
+      },
+      "us": {
+        "src": "/audio/learning/example-3bbf51771867475bdba9-us.mp3",
+        "voice": "en_US-joe-medium",
+        "locale": "en-US",
+        "bytes": 15090,
+        "sha256": "aaa85d0d6475e1e77d47c976d1ce46a80868558bfc0acf4fd0c3e52dd3f6117e",
+        "generator": "Piper 1.9.1"
+      }
+    },
+    "I have a conflict at ten.": {
+      "uk": {
+        "src": "/audio/learning/example-9b1211e9be86416d0e78-uk.mp3",
+        "voice": "en_GB-alba-medium",
+        "locale": "en-GB",
+        "bytes": 11956,
+        "sha256": "202517a66bcdc9d514166727f00a79c45b1563dab92589655a4d329e29e0b487",
+        "generator": "Piper 1.9.1"
+      },
+      "us": {
+        "src": "/audio/learning/example-9b1211e9be86416d0e78-us.mp3",
+        "voice": "en_US-joe-medium",
+        "locale": "en-US",
+        "bytes": 11956,
+        "sha256": "d864e17fc23063d3cac7a8820df919f41a9b18a0f7dfd4acf5dd98f2b900e119",
+        "generator": "Piper 1.9.1"
+      }
+    },
+    "Is Wednesday an alternative?": {
+      "uk": {
+        "src": "/audio/learning/example-b5eb008050dd54c52c9c-uk.mp3",
+        "voice": "en_GB-alba-medium",
+        "locale": "en-GB",
+        "bytes": 12739,
+        "sha256": "17b675bf9115196dc2c8f627eec86fbab027411a641dcd23a98e2e77dec8dbd7",
+        "generator": "Piper 1.9.1"
+      },
+      "us": {
+        "src": "/audio/learning/example-b5eb008050dd54c52c9c-us.mp3",
+        "voice": "en_US-joe-medium",
+        "locale": "en-US",
+        "bytes": 13209,
+        "sha256": "00b9acd4a0f6f80febb89a154fb3bb0cf2b6c616496cd4462b68dd70ba438525",
+        "generator": "Piper 1.9.1"
+      }
+    },
+    "I’ll send a calendar invite.": {
+      "uk": {
+        "src": "/audio/learning/example-a31fb0d6205492556ebf-uk.mp3",
+        "voice": "en_GB-alba-medium",
+        "locale": "en-GB",
+        "bytes": 14934,
+        "sha256": "f1fc98076b7cdfeec1172beb1a62b9183836a4d174faf4a754a97c8b57e764ec",
+        "generator": "Piper 1.9.1"
+      },
+      "us": {
+        "src": "/audio/learning/example-a31fb0d6205492556ebf-us.mp3",
+        "voice": "en_US-joe-medium",
+        "locale": "en-US",
+        "bytes": 12426,
+        "sha256": "d8a246db4b82a1dad90846e041ac8466d05bf57b850154e60b10ddba2cf754e5",
+        "generator": "Piper 1.9.1"
+      }
+    },
+    "Please read the draft before the meeting.": {
+      "uk": {
+        "src": "/audio/learning/example-3b385c76e1926e743a29-uk.mp3",
+        "voice": "en_GB-alba-medium",
+        "locale": "en-GB",
+        "bytes": 15090,
+        "sha256": "f9a7a3a6a4f79b1ab145845c646189c946fa2f9c092329f29fe6d2ac73fa4adc",
+        "generator": "Piper 1.9.1"
+      },
+      "us": {
+        "src": "/audio/learning/example-3b385c76e1926e743a29-us.mp3",
+        "voice": "en_US-joe-medium",
+        "locale": "en-US",
+        "bytes": 13836,
+        "sha256": "b51bfdc771e3370b7c6bde0bd9d649ee096dc0cb4da93df697898b257ce6e0f0",
+        "generator": "Piper 1.9.1"
+      }
+    },
+    "I’ll attach a short agenda.": {
+      "uk": {
+        "src": "/audio/learning/example-d9f4b602f97d7d49cd53-uk.mp3",
+        "voice": "en_GB-alba-medium",
+        "locale": "en-GB",
+        "bytes": 14307,
+        "sha256": "4ba58cd9d07aeb04e1c31c833d7a6ced545437ac342cf79dc85b063ba61a6d09",
+        "generator": "Piper 1.9.1"
+      },
+      "us": {
+        "src": "/audio/learning/example-d9f4b602f97d7d49cd53-us.mp3",
+        "voice": "en_US-joe-medium",
+        "locale": "en-US",
+        "bytes": 12739,
+        "sha256": "8c3add32d25d21eca3d85ae1baf1045aaace1c7315f82de2b7ec14ba5bcec328",
+        "generator": "Piper 1.9.1"
+      }
+    },
+    "Ben is my classmate.": {
+      "uk": {
+        "src": "/audio/learning/example-d75ab16d04e1e065b0cc-uk.mp3",
+        "voice": "en_GB-alba-medium",
+        "locale": "en-GB",
+        "bytes": 12896,
+        "sha256": "b1d7dd9a62c776971191a4db87ab5ca948ff04cee5e55ac8d6be24800f0438ba",
+        "generator": "Piper 1.9.1"
+      },
+      "us": {
+        "src": "/audio/learning/example-d75ab16d04e1e065b0cc-us.mp3",
+        "voice": "en_US-joe-medium",
+        "locale": "en-US",
+        "bytes": 10702,
+        "sha256": "3941262c78a755b6a7c50dc7485d99cb9045fec389c3c236dd646be340e306c8",
+        "generator": "Piper 1.9.1"
+      }
+    },
+    "I am a student.": {
+      "uk": {
+        "src": "/audio/learning/example-0c00f6707d412bc96184-uk.mp3",
+        "voice": "en_GB-alba-medium",
+        "locale": "en-GB",
+        "bytes": 9605,
+        "sha256": "f2901db64ee6f699b85b94641bea410d5954e08cf76e20a1dad3dcf701dab070",
+        "generator": "Piper 1.9.1"
+      },
+      "us": {
+        "src": "/audio/learning/example-0c00f6707d412bc96184-us.mp3",
+        "voice": "en_US-joe-medium",
+        "locale": "en-US",
+        "bytes": 8978,
+        "sha256": "b91acb3f3b9510ea14175a62f955e7887cc773f263f986ce54bcdb4455f3595d",
+        "generator": "Piper 1.9.1"
+      }
+    },
+    "Our teacher is friendly.": {
+      "uk": {
+        "src": "/audio/learning/example-d07675e00c9df923aa87-uk.mp3",
+        "voice": "en_GB-alba-medium",
+        "locale": "en-GB",
+        "bytes": 12739,
+        "sha256": "5c973b3c90b745d2906c81aa7d8a1fef7accd94e059dfdb3c541a6c11e33a5da",
+        "generator": "Piper 1.9.1"
+      },
+      "us": {
+        "src": "/audio/learning/example-d07675e00c9df923aa87-us.mp3",
+        "voice": "en_US-joe-medium",
+        "locale": "en-US",
+        "bytes": 12583,
+        "sha256": "8aea7a8432875bb6367df10e102752dcbd42e735477a6961c4cb32afa9594315",
+        "generator": "Piper 1.9.1"
+      }
+    },
+    "We walk to the library.": {
+      "uk": {
+        "src": "/audio/learning/example-66cae9ca16fc61abf9c0-uk.mp3",
+        "voice": "en_GB-alba-medium",
+        "locale": "en-GB",
+        "bytes": 10702,
+        "sha256": "731361defc0eface7ea78df084b652e1bf16ea7d39cdde1d7632fed5aad8218f",
+        "generator": "Piper 1.9.1"
+      },
+      "us": {
+        "src": "/audio/learning/example-66cae9ca16fc61abf9c0-us.mp3",
+        "voice": "en_US-joe-medium",
+        "locale": "en-US",
+        "bytes": 11485,
+        "sha256": "efcaf1503210b269367cb7b9101344ce98db4692ba5798cdae58f6a0a5bf2dd7",
+        "generator": "Piper 1.9.1"
+      }
+    },
+    "We study together.": {
+      "uk": {
+        "src": "/audio/learning/example-f7f7184a8b14d885d3d9-uk.mp3",
+        "voice": "en_GB-alba-medium",
+        "locale": "en-GB",
+        "bytes": 9918,
+        "sha256": "5c5f0b12bca68924f5fda14acfc3ed713cde8b6566b18435cd42e7c10673e58b",
+        "generator": "Piper 1.9.1"
+      },
+      "us": {
+        "src": "/audio/learning/example-f7f7184a8b14d885d3d9-us.mp3",
+        "voice": "en_US-joe-medium",
+        "locale": "en-US",
+        "bytes": 10388,
+        "sha256": "4962bfbf15abeba4658653dc2d9b5d0adf7e74487d41c15df77d1d1e3e7d6265",
+        "generator": "Piper 1.9.1"
+      }
+    },
+    "Ben likes music.": {
+      "uk": {
+        "src": "/audio/learning/example-78abaa864d6212cccc4e-uk.mp3",
+        "voice": "en_GB-alba-medium",
+        "locale": "en-GB",
+        "bytes": 10075,
+        "sha256": "7456e36cf24f4da93734bcec1e73aabaa750d7e5ada614f31bf6e132b3fa340d",
+        "generator": "Piper 1.9.1"
+      },
+      "us": {
+        "src": "/audio/learning/example-78abaa864d6212cccc4e-us.mp3",
+        "voice": "en_US-joe-medium",
+        "locale": "en-US",
+        "bytes": 8664,
+        "sha256": "255700c12e7369c6442f47334bf76f97309300114d373b74bcf0f8604b1c33eb",
+        "generator": "Piper 1.9.1"
+      }
+    },
+    "My notebook is on the desk.": {
+      "uk": {
+        "src": "/audio/learning/example-658bac091604735f3e6a-uk.mp3",
+        "voice": "en_GB-alba-medium",
+        "locale": "en-GB",
+        "bytes": 14150,
+        "sha256": "6792164374c3be84b36babe420cf41e99f21fc4a0f0e07632f05f7d7400fd4d6",
+        "generator": "Piper 1.9.1"
+      },
+      "us": {
+        "src": "/audio/learning/example-658bac091604735f3e6a-us.mp3",
+        "voice": "en_US-joe-medium",
+        "locale": "en-US",
+        "bytes": 12269,
+        "sha256": "f96f9a103c446810c719e9475f3d1df6db52ebf87896de6245b0155b5f81031c",
+        "generator": "Piper 1.9.1"
+      }
+    },
+    "The chair is next to the desk.": {
+      "uk": {
+        "src": "/audio/learning/example-c612a8595e14ad7efe88-uk.mp3",
+        "voice": "en_GB-alba-medium",
+        "locale": "en-GB",
+        "bytes": 13209,
+        "sha256": "fadd2bbf2cebfffc87b63de311b754b86e0bc330b3e15718b4f7efc208286f8b",
+        "generator": "Piper 1.9.1"
+      },
+      "us": {
+        "src": "/audio/learning/example-c612a8595e14ad7efe88-us.mp3",
+        "voice": "en_US-joe-medium",
+        "locale": "en-US",
+        "bytes": 12896,
+        "sha256": "bd52bf0a24774308bd6c8afcb592e26eaab8b210e3accad031a3880d18798b85",
+        "generator": "Piper 1.9.1"
+      }
+    },
+    "The room has one window.": {
+      "uk": {
+        "src": "/audio/learning/example-438e5d486973b38273f5-uk.mp3",
+        "voice": "en_GB-alba-medium",
+        "locale": "en-GB",
+        "bytes": 11799,
+        "sha256": "06454f27ac9927c62f58ed7ddc201cfcff28aafd8825a5dc3d5706c8a89148af",
+        "generator": "Piper 1.9.1"
+      },
+      "us": {
+        "src": "/audio/learning/example-438e5d486973b38273f5-us.mp3",
+        "voice": "en_US-joe-medium",
+        "locale": "en-US",
+        "bytes": 12426,
+        "sha256": "705b19e3535d929b59d733e410a24d4b256d30d657073b14630864972c65fde0",
+        "generator": "Piper 1.9.1"
+      }
+    },
+    "This is an orange notebook.": {
+      "uk": {
+        "src": "/audio/learning/example-95d94e38ac71e1d6ff3c-uk.mp3",
+        "voice": "en_GB-alba-medium",
+        "locale": "en-GB",
+        "bytes": 12896,
+        "sha256": "07594d01cc177a9688855928fe000f8d047862d38e21ace21f51e90f2a04d8db",
+        "generator": "Piper 1.9.1"
+      },
+      "us": {
+        "src": "/audio/learning/example-95d94e38ac71e1d6ff3c-us.mp3",
+        "voice": "en_US-joe-medium",
+        "locale": "en-US",
+        "bytes": 12112,
+        "sha256": "5b448b4e09a5e5f56c3528d596fc51a15ebd537a7cb668f7e0dc762377e70f87",
+        "generator": "Piper 1.9.1"
+      }
+    },
+    "The bag is under the chair.": {
+      "uk": {
+        "src": "/audio/learning/example-a543a39a465e1bf30d93-uk.mp3",
+        "voice": "en_GB-alba-medium",
+        "locale": "en-GB",
+        "bytes": 12426,
+        "sha256": "fc7f3982c366cab033e5a36bd2fa65daa5e9a32b47cb2f1958489f9aa3231638",
+        "generator": "Piper 1.9.1"
+      },
+      "us": {
+        "src": "/audio/learning/example-a543a39a465e1bf30d93-us.mp3",
+        "voice": "en_US-joe-medium",
+        "locale": "en-US",
+        "bytes": 12269,
+        "sha256": "bc5226c96396dbf7dd0b773b2bb15b9d416c6b7d22bcbe52f2cc6ee5965dea5a",
+        "generator": "Piper 1.9.1"
+      }
+    },
+    "The library is quiet.": {
+      "uk": {
+        "src": "/audio/learning/example-4a21b2f974dce0117649-uk.mp3",
+        "voice": "en_GB-alba-medium",
+        "locale": "en-GB",
+        "bytes": 11485,
+        "sha256": "6dcdf1660dfa24b999b5ad390bdcca4ae25e36d4a1d1e4b5b92f00576891cc41",
+        "generator": "Piper 1.9.1"
+      },
+      "us": {
+        "src": "/audio/learning/example-4a21b2f974dce0117649-us.mp3",
+        "voice": "en_US-joe-medium",
+        "locale": "en-US",
+        "bytes": 10858,
+        "sha256": "5b52855d1e2dd379caca3733d2452437031b3931b8f76b93497b7307ce5eec2a",
+        "generator": "Piper 1.9.1"
+      }
+    },
+    "I would like a sandwich.": {
+      "uk": {
+        "src": "/audio/learning/example-7126f272b1d7cdd4f7bb-uk.mp3",
+        "voice": "en_GB-alba-medium",
+        "locale": "en-GB",
+        "bytes": 11015,
+        "sha256": "39367b40af2a4afbd4a9b19859055e15ffd7df6e232a031ae9222a4868ae779c",
+        "generator": "Piper 1.9.1"
+      },
+      "us": {
+        "src": "/audio/learning/example-7126f272b1d7cdd4f7bb-us.mp3",
+        "voice": "en_US-joe-medium",
+        "locale": "en-US",
+        "bytes": 11015,
+        "sha256": "2e84cd2a62fe17fdeb10560dcf4a8cdb701c5d5abfd2b9182e56fa6f300dad08",
+        "generator": "Piper 1.9.1"
+      }
+    },
+    "Your order is ready.": {
+      "uk": {
+        "src": "/audio/learning/example-5f24b84bb3e829bf743f-uk.mp3",
+        "voice": "en_GB-alba-medium",
+        "locale": "en-GB",
+        "bytes": 11015,
+        "sha256": "cbf78f1245b7dd89343d9b96aacd7f35564840564bd29397db2e97aa883f6aff",
+        "generator": "Piper 1.9.1"
+      },
+      "us": {
+        "src": "/audio/learning/example-5f24b84bb3e829bf743f-us.mp3",
+        "voice": "en_US-joe-medium",
+        "locale": "en-US",
+        "bytes": 8978,
+        "sha256": "7660d4a511998469a1974695b948dfc4c219a37e4763645fdabaebd06828f0a2",
+        "generator": "Piper 1.9.1"
+      }
+    },
+    "Would you like a drink?": {
+      "uk": {
+        "src": "/audio/learning/example-0b75793a5b169f98814d-uk.mp3",
+        "voice": "en_GB-alba-medium",
+        "locale": "en-GB",
+        "bytes": 9134,
+        "sha256": "06b78f35197aae3d16239317ef806002993bdbe46e9c4fb6f3958c9b4431e6b5",
+        "generator": "Piper 1.9.1"
+      },
+      "us": {
+        "src": "/audio/learning/example-0b75793a5b169f98814d-us.mp3",
+        "voice": "en_US-joe-medium",
+        "locale": "en-US",
+        "bytes": 9605,
+        "sha256": "b427bb2bb886796f697359c58e2d22fbf35d4fd82b420008da79fe7152bce62f",
+        "generator": "Piper 1.9.1"
+      }
+    },
+    "A cup of tea, please.": {
+      "uk": {
+        "src": "/audio/learning/example-aeab5451377436cc59ea-uk.mp3",
+        "voice": "en_GB-alba-medium",
+        "locale": "en-GB",
+        "bytes": 12112,
+        "sha256": "c5c8fb8dbbec35f3a700cf5c0f134c86ef159af0f3498bb65aa7d03c46351ced",
+        "generator": "Piper 1.9.1"
+      },
+      "us": {
+        "src": "/audio/learning/example-aeab5451377436cc59ea-us.mp3",
+        "voice": "en_US-joe-medium",
+        "locale": "en-US",
+        "bytes": 13053,
+        "sha256": "8cca9ec9d70ca14ef045d04f22c6c84c32c49aee73881ca212032fb5d9ee792a",
+        "generator": "Piper 1.9.1"
+      }
+    },
+    "It is six pounds altogether.": {
+      "uk": {
+        "src": "/audio/learning/example-09739acaf3b8750c4aac-uk.mp3",
+        "voice": "en_GB-alba-medium",
+        "locale": "en-GB",
+        "bytes": 13680,
+        "sha256": "61c23b3c07f2beb5e1e0670b079cb1dbfe9c867bb14312c02f9ffea2a3c09cea",
+        "generator": "Piper 1.9.1"
+      },
+      "us": {
+        "src": "/audio/learning/example-09739acaf3b8750c4aac-us.mp3",
+        "voice": "en_US-joe-medium",
+        "locale": "en-US",
+        "bytes": 13209,
+        "sha256": "be758bc91278efc9db9332db7b3044eb1d4a50c372a879fda167e72f0bac10a7",
+        "generator": "Piper 1.9.1"
+      }
+    },
+    "The sandwich is ready.": {
+      "uk": {
+        "src": "/audio/learning/example-7c83400bd1d2d4dbf9d5-uk.mp3",
+        "voice": "en_GB-alba-medium",
+        "locale": "en-GB",
+        "bytes": 10388,
+        "sha256": "bceb10e23b58a81f93dcd8ff6ba89d7b163d2a0ce6872edcaeda568f648ca674",
+        "generator": "Piper 1.9.1"
+      },
+      "us": {
+        "src": "/audio/learning/example-7c83400bd1d2d4dbf9d5-us.mp3",
+        "voice": "en_US-joe-medium",
+        "locale": "en-US",
+        "bytes": 11485,
+        "sha256": "d2e3fd906f2c276fdb00dc89134a2da594ec8a889c5e90cc69aa65f8cc308b5c",
+        "generator": "Piper 1.9.1"
+      }
+    },
+    "Go straight along this road.": {
+      "uk": {
+        "src": "/audio/learning/example-6a74984a537335f20849-uk.mp3",
+        "voice": "en_GB-alba-medium",
+        "locale": "en-GB",
+        "bytes": 13523,
+        "sha256": "823afa73e7feb3aa2a5cd2daef152e1b6a7988926edd0b8f5782e9abeca2180d",
+        "generator": "Piper 1.9.1"
+      },
+      "us": {
+        "src": "/audio/learning/example-6a74984a537335f20849-us.mp3",
+        "voice": "en_US-joe-medium",
+        "locale": "en-US",
+        "bytes": 12739,
+        "sha256": "e8641cd10e426e127315f31ad4d0b27b7f07752d43cc48caa8c3d24d6edba074",
+        "generator": "Piper 1.9.1"
+      }
+    },
+    "The museum is opposite the park.": {
+      "uk": {
+        "src": "/audio/learning/example-200f0a01537a224f4eaa-uk.mp3",
+        "voice": "en_GB-alba-medium",
+        "locale": "en-GB",
+        "bytes": 15090,
+        "sha256": "e8c9c395fa5e0bdf6840f2174ad75bf0a35efeab8caf3a2ddaa84818803a6ae3",
+        "generator": "Piper 1.9.1"
+      },
+      "us": {
+        "src": "/audio/learning/example-200f0a01537a224f4eaa-us.mp3",
+        "voice": "en_US-joe-medium",
+        "locale": "en-US",
+        "bytes": 14463,
+        "sha256": "63b70970427a4cb8670552bfa2b7304b24c941000a77cc6f4c5c619ac1c32bab",
+        "generator": "Piper 1.9.1"
+      }
+    },
+    "Cross the small bridge.": {
+      "uk": {
+        "src": "/audio/learning/example-97c82758a69d007cbdba-uk.mp3",
+        "voice": "en_GB-alba-medium",
+        "locale": "en-GB",
+        "bytes": 10545,
+        "sha256": "861eb380c1c3444c9a5c334f3e6323e52e258a76a72f69b1de3209d9618c27c2",
+        "generator": "Piper 1.9.1"
+      },
+      "us": {
+        "src": "/audio/learning/example-97c82758a69d007cbdba-us.mp3",
+        "voice": "en_US-joe-medium",
+        "locale": "en-US",
+        "bytes": 11015,
+        "sha256": "115a3db0271e4b95c1e0547969aaa4483feb99509f8a316380d2ee8f97c031c9",
+        "generator": "Piper 1.9.1"
+      }
+    },
+    "Turn right at the bakery.": {
+      "uk": {
+        "src": "/audio/learning/example-bfaba3c0843b4cce991c-uk.mp3",
+        "voice": "en_GB-alba-medium",
+        "locale": "en-GB",
+        "bytes": 10858,
+        "sha256": "6bbea4d3a16a498136f70da25c3d1c450c44a514eb6bd858bc051f037b688b7a",
+        "generator": "Piper 1.9.1"
+      },
+      "us": {
+        "src": "/audio/learning/example-bfaba3c0843b4cce991c-us.mp3",
+        "voice": "en_US-joe-medium",
+        "locale": "en-US",
+        "bytes": 10702,
+        "sha256": "7ee72b445ca2be3ed11dbfdb2b260416b0b6c3c6a9c708de5740070ea5b8cacf",
+        "generator": "Piper 1.9.1"
+      }
+    },
+    "A resident gives Ravi directions.": {
+      "uk": {
+        "src": "/audio/learning/example-2e5e047c92024bcb1cfa-uk.mp3",
+        "voice": "en_GB-alba-medium",
+        "locale": "en-GB",
+        "bytes": 15404,
+        "sha256": "6f5f7b01ae68b96d65b4c2867dbeb01559b1d39f7b9990660b50a6cf2b01d89d",
+        "generator": "Piper 1.9.1"
+      },
+      "us": {
+        "src": "/audio/learning/example-2e5e047c92024bcb1cfa-us.mp3",
+        "voice": "en_US-joe-medium",
+        "locale": "en-US",
+        "bytes": 15404,
+        "sha256": "531a73b94ca839fe7ec6f1a06fbe35fbbb45073e9c987bd9c2f463a2dbb013dd",
+        "generator": "Piper 1.9.1"
+      }
+    },
+    "Please repeat the directions.": {
+      "uk": {
+        "src": "/audio/learning/example-e87e5fab3b5040834409-uk.mp3",
+        "voice": "en_GB-alba-medium",
+        "locale": "en-GB",
+        "bytes": 13523,
+        "sha256": "9ecd3f1b54528c75d27ba094a5e816d0302ba70096a616f340c450b367351f62",
+        "generator": "Piper 1.9.1"
+      },
+      "us": {
+        "src": "/audio/learning/example-e87e5fab3b5040834409-us.mp3",
+        "voice": "en_US-joe-medium",
+        "locale": "en-US",
+        "bytes": 13053,
+        "sha256": "38775d68dc14837fea2c0612f7ae06c4fa75657001e7d8a8e70bdaf8eb1054e3",
+        "generator": "Piper 1.9.1"
+      }
+    },
+    "I have a reservation.": {
+      "uk": {
+        "src": "/audio/learning/example-51769290a6bb8e6c0c85-uk.mp3",
+        "voice": "en_GB-alba-medium",
+        "locale": "en-GB",
+        "bytes": 11642,
+        "sha256": "e2d59480572bb6118ea7456ada0ce8c148536f212b467ddf83373958f33bf8ea",
+        "generator": "Piper 1.9.1"
+      },
+      "us": {
+        "src": "/audio/learning/example-51769290a6bb8e6c0c85-us.mp3",
+        "voice": "en_US-joe-medium",
+        "locale": "en-US",
+        "bytes": 10545,
+        "sha256": "3b0efd364d1d86502f642924326dcfaa6cb631e0439fc53109105e336258a625",
+        "generator": "Piper 1.9.1"
+      }
+    },
+    "May I see your passport?": {
+      "uk": {
+        "src": "/audio/learning/example-2dcc6def8729f8dd03b8-uk.mp3",
+        "voice": "en_GB-alba-medium",
+        "locale": "en-GB",
+        "bytes": 11642,
+        "sha256": "46fc4ed5defb956e60a6c716e72ec5d7f8849eac412eae5f26c05480030aa315",
+        "generator": "Piper 1.9.1"
+      },
+      "us": {
+        "src": "/audio/learning/example-2dcc6def8729f8dd03b8-us.mp3",
+        "voice": "en_US-joe-medium",
+        "locale": "en-US",
+        "bytes": 11329,
+        "sha256": "a27b13289a6c7f71b7d253fc3844537bf6cc09035a9eb48db84f6b2b5333d98e",
+        "generator": "Piper 1.9.1"
+      }
+    },
+    "I booked a single room.": {
+      "uk": {
+        "src": "/audio/learning/example-5b9c030e05daaa0388fe-uk.mp3",
+        "voice": "en_GB-alba-medium",
+        "locale": "en-GB",
+        "bytes": 11172,
+        "sha256": "d73d9d5f3e933eafda61d0f08ce690758557716649cdbffecefb0a44eaf88ae1",
+        "generator": "Piper 1.9.1"
+      },
+      "us": {
+        "src": "/audio/learning/example-5b9c030e05daaa0388fe-us.mp3",
+        "voice": "en_US-joe-medium",
+        "locale": "en-US",
+        "bytes": 10388,
+        "sha256": "9abfdcd358e678be80bc1ad4374f1cb46b3129b969398ff8feb706d151cf4c11",
+        "generator": "Piper 1.9.1"
+      }
+    },
+    "The lift is near reception.": {
+      "uk": {
+        "src": "/audio/learning/example-82cb7455c130c61c2956-uk.mp3",
+        "voice": "en_GB-alba-medium",
+        "locale": "en-GB",
+        "bytes": 12269,
+        "sha256": "021b802641f90de6794bec2cc7446f04666f02492516713a4ebf7ef4e46e2061",
+        "generator": "Piper 1.9.1"
+      },
+      "us": {
+        "src": "/audio/learning/example-82cb7455c130c61c2956-us.mp3",
+        "voice": "en_US-joe-medium",
+        "locale": "en-US",
+        "bytes": 11956,
+        "sha256": "d8d5ab3338a9ad25639f59cdf757eba73a92cbfda32a094441e3e716a806adf6",
+        "generator": "Piper 1.9.1"
+      }
+    },
+    "Take the elevator to the second floor.": {
+      "uk": {
+        "src": "/audio/learning/example-476d1ce29d5d1c1b8c07-uk.mp3",
+        "voice": "en_GB-alba-medium",
+        "locale": "en-GB",
+        "bytes": 15560,
+        "sha256": "85a023bb4b2a692a8fa2f8a0e70943d76caa84dd130586bea473fa9fa70716e3",
+        "generator": "Piper 1.9.1"
+      },
+      "us": {
+        "src": "/audio/learning/example-476d1ce29d5d1c1b8c07-us.mp3",
+        "voice": "en_US-joe-medium",
+        "locale": "en-US",
+        "bytes": 16344,
+        "sha256": "fde2f4eeb9e61be6a96650c42962f312f2a800b6000a43ee3d9a2fd57293a47c",
+        "generator": "Piper 1.9.1"
+      }
+    },
+    "The stairs are on the left.": {
+      "uk": {
+        "src": "/audio/learning/example-3a313031793dfec73d46-uk.mp3",
+        "voice": "en_GB-alba-medium",
+        "locale": "en-GB",
+        "bytes": 12896,
+        "sha256": "b4d7c521fb701665d428338f0e93b71bce0fe4f717590f795b322d91223f21c5",
+        "generator": "Piper 1.9.1"
+      },
+      "us": {
+        "src": "/audio/learning/example-3a313031793dfec73d46-us.mp3",
+        "voice": "en_US-joe-medium",
+        "locale": "en-US",
+        "bytes": 12112,
+        "sha256": "b3c3dfd587b181fe3f027eab7bacfbf26c0094cd8fd6c7de262aada168ab3f1a",
+        "generator": "Piper 1.9.1"
+      }
+    },
+    "We enjoyed the trip.": {
+      "uk": {
+        "src": "/audio/learning/example-b7bb0f16da679f72d395-uk.mp3",
+        "voice": "en_GB-alba-medium",
+        "locale": "en-GB",
+        "bytes": 10545,
+        "sha256": "4c9f696b9ab2416245111eaa4922b88b06dadf761ed3c4344573dd2b498d097f",
+        "generator": "Piper 1.9.1"
+      },
+      "us": {
+        "src": "/audio/learning/example-b7bb0f16da679f72d395-us.mp3",
+        "voice": "en_US-joe-medium",
+        "locale": "en-US",
+        "bytes": 9605,
+        "sha256": "f39db468c547ad4594debbb500f884f46a6ad86e897750f7ccf02c4596bba6c4",
+        "generator": "Piper 1.9.1"
+      }
+    },
+    "She bought a postcard.": {
+      "uk": {
+        "src": "/audio/learning/example-e5e3c88a84f74fae26b8-uk.mp3",
+        "voice": "en_GB-alba-medium",
+        "locale": "en-GB",
+        "bytes": 12269,
+        "sha256": "76d9b0e5ec4e6e54f8283266c2bdd2ccb14d76e304ec2a58df8340ad2974ad18",
+        "generator": "Piper 1.9.1"
+      },
+      "us": {
+        "src": "/audio/learning/example-e5e3c88a84f74fae26b8-us.mp3",
+        "voice": "en_US-joe-medium",
+        "locale": "en-US",
+        "bytes": 10858,
+        "sha256": "b76367d1c1b806c02dc15ebb2c60ca4f4ea90d02806ea37922bb08d41a460fa6",
+        "generator": "Piper 1.9.1"
+      }
+    },
+    "We went to a café instead.": {
+      "uk": {
+        "src": "/audio/learning/example-1f71691eb6f789d0a846-uk.mp3",
+        "voice": "en_GB-alba-medium",
+        "locale": "en-GB",
+        "bytes": 12896,
+        "sha256": "141ebfb04707ba6decc7f2b5374019b989964c03c02871519aa4b271d3fa7c92",
+        "generator": "Piper 1.9.1"
+      },
+      "us": {
+        "src": "/audio/learning/example-1f71691eb6f789d0a846-us.mp3",
+        "voice": "en_US-joe-medium",
+        "locale": "en-US",
+        "bytes": 12739,
+        "sha256": "4bdfa10b474cc5e20d913791027820b79d24e445c654404f586a989fd91b6565",
+        "generator": "Piper 1.9.1"
+      }
+    },
+    "They returned home on Sunday.": {
+      "uk": {
+        "src": "/audio/learning/example-add524c27a3c2fa13914-uk.mp3",
+        "voice": "en_GB-alba-medium",
+        "locale": "en-GB",
+        "bytes": 13209,
+        "sha256": "e77962195f0fbbcc4f9ce675d5b84780304edec1f05d9a7d986e1b4a8aa1a76b",
+        "generator": "Piper 1.9.1"
+      },
+      "us": {
+        "src": "/audio/learning/example-add524c27a3c2fa13914-us.mp3",
+        "voice": "en_US-joe-medium",
+        "locale": "en-US",
+        "bytes": 13680,
+        "sha256": "a903fa99b993094c093bbc9420e76a54a51f633c34e6c904b95e41bcf3493505",
+        "generator": "Piper 1.9.1"
+      }
+    },
+    "We tried a local dish.": {
+      "uk": {
+        "src": "/audio/learning/example-be0f6e9a353c23652d70-uk.mp3",
+        "voice": "en_GB-alba-medium",
+        "locale": "en-GB",
+        "bytes": 11956,
+        "sha256": "524d9ee998ba6cbc3a4184b2327332087657b897f9c1eddf1d25fa46d4a978b7",
+        "generator": "Piper 1.9.1"
+      },
+      "us": {
+        "src": "/audio/learning/example-be0f6e9a353c23652d70-us.mp3",
+        "voice": "en_US-joe-medium",
+        "locale": "en-US",
+        "bytes": 11015,
+        "sha256": "8dfe68ff00044377d8ff03168382f9dc33f4d0f399eedde3709f82611642d4df",
+        "generator": "Piper 1.9.1"
+      }
+    },
+    "Finally, we bought postcards.": {
+      "uk": {
+        "src": "/audio/learning/example-7304d074fc44d46fc13c-uk.mp3",
+        "voice": "en_GB-alba-medium",
+        "locale": "en-GB",
+        "bytes": 15404,
+        "sha256": "75cb9ca0f90f7f4485019440215790631ad79e8affbeef80812cda53719b2ea6",
+        "generator": "Piper 1.9.1"
+      },
+      "us": {
+        "src": "/audio/learning/example-7304d074fc44d46fc13c-us.mp3",
+        "voice": "en_US-joe-medium",
+        "locale": "en-US",
+        "bytes": 15404,
+        "sha256": "074078d7a0594ffb0c18fdf3c228510a6ab946ba14147f501439b9c24bf2fb09",
+        "generator": "Piper 1.9.1"
+      }
+    },
+    "I volunteer at local events.": {
+      "uk": {
+        "src": "/audio/learning/example-ecd7b08cef86eb37a14f-uk.mp3",
+        "voice": "en_GB-alba-medium",
+        "locale": "en-GB",
+        "bytes": 15247,
+        "sha256": "f1c00bb9f28b763b886768b9bbef9dee3efeb835e2a9093a765311c93c79b10c",
+        "generator": "Piper 1.9.1"
+      },
+      "us": {
+        "src": "/audio/learning/example-ecd7b08cef86eb37a14f-us.mp3",
+        "voice": "en_US-joe-medium",
+        "locale": "en-US",
+        "bytes": 14777,
+        "sha256": "885a83d917dc42b90b92050f73e25077cd292856305cd3669b646d833fae4900",
+        "generator": "Piper 1.9.1"
+      }
+    },
+    "The community runs a book exchange.": {
+      "uk": {
+        "src": "/audio/learning/example-fcaf7414c35ffb760395-uk.mp3",
+        "voice": "en_GB-alba-medium",
+        "locale": "en-GB",
+        "bytes": 15404,
+        "sha256": "670bb440e2de8ec4c4db01d9d39e1cde75972f61354e3982a64f96837352ff4a",
+        "generator": "Piper 1.9.1"
+      },
+      "us": {
+        "src": "/audio/learning/example-fcaf7414c35ffb760395-us.mp3",
+        "voice": "en_US-joe-medium",
+        "locale": "en-US",
+        "bytes": 15874,
+        "sha256": "6ca0b0f78d2dba52def195a9ae8497db6fb115dd669852dfa40fa87c48f89fab",
+        "generator": "Piper 1.9.1"
+      }
+    },
+    "We organised a book exchange.": {
+      "uk": {
+        "src": "/audio/learning/example-cac5d8a87213c5c5fd8c-uk.mp3",
+        "voice": "en_GB-alba-medium",
+        "locale": "en-GB",
+        "bytes": 15090,
+        "sha256": "a940f7e16c0883b9f82e37da73ed23ff170f5d538d222a5be30fe8c0f4fd47de",
+        "generator": "Piper 1.9.1"
+      },
+      "us": {
+        "src": "/audio/learning/example-cac5d8a87213c5c5fd8c-us.mp3",
+        "voice": "en_US-joe-medium",
+        "locale": "en-US",
+        "bytes": 13366,
+        "sha256": "5e2a65ca066f3dfa4a7b8a4dbd94287a2d30165eb8276069c6db69e4daa65291",
+        "generator": "Piper 1.9.1"
+      }
+    },
+    "I feel more confident now.": {
+      "uk": {
+        "src": "/audio/learning/example-0e849d1e1a54e8f25dc7-uk.mp3",
+        "voice": "en_GB-alba-medium",
+        "locale": "en-GB",
+        "bytes": 11015,
+        "sha256": "bc0a33efbe03bc8130c243c3dcce5006ec29b6dd3e5369cf6082b1cbc590b1f7",
+        "generator": "Piper 1.9.1"
+      },
+      "us": {
+        "src": "/audio/learning/example-0e849d1e1a54e8f25dc7-us.mp3",
+        "voice": "en_US-joe-medium",
+        "locale": "en-US",
+        "bytes": 12739,
+        "sha256": "85933d915aac2709ff053b9a088a0541378604d6baf5ca92cbe53026323d468f",
+        "generator": "Piper 1.9.1"
+      }
+    },
+    "It was a useful experience.": {
+      "uk": {
+        "src": "/audio/learning/example-7b545b49450a8aba8c49-uk.mp3",
+        "voice": "en_GB-alba-medium",
+        "locale": "en-GB",
+        "bytes": 13209,
+        "sha256": "8e9fe1954d5e5bcc351ba0a8c7bde47c4e9129f3ebd2ebf39ec576fd4528d3f4",
+        "generator": "Piper 1.9.1"
+      },
+      "us": {
+        "src": "/audio/learning/example-7b545b49450a8aba8c49-us.mp3",
+        "voice": "en_US-joe-medium",
+        "locale": "en-US",
+        "bytes": 13993,
+        "sha256": "e71d1f7c3301f3e39bef56dd3e68e26ac44d6b2cf22a4901df5e2183f999e0c7",
+        "generator": "Piper 1.9.1"
+      }
+    },
+    "I have joined several events.": {
+      "uk": {
+        "src": "/audio/learning/example-1bc9bf669709b4270065-uk.mp3",
+        "voice": "en_GB-alba-medium",
+        "locale": "en-GB",
+        "bytes": 14777,
+        "sha256": "d271f779b859a146977b59ac208a3da47bc69b6e836bce701af546437f9b272c",
+        "generator": "Piper 1.9.1"
+      },
+      "us": {
+        "src": "/audio/learning/example-1bc9bf669709b4270065-us.mp3",
+        "voice": "en_US-joe-medium",
+        "locale": "en-US",
+        "bytes": 14463,
+        "sha256": "a4025d7390e6a4c1dd119a13bca2be86a7244b3e0696648180297ad1b118375a",
+        "generator": "Piper 1.9.1"
+      }
+    },
+    "The forecast says it may rain.": {
+      "uk": {
+        "src": "/audio/learning/example-cb3e4ebecab34328ddcf-uk.mp3",
+        "voice": "en_GB-alba-medium",
+        "locale": "en-GB",
+        "bytes": 14150,
+        "sha256": "6c81e657e1fb91acc2b6e9842a585a4fc564bc4785a0af386309f37f2c4a0d47",
+        "generator": "Piper 1.9.1"
+      },
+      "us": {
+        "src": "/audio/learning/example-cb3e4ebecab34328ddcf-us.mp3",
+        "voice": "en_US-joe-medium",
+        "locale": "en-US",
+        "bytes": 13523,
+        "sha256": "c68d21efbed8bf354080829089dab36be7507900dca8dbea637a1d66a7151446",
+        "generator": "Piper 1.9.1"
+      }
+    },
+    "The weather is uncertain.": {
+      "uk": {
+        "src": "/audio/learning/example-579bfa09951abb7b6d2e-uk.mp3",
+        "voice": "en_GB-alba-medium",
+        "locale": "en-GB",
+        "bytes": 12269,
+        "sha256": "aa55f5554e834c6333c72431c9cb97b12ca37bed999dfc580894125112ac4b31",
+        "generator": "Piper 1.9.1"
+      },
+      "us": {
+        "src": "/audio/learning/example-579bfa09951abb7b6d2e-us.mp3",
+        "voice": "en_US-joe-medium",
+        "locale": "en-US",
+        "bytes": 10545,
+        "sha256": "a14b5795db9925c403ce0351a24c3198afe4b42df84058cec1d50eb0e4132338",
+        "generator": "Piper 1.9.1"
+      }
+    },
+    "The exhibition is about energy.": {
+      "uk": {
+        "src": "/audio/learning/example-0934363bc1e8de50f121-uk.mp3",
+        "voice": "en_GB-alba-medium",
+        "locale": "en-GB",
+        "bytes": 15404,
+        "sha256": "d5ce15f9218882a54ed311981a1a7b1be2621334ffc969c26369eef4f021d598",
+        "generator": "Piper 1.9.1"
+      },
+      "us": {
+        "src": "/audio/learning/example-0934363bc1e8de50f121-us.mp3",
+        "voice": "en_US-joe-medium",
+        "locale": "en-US",
+        "bytes": 15560,
+        "sha256": "a43b80bb5054562c52b0e7e295b4cfe025bce54b27aa6e27100b1f0767a58f4c",
+        "generator": "Piper 1.9.1"
+      }
+    },
+    "We need time to prepare.": {
+      "uk": {
+        "src": "/audio/learning/example-a2341306f70ad4c85f1f-uk.mp3",
+        "voice": "en_GB-alba-medium",
+        "locale": "en-GB",
+        "bytes": 11172,
+        "sha256": "8ab5df07ec3820c200bebc0741d2e8a23c66e0e46e7a4bc5c73be50506712a0e",
+        "generator": "Piper 1.9.1"
+      },
+      "us": {
+        "src": "/audio/learning/example-a2341306f70ad4c85f1f-us.mp3",
+        "voice": "en_US-joe-medium",
+        "locale": "en-US",
+        "bytes": 11329,
+        "sha256": "36d0fe531ad659e9f5f1af5a171c0eccb03761e42a1b7a60cec8f8ba50f7b3c4",
+        "generator": "Piper 1.9.1"
+      }
+    },
+    "The activity is indoors.": {
+      "uk": {
+        "src": "/audio/learning/example-5d7742eda95e2975f4c5-uk.mp3",
+        "voice": "en_GB-alba-medium",
+        "locale": "en-GB",
+        "bytes": 14777,
+        "sha256": "ffd3f19f10ba38c6597e8042c7127f436a531cf9c6ede013efde7d9e2424ee55",
+        "generator": "Piper 1.9.1"
+      },
+      "us": {
+        "src": "/audio/learning/example-5d7742eda95e2975f4c5-us.mp3",
+        "voice": "en_US-joe-medium",
+        "locale": "en-US",
+        "bytes": 13053,
+        "sha256": "6c0da285aaacd27a3e5f254df0cb41c3194482ac40b7a464158c39478e0eefe6",
+        "generator": "Piper 1.9.1"
+      }
+    },
+    "We agreed to decide on Friday.": {
+      "uk": {
+        "src": "/audio/learning/example-40f2e1fd3c04f6700172-uk.mp3",
+        "voice": "en_GB-alba-medium",
+        "locale": "en-GB",
+        "bytes": 14463,
+        "sha256": "10f8e70dc2e8ab537ec91b2614abc2141d21a63537b15ef87070cd5ec7b4e005",
+        "generator": "Piper 1.9.1"
+      },
+      "us": {
+        "src": "/audio/learning/example-40f2e1fd3c04f6700172-us.mp3",
+        "voice": "en_US-joe-medium",
+        "locale": "en-US",
+        "bytes": 14307,
+        "sha256": "deb1c8c65899dc3e1c6637e0719b5fa5fe98c2821395720094aa2a20141ef945",
+        "generator": "Piper 1.9.1"
+      }
+    },
+    "In my opinion, choice matters.": {
+      "uk": {
+        "src": "/audio/learning/example-a43a5ccb8e26ec8b3e33-uk.mp3",
+        "voice": "en_GB-alba-medium",
+        "locale": "en-GB",
+        "bytes": 16814,
+        "sha256": "9a2949272c5c4c974cb5164346606af487128f230aa51450865465cb6649b5ab",
+        "generator": "Piper 1.9.1"
+      },
+      "us": {
+        "src": "/audio/learning/example-a43a5ccb8e26ec8b3e33-us.mp3",
+        "voice": "en_US-joe-medium",
+        "locale": "en-US",
+        "bytes": 15247,
+        "sha256": "1d826c4c79e0baae05a293a9b21771faeefeed8812ad0b46024a6f563926f099",
+        "generator": "Piper 1.9.1"
+      }
+    },
+    "A shared book supports discussion.": {
+      "uk": {
+        "src": "/audio/learning/example-bf32626fcb358791fe11-uk.mp3",
+        "voice": "en_GB-alba-medium",
+        "locale": "en-GB",
+        "bytes": 13993,
+        "sha256": "8aa94ae924f1467b025a45640f2f2ffc4981be0fd2d6165138ceb83540b3f6b9",
+        "generator": "Piper 1.9.1"
+      },
+      "us": {
+        "src": "/audio/learning/example-bf32626fcb358791fe11-us.mp3",
+        "voice": "en_US-joe-medium",
+        "locale": "en-US",
+        "bytes": 15247,
+        "sha256": "350bea14378a0bacb6af5bf0f947c5fa05e11a4440b9584ad26d5d1f1606d81a",
+        "generator": "Piper 1.9.1"
+      }
+    },
+    "The plan gives learners independence.": {
+      "uk": {
+        "src": "/audio/learning/example-47f2b418f6083afad3b4-uk.mp3",
+        "voice": "en_GB-alba-medium",
+        "locale": "en-GB",
+        "bytes": 16658,
+        "sha256": "0b2544dc30f6320069d7064ec0e997ceb7f1a262d68c4706cba817c1ca6b3b0d",
+        "generator": "Piper 1.9.1"
+      },
+      "us": {
+        "src": "/audio/learning/example-47f2b418f6083afad3b4-us.mp3",
+        "voice": "en_US-joe-medium",
+        "locale": "en-US",
+        "bytes": 16031,
+        "sha256": "733489a095ea05afa1df8dd910a3258514c6d476905525ebf1e25f0ba59f196c",
+        "generator": "Piper 1.9.1"
+      }
+    },
+    "We can combine the two ideas.": {
+      "uk": {
+        "src": "/audio/learning/example-034cf8069c67a28d5b83-uk.mp3",
+        "voice": "en_GB-alba-medium",
+        "locale": "en-GB",
+        "bytes": 14463,
+        "sha256": "9fd738befd78806b3708b5e9987bb3a57d9104547d371c76ad715a51c6a84b41",
+        "generator": "Piper 1.9.1"
+      },
+      "us": {
+        "src": "/audio/learning/example-034cf8069c67a28d5b83-us.mp3",
+        "voice": "en_US-joe-medium",
+        "locale": "en-US",
+        "bytes": 13366,
+        "sha256": "8e609e71a3dd03ab0b8a00b0eba6a173077cda9c425fc917d77e4c4ed11bb89e",
+        "generator": "Piper 1.9.1"
+      }
+    },
+    "Some students prefer mysteries.": {
+      "uk": {
+        "src": "/audio/learning/example-aead0027446f3ca13752-uk.mp3",
+        "voice": "en_GB-alba-medium",
+        "locale": "en-GB",
+        "bytes": 13993,
+        "sha256": "8e6ab99f3bb4626ae94f0f8a387f1d49d54d93bcbfbb0cb535d4c8778a647e2a",
+        "generator": "Piper 1.9.1"
+      },
+      "us": {
+        "src": "/audio/learning/example-aead0027446f3ca13752-us.mp3",
+        "voice": "en_US-joe-medium",
+        "locale": "en-US",
+        "bytes": 15090,
+        "sha256": "1b8b53ddac915f7db7c1daa8afd7c71a5134a2cfe71b9b4acf23be0107b98205",
+        "generator": "Piper 1.9.1"
+      }
+    },
+    "The cost is lower; therefore, we chose it.": {
+      "uk": {
+        "src": "/audio/learning/example-0c5f668ee8e01b59f3c3-uk.mp3",
+        "voice": "en_GB-alba-medium",
+        "locale": "en-GB",
+        "bytes": 19792,
+        "sha256": "fe7205c900a4df71d5a238d99450312e2e8a2ceeb03dc2b1b52f5dbda14edb49",
+        "generator": "Piper 1.9.1"
+      },
+      "us": {
+        "src": "/audio/learning/example-0c5f668ee8e01b59f3c3-us.mp3",
+        "voice": "en_US-joe-medium",
+        "locale": "en-US",
+        "bytes": 19479,
+        "sha256": "e94a98c762b9fdc89e9495325e0692d9a17331f423f48a6a3cf4f2d7b5dd2d05",
+        "generator": "Piper 1.9.1"
+      }
+    },
+    "Accessibility is an important criterion.": {
+      "uk": {
+        "src": "/audio/learning/example-773897fa80bff9aa3b56-uk.mp3",
+        "voice": "en_GB-alba-medium",
+        "locale": "en-GB",
+        "bytes": 19165,
+        "sha256": "ad5eecb481227de0d570afd2b5db079baf848cdf76dc0efc9d1c709b1278724c",
+        "generator": "Piper 1.9.1"
+      },
+      "us": {
+        "src": "/audio/learning/example-773897fa80bff9aa3b56-us.mp3",
+        "voice": "en_US-joe-medium",
+        "locale": "en-US",
+        "bytes": 18538,
+        "sha256": "f262381a2f36b82198bdaa8d97c988099a71d61b71b0a40ea6b68411743ea8ec",
+        "generator": "Piper 1.9.1"
+      }
+    },
+    "Staffing involves recurring costs.": {
+      "uk": {
+        "src": "/audio/learning/example-f81a1f7c0290789633a0-uk.mp3",
+        "voice": "en_GB-alba-medium",
+        "locale": "en-GB",
+        "bytes": 14934,
+        "sha256": "ae7c84af23f6f018d387c1894ef17a460dc6389eb86cc2b1ebda3dd4b0528c56",
+        "generator": "Piper 1.9.1"
+      },
+      "us": {
+        "src": "/audio/learning/example-f81a1f7c0290789633a0-us.mp3",
+        "voice": "en_US-joe-medium",
+        "locale": "en-US",
+        "bytes": 16658,
+        "sha256": "8e5f760e66ea7062bf62e05b69f8fe2a6a70419c11f050c5b54300711325ba5b",
+        "generator": "Piper 1.9.1"
+      }
+    },
+    "Run the trial alongside existing services.": {
+      "uk": {
+        "src": "/audio/learning/example-ef46c5a68c2914d03bd3-uk.mp3",
+        "voice": "en_GB-alba-medium",
+        "locale": "en-GB",
+        "bytes": 20106,
+        "sha256": "39a2b869e44d3319aa7dfd387f0c0f2f50ba3c760032fb1c76f04c317c8cac4d",
+        "generator": "Piper 1.9.1"
+      },
+      "us": {
+        "src": "/audio/learning/example-ef46c5a68c2914d03bd3-us.mp3",
+        "voice": "en_US-joe-medium",
+        "locale": "en-US",
+        "bytes": 19792,
+        "sha256": "331bdc9680a673aba46134bde41ed235d6ac271d07f0bc36ad7707e32bf8d02e",
+        "generator": "Piper 1.9.1"
+      }
+    },
+    "Cost is one criterion.": {
+      "uk": {
+        "src": "/audio/learning/example-26361c684749f7140c0e-uk.mp3",
+        "voice": "en_GB-alba-medium",
+        "locale": "en-GB",
+        "bytes": 11799,
+        "sha256": "682d75da19090897aec649fdfe8e410c2b893d810b600eb4b7fe614f0f45c727",
+        "generator": "Piper 1.9.1"
+      },
+      "us": {
+        "src": "/audio/learning/example-26361c684749f7140c0e-us.mp3",
+        "voice": "en_US-joe-medium",
+        "locale": "en-US",
+        "bytes": 12269,
+        "sha256": "646b5ea7b4b96a9fe647ce3d5b1278715c713de93d03c4038896077f43b557a8",
+        "generator": "Piper 1.9.1"
+      }
+    },
+    "The trial will measure demand.": {
+      "uk": {
+        "src": "/audio/learning/example-7b13bc6445e3ff8aad54-uk.mp3",
+        "voice": "en_GB-alba-medium",
+        "locale": "en-GB",
+        "bytes": 14150,
+        "sha256": "698b5c8b98ecb5010e8c0fa329e73e565a0da8acafd9da7c7951aa81868e7c1a",
+        "generator": "Piper 1.9.1"
+      },
+      "us": {
+        "src": "/audio/learning/example-7b13bc6445e3ff8aad54-us.mp3",
+        "voice": "en_US-joe-medium",
+        "locale": "en-US",
+        "bytes": 12896,
+        "sha256": "bb09d79f738f86330f406718fca699f44eb15a6ef20ecbcd9aec02f245246414",
+        "generator": "Piper 1.9.1"
+      }
+    },
+    "We should test before we commit.": {
+      "uk": {
+        "src": "/audio/learning/example-6de2d15538eebff3e262-uk.mp3",
+        "voice": "en_GB-alba-medium",
+        "locale": "en-GB",
+        "bytes": 13680,
+        "sha256": "78cfcacbd0e739212652412cd276d524d97e0fa3a5e1f183f86b22ed05e75529",
+        "generator": "Piper 1.9.1"
+      },
+      "us": {
+        "src": "/audio/learning/example-6de2d15538eebff3e262-us.mp3",
+        "voice": "en_US-joe-medium",
+        "locale": "en-US",
+        "bytes": 11799,
+        "sha256": "778b2178ce22443efcc97f7dc44d442451f802f66b1ffe0ab8d00a14ee9b662b",
+        "generator": "Piper 1.9.1"
+      }
+    },
+    "Each interviewee joined voluntarily.": {
+      "uk": {
+        "src": "/audio/learning/example-a9019d0c487f8c79282a-uk.mp3",
+        "voice": "en_GB-alba-medium",
+        "locale": "en-GB",
+        "bytes": 15560,
+        "sha256": "ddf9c881c70871063a6398151fab770f9753d69c30b71d75ad2821770380777b",
+        "generator": "Piper 1.9.1"
+      },
+      "us": {
+        "src": "/audio/learning/example-a9019d0c487f8c79282a-us.mp3",
+        "voice": "en_US-joe-medium",
+        "locale": "en-US",
+        "bytes": 16031,
+        "sha256": "a958795e22caf1dd456aa3c0e3bdf65e5d0d0e470853476c5efe6722a699ed29",
+        "generator": "Piper 1.9.1"
+      }
+    },
+    "Revenue was not measured.": {
+      "uk": {
+        "src": "/audio/learning/example-2e447962b0f8e7ead3b6-uk.mp3",
+        "voice": "en_GB-alba-medium",
+        "locale": "en-GB",
+        "bytes": 14307,
+        "sha256": "cfd01395baa905df3e64ce12f11a2de7a584db55f5f192192d6eb137059b537b",
+        "generator": "Piper 1.9.1"
+      },
+      "us": {
+        "src": "/audio/learning/example-2e447962b0f8e7ead3b6-us.mp3",
+        "voice": "en_US-joe-medium",
+        "locale": "en-US",
+        "bytes": 11172,
+        "sha256": "97b5e83a09af15b1d3beb18b95054cadfe564efebcd7387580647f2fd88ee636",
+        "generator": "Piper 1.9.1"
+      }
+    },
+    "The findings apply to this trial.": {
+      "uk": {
+        "src": "/audio/learning/example-f9fcb21ebac1e766815d-uk.mp3",
+        "voice": "en_GB-alba-medium",
+        "locale": "en-GB",
+        "bytes": 14463,
+        "sha256": "28c79ebfe8d58606e4b2e7aab28e22894ba18b35821e62294ef8471a57f61070",
+        "generator": "Piper 1.9.1"
+      },
+      "us": {
+        "src": "/audio/learning/example-f9fcb21ebac1e766815d-us.mp3",
+        "voice": "en_US-joe-medium",
+        "locale": "en-US",
+        "bytes": 15090,
+        "sha256": "e09ad8376cc1f455b4782d1bb4e1af43bf64a88e374e4f673de9c909733539ee",
+        "generator": "Piper 1.9.1"
+      }
+    },
+    "The sample is small.": {
+      "uk": {
+        "src": "/audio/learning/example-180e238eaadf01d67af9-uk.mp3",
+        "voice": "en_GB-alba-medium",
+        "locale": "en-GB",
+        "bytes": 11485,
+        "sha256": "838c4aaa910e42ac489dd65ccb6999de3edc1daf6455c5a07b98d3e968ab9924",
+        "generator": "Piper 1.9.1"
+      },
+      "us": {
+        "src": "/audio/learning/example-180e238eaadf01d67af9-us.mp3",
+        "voice": "en_US-joe-medium",
+        "locale": "en-US",
+        "bytes": 10702,
+        "sha256": "f89fd5a7419e69e89b266d15185b59cff28b6ebf319431576a8bebe37b885f68",
+        "generator": "Piper 1.9.1"
+      }
+    },
+    "The evidence supports a limited claim.": {
+      "uk": {
+        "src": "/audio/learning/example-533edb52233d4051fc4e-uk.mp3",
+        "voice": "en_GB-alba-medium",
+        "locale": "en-GB",
+        "bytes": 15717,
+        "sha256": "e85a941a0b5ae331186d9337e8a3dc7a7b8a7db1efe60f518b1c1c4b3fdc4d28",
+        "generator": "Piper 1.9.1"
+      },
+      "us": {
+        "src": "/audio/learning/example-533edb52233d4051fc4e-us.mp3",
+        "voice": "en_US-joe-medium",
+        "locale": "en-US",
+        "bytes": 16658,
+        "sha256": "3a8a65dac6832d555fcbeb5a97bf68d4c145cbff9a24af430a926d3f17b34974",
+        "generator": "Piper 1.9.1"
+      }
+    },
+    "The results indicate a possible benefit.": {
+      "uk": {
+        "src": "/audio/learning/example-458fd9cfd33b57939fa8-uk.mp3",
+        "voice": "en_GB-alba-medium",
+        "locale": "en-GB",
+        "bytes": 18068,
+        "sha256": "3fcf663b6fea934ea9cc11eff11914559feb6f125e2f34c5a0053a3446ac35c3",
+        "generator": "Piper 1.9.1"
+      },
+      "us": {
+        "src": "/audio/learning/example-458fd9cfd33b57939fa8-us.mp3",
+        "voice": "en_US-joe-medium",
+        "locale": "en-US",
+        "bytes": 16971,
+        "sha256": "1713c09f3595c6df20e1ec696731a0abac87b53bffc9f1d0f1983a49ac06ebdc",
+        "generator": "Piper 1.9.1"
+      }
+    },
+    "The teams reached a compromise.": {
+      "uk": {
+        "src": "/audio/learning/example-32a44cdf888d47cbd902-uk.mp3",
+        "voice": "en_GB-alba-medium",
+        "locale": "en-GB",
+        "bytes": 14307,
+        "sha256": "0e2d6c7e35f4e22234c2f0b66ba4759ac38d4269793cec9034765f04f4c0d3e9",
+        "generator": "Piper 1.9.1"
+      },
+      "us": {
+        "src": "/audio/learning/example-32a44cdf888d47cbd902-us.mp3",
+        "voice": "en_US-joe-medium",
+        "locale": "en-US",
+        "bytes": 14777,
+        "sha256": "f6f0dfa4216383bb23c79f0f0292d8b35a27de7bb80a98cb7526e3558b4c6269",
+        "generator": "Piper 1.9.1"
+      }
+    },
+    "Room size is a constraint.": {
+      "uk": {
+        "src": "/audio/learning/example-9d66915890c22b76181f-uk.mp3",
+        "voice": "en_GB-alba-medium",
+        "locale": "en-GB",
+        "bytes": 13680,
+        "sha256": "255b41512acb7042ce3e9f0a886efba98b53b52315f9c87c3eae7a7fb05d8e5c",
+        "generator": "Piper 1.9.1"
+      },
+      "us": {
+        "src": "/audio/learning/example-9d66915890c22b76181f-us.mp3",
+        "voice": "en_US-joe-medium",
+        "locale": "en-US",
+        "bytes": 13523,
+        "sha256": "05e86983e6e2c65beb8d02bd75e4953f0300a8ad409e1518586974a05ba6f05e",
+        "generator": "Piper 1.9.1"
+      }
+    },
+    "We will review the arrangement.": {
+      "uk": {
+        "src": "/audio/learning/example-140414be5662f66a212b-uk.mp3",
+        "voice": "en_GB-alba-medium",
+        "locale": "en-GB",
+        "bytes": 12426,
+        "sha256": "d0fac277e151a89db0851b60c83ddfeec6620c624de50678fbf0d7270339606c",
+        "generator": "Piper 1.9.1"
+      },
+      "us": {
+        "src": "/audio/learning/example-140414be5662f66a212b-us.mp3",
+        "voice": "en_US-joe-medium",
+        "locale": "en-US",
+        "bytes": 12269,
+        "sha256": "aa8ca73db5b367bca36e71b4ed617d5aec2d047c0a6fc56a68c2299bec1f37cd",
+        "generator": "Piper 1.9.1"
+      }
+    },
+    "Evaluate the plan after two weeks.": {
+      "uk": {
+        "src": "/audio/learning/example-a4ebbee2cf3b04f0049c-uk.mp3",
+        "voice": "en_GB-alba-medium",
+        "locale": "en-GB",
+        "bytes": 16814,
+        "sha256": "9e4863b28308623b7d6b6940a0c9a6b3e817935812d9fc909a4b23c06c521365",
+        "generator": "Piper 1.9.1"
+      },
+      "us": {
+        "src": "/audio/learning/example-a4ebbee2cf3b04f0049c-us.mp3",
+        "voice": "en_US-joe-medium",
+        "locale": "en-US",
+        "bytes": 16814,
+        "sha256": "5c166708cae553afc29edec9f313cff2725efc79c1cec40c153212aed3620d18",
+        "generator": "Piper 1.9.1"
+      }
+    },
+    "Could we consider an alternative?": {
+      "uk": {
+        "src": "/audio/learning/example-91a83b201abf5134ada4-uk.mp3",
+        "voice": "en_GB-alba-medium",
+        "locale": "en-GB",
+        "bytes": 14620,
+        "sha256": "43388052d8590181d538017ea753c89172c5c592d05e8b5668bb15d1fce90b22",
+        "generator": "Piper 1.9.1"
+      },
+      "us": {
+        "src": "/audio/learning/example-91a83b201abf5134ada4-us.mp3",
+        "voice": "en_US-joe-medium",
+        "locale": "en-US",
+        "bytes": 14150,
+        "sha256": "288080b3112cd96b963e22a75f4af4005615e9ce6a1ef3eaa485dd731f21378c",
+        "generator": "Piper 1.9.1"
+      }
+    },
+    "The plan addresses both needs.": {
+      "uk": {
+        "src": "/audio/learning/example-26c4f41b53d80efe4702-uk.mp3",
+        "voice": "en_GB-alba-medium",
+        "locale": "en-GB",
+        "bytes": 15560,
+        "sha256": "f411feba02b192b0703437817d76abb7f4f40f33f4f3eb630fbdd8961a4fb66d",
+        "generator": "Piper 1.9.1"
+      },
+      "us": {
+        "src": "/audio/learning/example-26c4f41b53d80efe4702-us.mp3",
+        "voice": "en_US-joe-medium",
+        "locale": "en-US",
+        "bytes": 14777,
+        "sha256": "a05996e0975662a62ac5de01a64cdd6cf629226a05336f7bf847544a3e8c9f6d",
+        "generator": "Piper 1.9.1"
+      }
+    },
+    "We cannot attribute the change to one factor alone.": {
+      "uk": {
+        "src": "/audio/learning/example-81269ca1bd962a439b32-uk.mp3",
+        "voice": "en_GB-alba-medium",
+        "locale": "en-GB",
+        "bytes": 20419,
+        "sha256": "d82178da6ea2f9b8b2bebee055825ce48ce6210b3ed3b8979837b0b70e3bb18f",
+        "generator": "Piper 1.9.1"
+      },
+      "us": {
+        "src": "/audio/learning/example-81269ca1bd962a439b32-us.mp3",
+        "voice": "en_US-joe-medium",
+        "locale": "en-US",
+        "bytes": 18852,
+        "sha256": "217a02b8da78ab54b0aab2298adb13b2684280ce2446d4e753825f297e5b8178",
+        "generator": "Piper 1.9.1"
+      }
+    },
+    "A causal claim needs stronger evidence.": {
+      "uk": {
+        "src": "/audio/learning/example-aebe65582a817995dd49-uk.mp3",
+        "voice": "en_GB-alba-medium",
+        "locale": "en-GB",
+        "bytes": 16501,
+        "sha256": "ccdf5d9dd5ad42b95e02f93f8d45c9500eb53a188bff2ed0ac4577becfa6c74d",
+        "generator": "Piper 1.9.1"
+      },
+      "us": {
+        "src": "/audio/learning/example-aebe65582a817995dd49-us.mp3",
+        "voice": "en_US-joe-medium",
+        "locale": "en-US",
+        "bytes": 18225,
+        "sha256": "6eb3122dee4eddbfbb4d01cc3d1ac913ad044fde0d9f36d46c77c77fc9673578",
+        "generator": "Piper 1.9.1"
+      }
+    },
+    "The trial did not isolate the effect.": {
+      "uk": {
+        "src": "/audio/learning/example-9526f1a8cf4db7349538-uk.mp3",
+        "voice": "en_GB-alba-medium",
+        "locale": "en-GB",
+        "bytes": 15717,
+        "sha256": "45ac84cf4703cb0861f5e5cc28c5062e70a7d6f719305b63ea7304a287418c07",
+        "generator": "Piper 1.9.1"
+      },
+      "us": {
+        "src": "/audio/learning/example-9526f1a8cf4db7349538-us.mp3",
+        "voice": "en_US-joe-medium",
+        "locale": "en-US",
+        "bytes": 15247,
+        "sha256": "91c517f3aa6d1ce0a4a7de3c737c82da27fccab3d09103df6c659d7b3844b46d",
+        "generator": "Piper 1.9.1"
+      }
+    },
+    "We do not know whether the benefits persist.": {
+      "uk": {
+        "src": "/audio/learning/example-e556df39b459b5e8ce64-uk.mp3",
+        "voice": "en_GB-alba-medium",
+        "locale": "en-GB",
+        "bytes": 16187,
+        "sha256": "c04ee3fcc5415f53df0e34cbd5e2d5be6f9eb5b9bb775cb6996892b0e920b4f3",
+        "generator": "Piper 1.9.1"
+      },
+      "us": {
+        "src": "/audio/learning/example-e556df39b459b5e8ce64-us.mp3",
+        "voice": "en_US-joe-medium",
+        "locale": "en-US",
+        "bytes": 16814,
+        "sha256": "a3c73329353a459c61a3ea4970161ed65362809d70fa32ae0c1a8bb3c2d78284",
+        "generator": "Piper 1.9.1"
+      }
+    },
+    "Scores subsequently increased.": {
+      "uk": {
+        "src": "/audio/learning/example-83c441ec77ba37a25d32-uk.mp3",
+        "voice": "en_GB-alba-medium",
+        "locale": "en-GB",
+        "bytes": 14307,
+        "sha256": "3e9ec70fc35c5978d43e52e4dd1379396b246a513d3c77bb1085ee1b9bbebd5d",
+        "generator": "Piper 1.9.1"
+      },
+      "us": {
+        "src": "/audio/learning/example-83c441ec77ba37a25d32-us.mp3",
+        "voice": "en_US-joe-medium",
+        "locale": "en-US",
+        "bytes": 15404,
+        "sha256": "6f4ca7c4c9c24af78c98a29a6671c3e0f1c757a60dd97656725074ca82eddc30",
+        "generator": "Piper 1.9.1"
+      }
+    },
+    "Another interpretation is possible.": {
+      "uk": {
+        "src": "/audio/learning/example-84b9ac4c731112aff9ef-uk.mp3",
+        "voice": "en_GB-alba-medium",
+        "locale": "en-GB",
+        "bytes": 16344,
+        "sha256": "56bd87295317e883b3390de3a7e3f4343f1326c1b3fd34819fa10b18e473cba5",
+        "generator": "Piper 1.9.1"
+      },
+      "us": {
+        "src": "/audio/learning/example-84b9ac4c731112aff9ef-us.mp3",
+        "voice": "en_US-joe-medium",
+        "locale": "en-US",
+        "bytes": 16031,
+        "sha256": "7be48d0fce0dd6aff56d6a7a6b70a33888b22b4bea3522ea23e2e1a42b68a3f0",
+        "generator": "Piper 1.9.1"
+      }
+    },
+    "We recommend a four-week pilot.": {
+      "uk": {
+        "src": "/audio/learning/example-d44ba9295361c4d3f410-uk.mp3",
+        "voice": "en_GB-alba-medium",
+        "locale": "en-GB",
+        "bytes": 16187,
+        "sha256": "ec2a538d3449378ff893b056a11960617cb28fb74279ba9f974052612e5fc7db",
+        "generator": "Piper 1.9.1"
+      },
+      "us": {
+        "src": "/audio/learning/example-d44ba9295361c4d3f410-us.mp3",
+        "voice": "en_US-joe-medium",
+        "locale": "en-US",
+        "bytes": 13366,
+        "sha256": "f9f587d0cfbf653fd947e0a008a45d69200220377b37d6dbb6ac81a57252c1fe",
+        "generator": "Piper 1.9.1"
+      }
+    },
+    "Implementation depends on volunteer availability.": {
+      "uk": {
+        "src": "/audio/learning/example-6c6e7c043dd4330c284f-uk.mp3",
+        "voice": "en_GB-alba-medium",
+        "locale": "en-GB",
+        "bytes": 23397,
+        "sha256": "963acfe67715fe871d81292553b7b51269abae82e66d382991d10e89294d3a62",
+        "generator": "Piper 1.9.1"
+      },
+      "us": {
+        "src": "/audio/learning/example-6c6e7c043dd4330c284f-us.mp3",
+        "voice": "en_US-joe-medium",
+        "locale": "en-US",
+        "bytes": 20889,
+        "sha256": "28e9320dc878267b791bee53cd26916ca6585c97c79c08161ca2baa14f17f13b",
+        "generator": "Piper 1.9.1"
+      }
+    },
+    "Evaluation will include anonymous feedback.": {
+      "uk": {
+        "src": "/audio/learning/example-90961bbc5d38b9cbf9b9-uk.mp3",
+        "voice": "en_GB-alba-medium",
+        "locale": "en-GB",
+        "bytes": 21046,
+        "sha256": "b79a99cf722493f7b2e0768e7141e3499b98068551524425d61d304d1f186962",
+        "generator": "Piper 1.9.1"
+      },
+      "us": {
+        "src": "/audio/learning/example-90961bbc5d38b9cbf9b9-us.mp3",
+        "voice": "en_US-joe-medium",
+        "locale": "en-US",
+        "bytes": 19165,
+        "sha256": "71a993e70ffca39a06a7ff89266b263ab4f0db33f626e4591fb89e3cf8cc36ca",
+        "generator": "Piper 1.9.1"
+      }
+    },
+    "Participation is optional.": {
+      "uk": {
+        "src": "/audio/learning/example-a9d27625b9395a1fb65e-uk.mp3",
+        "voice": "en_GB-alba-medium",
+        "locale": "en-GB",
+        "bytes": 14150,
+        "sha256": "28b31121df5777c612b862d945398c841d67eb173203b5639aec2f736e296a42",
+        "generator": "Piper 1.9.1"
+      },
+      "us": {
+        "src": "/audio/learning/example-a9d27625b9395a1fb65e-us.mp3",
+        "voice": "en_US-joe-medium",
+        "locale": "en-US",
+        "bytes": 12739,
+        "sha256": "17d8d142cc087c611adcb508c8d9699d3b46895f00947987f9e14b5241657733",
+        "generator": "Piper 1.9.1"
+      }
+    },
+    "Members can submit anonymous feedback.": {
+      "uk": {
+        "src": "/audio/learning/example-08375a338c981dbcf965-uk.mp3",
+        "voice": "en_GB-alba-medium",
+        "locale": "en-GB",
+        "bytes": 17441,
+        "sha256": "395c3399c9a814330acb823cdeda36f35334b230e9c842dfb1e38a15905f393e",
+        "generator": "Piper 1.9.1"
+      },
+      "us": {
+        "src": "/audio/learning/example-08375a338c981dbcf965-us.mp3",
+        "voice": "en_US-joe-medium",
+        "locale": "en-US",
+        "bytes": 16658,
+        "sha256": "579138434ab7cf2294942de270291b8944d57785b20f3a9b5ad80a6d605ae1e8",
+        "generator": "Piper 1.9.1"
+      }
+    },
+    "The scheme supports new members.": {
+      "uk": {
+        "src": "/audio/learning/example-f1645a9cfe5a8d80f478-uk.mp3",
+        "voice": "en_GB-alba-medium",
+        "locale": "en-GB",
+        "bytes": 14307,
+        "sha256": "d29d962970790c99e3fd27b65d0bac97052f780aff7b42bc071d3260c065cc9c",
+        "generator": "Piper 1.9.1"
+      },
+      "us": {
+        "src": "/audio/learning/example-f1645a9cfe5a8d80f478-us.mp3",
+        "voice": "en_US-joe-medium",
+        "locale": "en-US",
+        "bytes": 13993,
+        "sha256": "ef4fbfda7b9288742f2f83499571d0e87a34f843379f3d82157db456515c5060",
+        "generator": "Piper 1.9.1"
+      }
+    },
+    "A concession can move a discussion forward.": {
+      "uk": {
+        "src": "/audio/learning/example-ee1e9d4ea9f83d16b190-uk.mp3",
+        "voice": "en_GB-alba-medium",
+        "locale": "en-GB",
+        "bytes": 19792,
+        "sha256": "03ced616a50f41d10966897f7b0fe7e614c26860767d66ab5761de29e45c8ed8",
+        "generator": "Piper 1.9.1"
+      },
+      "us": {
+        "src": "/audio/learning/example-ee1e9d4ea9f83d16b190-us.mp3",
+        "voice": "en_US-joe-medium",
+        "locale": "en-US",
+        "bytes": 17598,
+        "sha256": "44e8d15600768d6d7b87fadb4a83c02258e1201cf23219e0883b47e80d1d9fc5",
+        "generator": "Piper 1.9.1"
+      }
+    },
+    "She is reluctant to promise a date.": {
+      "uk": {
+        "src": "/audio/learning/example-d1d60cac51f16b194506-uk.mp3",
+        "voice": "en_GB-alba-medium",
+        "locale": "en-GB",
+        "bytes": 17285,
+        "sha256": "22c40c76dc622f571515a0bdec24be3c3ce776d6024d1a38c8f3efed9b4a85f4",
+        "generator": "Piper 1.9.1"
+      },
+      "us": {
+        "src": "/audio/learning/example-d1d60cac51f16b194506-us.mp3",
+        "voice": "en_US-joe-medium",
+        "locale": "en-US",
+        "bytes": 14307,
+        "sha256": "70a6b5bc989b46449592dce1922a79b6d350b15e068aeae46effa2b1c5658d3b",
+        "generator": "Piper 1.9.1"
+      }
+    },
+    "We may need to revise the schedule.": {
+      "uk": {
+        "src": "/audio/learning/example-17b24e422b68071b3b02-uk.mp3",
+        "voice": "en_GB-alba-medium",
+        "locale": "en-GB",
+        "bytes": 13523,
+        "sha256": "ed39c20221b7ec0d41dbae3578dba9115d3fec4bd902521b7d1b655f14738cb5",
+        "generator": "Piper 1.9.1"
+      },
+      "us": {
+        "src": "/audio/learning/example-17b24e422b68071b3b02-us.mp3",
+        "voice": "en_US-joe-medium",
+        "locale": "en-US",
+        "bytes": 14463,
+        "sha256": "8037e18b9f7846c12cb84b9a25a40b8c5b60879b228f38f73d38ccf78406374e",
+        "generator": "Piper 1.9.1"
+      }
+    },
+    "The goal can be pursued responsibly.": {
+      "uk": {
+        "src": "/audio/learning/example-aa35ace745bbd7b6de35-uk.mp3",
+        "voice": "en_GB-alba-medium",
+        "locale": "en-GB",
+        "bytes": 14777,
+        "sha256": "67e6ac1ec0693a912baf2c9a3f8ca13a182a59a3a349069f50d05ce0c87936c0",
+        "generator": "Piper 1.9.1"
+      },
+      "us": {
+        "src": "/audio/learning/example-aa35ace745bbd7b6de35-us.mp3",
+        "voice": "en_US-joe-medium",
+        "locale": "en-US",
+        "bytes": 14463,
+        "sha256": "fadb33c1e42785f67b8ad4da70109f46d46b285e6783565a0331f5d496bf4dd2",
+        "generator": "Piper 1.9.1"
+      }
+    },
+    "The plan is promising; nevertheless, risks remain.": {
+      "uk": {
+        "src": "/audio/learning/example-141a186decbc41e16042-uk.mp3",
+        "voice": "en_GB-alba-medium",
+        "locale": "en-GB",
+        "bytes": 22770,
+        "sha256": "4575b5e585daa8bb85650d33750024fc52fbf14976b26010640cfb7d3baa9e17",
+        "generator": "Piper 1.9.1"
+      },
+      "us": {
+        "src": "/audio/learning/example-141a186decbc41e16042-us.mp3",
+        "voice": "en_US-joe-medium",
+        "locale": "en-US",
+        "bytes": 21673,
+        "sha256": "1036ef0813959b44e7ed382b9b440f29e44a2aa07375ce4bfa0d3bf4bc238665",
+        "generator": "Piper 1.9.1"
+      }
+    },
+    "Essential issues must be resolved.": {
+      "uk": {
+        "src": "/audio/learning/example-de56ee3b3a82199d04b0-uk.mp3",
+        "voice": "en_GB-alba-medium",
+        "locale": "en-GB",
+        "bytes": 14934,
+        "sha256": "2411c3dc74ed03282d9deac7aa592abee30967de22206ec23373940333215e57",
+        "generator": "Piper 1.9.1"
+      },
+      "us": {
+        "src": "/audio/learning/example-de56ee3b3a82199d04b0-us.mp3",
+        "voice": "en_US-joe-medium",
+        "locale": "en-US",
+        "bytes": 15247,
+        "sha256": "8efc327ae78dedad63f43ffa54dd7cfacf10552d30527613c1c2d6c28ebdf9ef",
+        "generator": "Piper 1.9.1"
+      }
+    }
+  },
+  "exampleVoices": {
+    "uk": {
+      "id": "en_GB-alba-medium",
+      "locale": "en-GB",
+      "source": "https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_GB/alba/medium",
+      "attribution": [
+        {"name": "Alba speech corpus (Cassia Valentini-Botinhao and Junichi Yamagishi, University of Edinburgh)", "source": "https://doi.org/10.7488/ds/2506", "license": "https://creativecommons.org/licenses/by/4.0/"},
+        {"name": "Hi-Fi Multi-Speaker English TTS Dataset, reader 92 (Cori Samuel)", "source": "https://www.openslr.org/109/", "license": "https://creativecommons.org/licenses/by/4.0/"}
+      ]
+    },
+    "us": {
+      "id": "en_US-joe-medium",
+      "locale": "en-US",
+      "source": "https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US/joe/medium",
+      "attribution": [
+        {"name": "Nabu Casa Voice Datasets (Joe and rdh)", "source": "https://github.com/OHF-Voice/voice-datasets", "license": "https://creativecommons.org/publicdomain/zero/1.0/"}
+      ]
     }
   }
 }

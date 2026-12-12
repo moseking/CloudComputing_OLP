@@ -86,6 +86,16 @@ def test_learner_cannot_create_course(learner):
     assert response.status_code==403
 
 
+def test_update_and_delete_course_require_admin():
+    body = {'language_code': 'en', 'level': 'A1', 'title': 'Demo', 'description': 'Demo', 'price': 0}
+    path = '/api/courses/1'
+    assert client.put(path, json=body).status_code == 401
+    assert client.delete(path).status_code == 401
+    app.dependency_overrides[core.current_user] = lambda: {'id': IDENTITY, 'role': 'learner'}
+    assert client.put(path, json=body).status_code == 403
+    assert client.delete(path).status_code == 403
+
+
 def test_internal_confirmation_requires_service_secret(monkeypatch):
     monkeypatch.setenv('PAYMENT_SERVICE_TOKEN','temporary-test-service-token')
     response=client.post('/internal/enrollments/confirm-payment',json={})

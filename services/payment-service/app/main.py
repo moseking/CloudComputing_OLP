@@ -1,3 +1,4 @@
+from datetime import datetime, timedelta, timezone
 from typing import Annotated, Literal
 from uuid import UUID, uuid4
 
@@ -5,10 +6,11 @@ from fastapi import Header, HTTPException, Query, Response
 from psycopg.errors import UniqueViolation
 from pydantic import Field
 
-from .core import Actor, Admin, InputModel, call_course, create_app, enabled, fail
+from .core import Actor, Admin, InputModel, Learner, call_course, create_app, enabled, fail
 from .database import connect
 
 app = create_app('payment-service')
+VIETNAM_TIMEZONE = timezone(timedelta(hours=7))
 
 
 class PaymentRequest(InputModel):
@@ -57,8 +59,79 @@ def admin_transactions(
     return {'items': rows[:limit], 'has_more': len(rows) > limit}
 
 
+@app.get('/api/payments/admin/stats')
+def admin_stats(_actor: Admin, response: Response, period: Literal['7d', '30d', '90d', 'all'] = '30d'):
+    start = None
+    if period != 'all':
+        today = datetime.now(VIETNAM_TIMEZONE).replace(hour=0, minute=0, second=0, microsecond=0)
+        start = today - timedelta(days=int(period[:-1]) - 1)
+
+    with connect() as db:
+        rows = db.execute('''
+            WITH dated AS (
+                SELECT t.id, t.user_id, t.course_id, t.course_title, t.amount, t.status,
+                       CASE WHEN t.status = 'PENDING' THEN t.created_at
+                            ELSE coalesce(e.created_at, t.updated_at) END AS status_at
+                FROM transactions t
+                LEFT JOIN payment_events e ON e.payment_id = t.id AND e.event_type = t.status
+                    AND t.status <> 'PENDING'
+            )
+            SELECT course_id,
+                   (array_agg(course_title ORDER BY status_at DESC, id DESC)
+                       FILTER (WHERE status = 'SUCCESS'))[1] AS course_title,
+                   count(*) FILTER (WHERE status = 'SUCCESS') AS successful_orders,
+                   count(DISTINCT user_id) FILTER (WHERE status = 'SUCCESS') AS buyers,
+                   coalesce(sum(amount) FILTER (WHERE status = 'SUCCESS'), 0)::text AS sales_vnd,
+                   count(*) FILTER (WHERE status = 'PENDING') AS pending,
+                   count(*) FILTER (WHERE status = 'FAILED') AS failed
+            FROM dated
+            WHERE (%s::timestamptz IS NULL OR status_at >= %s)
+            GROUP BY GROUPING SETS ((course_id), ())
+            HAVING GROUPING(course_id) = 1 OR count(*) FILTER (WHERE status = 'SUCCESS') > 0
+            ORDER BY course_id IS NOT NULL, sum(amount) FILTER (WHERE status = 'SUCCESS') DESC, course_id
+        ''', (start, start)).fetchall()
+
+    totals, *courses = rows
+    response.headers['Cache-Control'] = 'no-store'
+    return {
+        'period': period,
+        'totals': {key: totals[key] for key in ('successful_orders', 'buyers', 'sales_vnd')},
+        'statuses': {'SUCCESS': totals['successful_orders'], 'PENDING': totals['pending'], 'FAILED': totals['failed']},
+        'courses': [
+            {key: row[key] for key in ('course_id', 'course_title', 'successful_orders', 'buyers', 'sales_vnd')}
+            for row in courses
+        ],
+    }
+
+
+@app.get('/api/payments/admin/revenue')
+def admin_revenue(_actor: Admin, response: Response, year: Annotated[int, Query(ge=2000, le=2099)]):
+    start = datetime(year, 1, 1, tzinfo=VIETNAM_TIMEZONE)
+    end = start.replace(year=year + 1)
+    with connect() as db:
+        rows = db.execute('''
+            WITH settled AS (
+                SELECT t.amount, coalesce(e.created_at, t.updated_at) AS paid_at
+                FROM transactions t
+                LEFT JOIN payment_events e ON e.payment_id = t.id AND e.event_type = 'SUCCESS'
+                WHERE t.status = 'SUCCESS'
+            )
+            SELECT extract(month FROM paid_at AT TIME ZONE 'Asia/Ho_Chi_Minh')::int AS month,
+                   sum(amount)::text AS sales_vnd
+            FROM settled
+            WHERE paid_at >= %s AND paid_at < %s
+            GROUP BY 1
+        ''', (start, end)).fetchall()
+    sales = {row['month']: row['sales_vnd'] for row in rows}
+    response.headers['Cache-Control'] = 'no-store'
+    return {
+        'year': year,
+        'months': [{'month': month, 'sales_vnd': sales.get(month, '0')} for month in range(1, 13)],
+    }
+
+
 @app.post('/api/payments',status_code=201)
-def create_payment(body: PaymentRequest, actor: Actor, response: Response,
+def create_payment(body: PaymentRequest, actor: Learner, response: Response,
                    idempotency_key: Annotated[UUID,Header(alias='Idempotency-Key')]):
     with connect() as db:
         previous = existing_request(db,actor['id'],idempotency_key,body.course_id)

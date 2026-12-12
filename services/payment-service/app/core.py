@@ -71,6 +71,15 @@ def admin_user(actor: Actor):
 Admin = Annotated[dict, Depends(admin_user)]
 
 
+def learner_user(actor: Actor):
+    if actor['role'] != 'learner':
+        fail(403, 'learner_required', 'Chức năng này chỉ dành cho học viên.')
+    return actor
+
+
+Learner = Annotated[dict, Depends(learner_user)]
+
+
 def service_guard(environment_name):
     def authorize(x_service_token: Annotated[str | None, Header()] = None):
         expected = os.getenv(environment_name, '')

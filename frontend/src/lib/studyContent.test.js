@@ -1,5 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
 import {
   normalizeAudioText,
   parseSourceLine,
@@ -42,4 +44,31 @@ test('source renderer accepts HTTPS links and rejects unsafe schemes', () => {
     'Site | http://example.org',
   ])
     assert.equal(parseSourceLine(line), null);
+});
+
+test('demo words, examples and readings have intact UK and US files', () => {
+  const readJson = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url), 'utf8'));
+  const content = '../../../services/course-service/app/';
+  const legacy = Object.values(readJson(`${content}legacy_content_upgrade.json`).lessons);
+  const current = readJson(`${content}learning_content.json`).lessons.map((row) => ({ theory: row[4], vocabulary: row[5] }));
+  const { byText } = readJson('../../public/audio/learning/manifest.json');
+  const texts = new Set();
+  for (const { theory, vocabulary } of [...legacy, ...current]) {
+    for (const { term, example } of vocabulary) {
+      texts.add(normalizeAudioText(term));
+      texts.add(normalizeAudioText(example));
+    }
+    for (const { kind, body } of parseStudyContent(theory)) {
+      if (kind === 'reading') texts.add(normalizeAudioText(body));
+    }
+  }
+  for (const text of texts) {
+    for (const accent of ['uk', 'us']) {
+      const track = byText[text]?.[accent];
+      assert.ok(track?.src, `Missing ${accent} audio for ${text}`);
+      const audio = readFileSync(new URL(`../../public${track.src}`, import.meta.url));
+      assert.equal(audio.length, track.bytes, track.src);
+      assert.equal(createHash('sha256').update(audio).digest('hex'), track.sha256, track.src);
+    }
+  }
 });

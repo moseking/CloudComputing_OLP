@@ -1,4 +1,5 @@
-// Requires an explicit running demo API and an existing Admin account. All business requests are read-only.
+// Requires a running demo API and both roles. Learner scenarios use a demo learner already enrolled in course 4.
+// All business requests are read-only.
 // OELP_TEST_BASE_URL, OELP_TEST_ENV_FILE (ignored local env), OELP_BROWSER_CHANNEL, OELP_TEST_ARTIFACT_DIR.
 import { after, before, test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -12,6 +13,7 @@ const base = process.env.OELP_TEST_BASE_URL;
 assert.ok(base, 'Set OELP_TEST_BASE_URL to a real running application.');
 const values = process.env.OELP_TEST_ENV_FILE ? Object.fromEntries(readFileSync(process.env.OELP_TEST_ENV_FILE, 'utf8').split(/\r?\n/).filter(l => l.includes('=') && !l.startsWith('#')).map(l => [l.slice(0, l.indexOf('=')), l.slice(l.indexOf('=') + 1)])) : process.env;
 assert.ok(values.DEMO_ADMIN_EMAIL && values.DEMO_ADMIN_PASSWORD, 'Existing demo Admin credentials are required.');
+assert.ok(values.DEMO_LEARNER_EMAIL && values.DEMO_LEARNER_PASSWORD, 'Existing demo learner credentials are required.');
 const out = process.env.OELP_TEST_ARTIFACT_DIR || join(tmpdir(), 'oelp-frontend-regression');
 mkdirSync(out, { recursive: true });
 const evidence = { base, checks: [], faults: [], axe: [], responsive: [], errors: [], unexpectedWrites: [], noBusinessWrites: true };
@@ -44,17 +46,17 @@ async function setLocale(page, language) {
   const current = await page.locator('html').getAttribute('lang');
   if (current !== language) await page.getByLabel(current === 'en' ? 'Interface language' : 'Ngôn ngữ giao diện', { exact: true }).selectOption(language);
 }
-async function authenticate(page) {
+async function authenticate(page, role = 'LEARNER') {
   await visit(page, '/login');
-  await page.getByLabel('Email', { exact: true }).fill(values.DEMO_ADMIN_EMAIL);
-  await page.getByLabel('Password', { exact: true }).fill(values.DEMO_ADMIN_PASSWORD);
+  await page.getByLabel('Email', { exact: true }).fill(values[`DEMO_${role}_EMAIL`]);
+  await page.getByLabel('Password', { exact: true }).fill(values[`DEMO_${role}_PASSWORD`]);
   const loginResponse = page.waitForResponse(response => response.url().endsWith('/api/users/login') && response.request().method() === 'POST');
   await page.getByRole('button', { name: 'Sign in', exact: true }).click();
   const response = await loginResponse;
   assert.equal(response.status(), 200);
   const data = await response.json();
   await page.waitForURL('**/#/');
-  await page.getByRole('heading', { name: 'Learning profile', exact: true }).waitFor();
+  await page.getByRole('heading', { name: role === 'ADMIN' ? 'Admin overview' : 'Learning profile', exact: true }).waitFor();
   return data;
 }
 async function loadAuthenticated(page, path = '/profile') { const data = await authenticate(page); await visit(page, path); await page.reload({ waitUntil: 'networkidle' }); return data; }
@@ -64,6 +66,197 @@ async function scan(page, name) {
   evidence.axe.push({ name, violations: result.violations, incomplete: result.incomplete.map(r => ({ id: r.id, nodes: r.nodes.length })) });
   assert.deepEqual(result.violations.map(v => ({ id: v.id, targets: v.nodes.map(n => n.target) })), [], name);
 }
+
+test('Learner dashboard replaces Home and shows actual study activity and streak', { timeout: 60000 }, async (t) => {
+  const page = await pageFor(t);
+  await visit(page, '/');
+  assert.equal(await page.getByRole('heading', { name: 'Study statistics', exact: true }).count(), 0);
+
+  const { access_token } = await authenticate(page);
+  const headers = { Authorization: `Bearer ${access_token}` };
+  const resources = await Promise.all([
+    '/api/users/me/learning-activity/summary',
+    '/api/users/me/learning-activity/daily?days=7',
+    '/api/enrollments/my-courses',
+  ].map(path => page.request.get(base + path, { headers })));
+  for (const response of resources) assert.equal(response.status(), 200);
+  const [summary, daily, enrolled] = await Promise.all(resources.map(response => response.json()));
+  const dayCount = new Intl.NumberFormat('en-GB', { style: 'unit', unit: 'day', unitDisplay: 'long' });
+  const metric = (label) => page.getByText(label, { exact: true }).locator('xpath=following-sibling::dd[1]');
+  assert.equal(await metric('Current streak').innerText(), dayCount.format(summary.current_streak));
+  assert.equal(await metric('Longest streak').innerText(), dayCount.format(summary.longest_streak));
+  assert.equal(await page.locator('aside nav').getByRole('link', { name: 'Dashboard', exact: true })
+    .getAttribute('aria-current'), 'page');
+  assert.equal(await page.getByRole('heading', { name: 'Build Your Skills', exact: true }).count(), 0);
+  assert.equal(await page.getByRole('heading', { name: 'Explore Courses', exact: true }).count(), 0);
+
+  const bars = page.getByRole('list', { name: 'Study time by day' }).getByRole('button');
+  await bars.last().waitFor();
+  assert.equal(await bars.count(), daily.items.length);
+  await bars.first().click();
+  assert.equal(await bars.first().getAttribute('aria-pressed'), 'true');
+  assert.equal(await page.getByRole('heading', { name: 'My Courses', exact: true }).count(), 1);
+  assert.equal(await page.getByRole('heading', { name: 'Recent results', exact: true }).count(), 1);
+  if (enrolled.items.some(course => course.total_lessons > 0)) {
+    await page.getByRole('progressbar', { name: 'Overall progress' }).waitFor();
+  } else if (enrolled.items.length) {
+    await page.getByText('Your enrolled courses do not have lessons yet.', { exact: true }).waitFor();
+  }
+  await scan(page, 'Learner dashboard EN desktop');
+
+  await setLocale(page, 'vi');
+  for (const width of [360, 390, 768, 1366, 1440]) {
+    await page.setViewportSize({ width, height: 844 });
+    await page.getByRole('heading', { name: 'Thời gian học 7 ngày qua', exact: true }).waitFor();
+    await page.waitForFunction(() => document.documentElement.scrollWidth <= innerWidth + 1, undefined, { timeout: 2000 });
+  }
+  await page.setViewportSize({ width: 390, height: 844 });
+  await scan(page, 'Learner dashboard VI mobile');
+});
+
+test('Admin dashboard shows live charts, separates roles and opens all transactions by default', { timeout: 90000 }, async (t) => {
+  const page = await pageFor(t);
+  const { access_token } = await authenticate(page, 'ADMIN');
+  const headers = { Authorization: `Bearer ${access_token}` };
+  const paymentStats = '/api/payments/admin/stats';
+  const revenueStats = '/api/payments/admin/revenue';
+  const learnerList = '/api/users/admin/learners';
+  for (const url of ['/api/users/admin/stats', '/api/courses/admin/stats', paymentStats, revenueStats + '?year=2026']) {
+    const response = await page.request.get(base + url, { headers });
+    assert.equal(response.status(), 200);
+    assert.equal(response.headers()['cache-control'], 'no-store');
+  }
+  const totals = await page.request.get(base + paymentStats + '?period=all', { headers }).then(response => response.json());
+  assert.equal(totals.statuses.SUCCESS, totals.totals.successful_orders);
+  assert.equal(totals.courses.reduce((sum, item) => sum + BigInt(item.sales_vnd), 0n), BigInt(totals.totals.sales_vnd));
+  const [learnerMetrics, courseMetrics] = await Promise.all(['/api/users/admin/stats', '/api/courses/admin/stats']
+    .map(async path => (await page.request.get(base + path, { headers })).json()));
+  const keyMetrics = page.getByRole('region', { name: 'Key metrics', exact: true });
+  const metricValue = (label) => keyMetrics.getByText(label, { exact: true }).locator('..').locator('dd')
+    .evaluate(node => node.firstChild.textContent.trim());
+  const number = new Intl.NumberFormat('en-GB');
+  const currency = new Intl.NumberFormat('en-GB', { style: 'currency', currency: 'VND' });
+  const lifetimeRevenue = currency.format(BigInt(totals.totals.sales_vnd));
+  assert.equal(await metricValue('Total learners'), number.format(learnerMetrics.learner_accounts));
+  assert.equal(await metricValue('New learners'), number.format(learnerMetrics.new_learners_30d));
+  assert.equal(await keyMetrics.locator('dt').first().evaluate(node => getComputedStyle(node).fontSize), '20px');
+  const newLearners = keyMetrics.getByText('New learners', { exact: true }).locator('..').locator('dd');
+  assert.match(await newLearners.innerText(), /of the 30-learner goal · 30 days/);
+  assert.equal(await newLearners.locator('p').evaluate(node => getComputedStyle(node).fontSize), '17px');
+  const goalWidth = await newLearners.locator('div > div').evaluate(node => parseFloat(node.style.width));
+  assert.ok(Math.abs(goalWidth - Math.min(100, learnerMetrics.new_learners_30d / 30 * 100)) < 0.01);
+  assert.equal(await metricValue('Total courses'), number.format(courseMetrics.active_courses));
+  assert.equal(await metricValue('Total revenue'), lifetimeRevenue);
+  assert.equal(await keyMetrics.locator('dt').count(), 4);
+  const learnerResponse = await page.request.get(base + learnerList + '?limit=8', { headers });
+  assert.equal(learnerResponse.status(), 200);
+  assert.equal(learnerResponse.headers()['cache-control'], 'no-store');
+  const { items: learners } = await learnerResponse.json();
+  const learnersCard = page.getByRole('heading', { name: 'Learner list', exact: true }).locator('..');
+  await learnersCard.waitFor();
+  if (learners.length) {
+    await learnersCard.getByRole('table').waitFor();
+    assert.equal(await learnersCard.locator('tbody tr').count(), learners.length);
+    for (const learner of learners) {
+      assert.deepEqual(Object.keys(learner).sort(), ['created_at', 'display_name', 'id', 'self_assessed_level']);
+      assert.ok(await learnersCard.getByText(learner.display_name || 'Learner', { exact: true }).count());
+    }
+  }
+  const enrollmentCard = page.getByRole('heading', { name: 'Enrollments by course', exact: true }).locator('..');
+  await enrollmentCard.waitFor();
+  const enrollmentDonut = enrollmentCard.getByRole('img');
+  if (await enrollmentDonut.count()) {
+    const chart = await enrollmentDonut.boundingBox();
+    const card = await enrollmentCard.boundingBox();
+    assert.ok(chart.width >= 200);
+    assert.ok(Math.abs(chart.x + chart.width / 2 - (card.x + card.width / 2)) <= 2);
+  }
+  const monthBars = page.getByRole('list', { name: 'Revenue for each month' }).getByRole('button');
+  const yearFilter = page.getByLabel('Year', { exact: true });
+  const initialYear = await yearFilter.inputValue();
+  for (const year of ['2025', '2026', '2027']) {
+    const current = await yearFilter.inputValue();
+    if (year !== current) {
+      const request = page.waitForResponse(response => response.url().endsWith(revenueStats + '?year=' + year) && response.ok());
+      await yearFilter.selectOption(year);
+      const { months } = await (await request).json();
+      assert.deepEqual(months.map(row => row.month), Array.from({ length: 12 }, (_, index) => index + 1));
+    }
+    await monthBars.nth(11).waitFor();
+    assert.equal(await monthBars.count(), 12);
+    await monthBars.nth(6).click();
+    assert.equal(await monthBars.nth(6).getAttribute('aria-pressed'), 'true');
+    assert.equal(await metricValue('Total revenue'), lifetimeRevenue);
+  }
+  await yearFilter.selectOption(initialYear);
+  await monthBars.last().waitFor();
+  await page.getByRole('heading', { name: 'Sales by course', exact: true }).waitFor();
+  await page.getByRole('heading', { name: 'Transaction overview', exact: true }).waitFor();
+  await page.getByText('Total paid', { exact: true }).waitFor();
+  assert.equal(await page.locator('main').evaluate(node => getComputedStyle(node).fontSize), '18px');
+  await scan(page, 'Admin dashboard EN desktop');
+  await page.screenshot({ path: join(out, 'admin-overview-en.png'), fullPage: true });
+  assert.equal(await page.locator('aside nav').getByRole('link').count(), 3);
+  assert.equal(await page.getByRole('search').count(), 0);
+
+  const periodRequest = page.waitForResponse(response => response.url().endsWith(paymentStats + '?period=7d') && response.ok());
+  await page.getByLabel('Transaction period').selectOption('7d');
+  await periodRequest;
+  await page.getByRole('heading', { name: 'Sales by course', exact: true }).waitFor();
+
+  for (const url of ['/learn', '/lessons/41', '/quizzes', '/quizzes/4', '/results']) {
+    await visit(page, url);
+    assert.equal(new URL(page.url()).hash, '#/admin/overview');
+  }
+  for (const url of ['/api/quizzes/4', '/api/quizzes/4/results', '/api/quizzes/my-results']) {
+    const response = await page.request.get(base + url, { headers });
+    assert.equal(response.status(), 403);
+    assert.equal((await response.json()).error.code, 'learner_required');
+  }
+  assert.equal((await page.request.get(base + '/api/quizzes/admin/4', { headers })).status(), 200);
+
+  await visit(page, '/admin/payments');
+  assert.equal(await page.getByRole('button', { name: /simulate|retry granting/i }).count(), 0);
+  const status = page.getByLabel('Transaction status', { exact: true });
+  assert.equal(await status.inputValue(), '');
+  for (const code of ['PENDING', 'SUCCESS', 'FAILED', '']) {
+    const loaded = page.waitForResponse(response => {
+      const { pathname, searchParams } = new URL(response.url());
+      return pathname === '/api/payments/admin/transactions'
+        && (searchParams.get('status') ?? '') === code && response.ok();
+    });
+    await status.selectOption(code);
+    const items = (await (await loaded).json()).items;
+    if (code) assert.ok(items.every(item => item.status === code));
+  }
+
+  await visit(page, '/admin/overview');
+  await setLocale(page, 'vi');
+  await page.getByRole('heading', { name: 'Tổng quan giao dịch', exact: true }).waitFor();
+  await page.getByText('Tổng tiền đã thanh toán', { exact: true }).waitFor();
+  for (const width of [360, 390, 768, 1366, 1440]) {
+    await page.setViewportSize({ width, height: 844 });
+    await page.getByRole('heading', { name: 'Doanh số theo khóa học', exact: true }).waitFor();
+    await page.waitForFunction(() => document.documentElement.scrollWidth <= innerWidth + 1, undefined, { timeout: 2000 });
+  }
+  await page.setViewportSize({ width: 360, height: 844 });
+  await scan(page, 'Admin dashboard VI mobile');
+  await page.screenshot({ path: join(out, 'admin-overview-vi-mobile.png'), fullPage: true });
+  await visit(page, '/admin/payments');
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+  await scan(page, 'Admin transaction history VI mobile');
+
+  const learnerPage = await pageFor(t);
+  const learner = await authenticate(learnerPage);
+  for (const url of ['/api/users/admin/stats', learnerList, '/api/courses/admin/stats', paymentStats, revenueStats + '?year=2026']) {
+    const response = await learnerPage.request.get(base + url, { headers: { Authorization: `Bearer ${learner.access_token}` } });
+    assert.equal(response.status(), 403);
+    assert.equal((await response.json()).error.code, 'admin_required');
+  }
+  await visit(learnerPage, '/admin/overview');
+  assert.equal(await learnerPage.getByRole('heading', { name: 'Admin overview', exact: true }).count(), 0);
+  assert.deepEqual(evidence.errors, []);
+});
 
 for (const mode of ['network', 'timeout', '503']) {
   test(`FU-01: ${mode} keeps the token, hides protected content and recovers against the real API`, { timeout: 45000 }, async t => {
@@ -191,11 +384,162 @@ test('VI/EN responsive regression at six widths and reading UK/US playback', { t
   assert.deepEqual(evidence.errors, []); evidence.checks.push('216 responsive cases, real UK/US playback and no JS exceptions');
 });
 
+async function lessonVocabulary(page, token) {
+  const response = await page.request.get(base + '/api/lessons/41', {
+    headers: { Authorization: 'Bearer ' + token },
+  });
+  assert.equal(response.status(), 200);
+  return (await response.json()).lesson.vocabulary;
+}
+
+test('Lesson review: four-choice and word-bank exercises, feedback, summary and restart', { timeout: 45000 }, async (t) => {
+  const page = await pageFor(t);
+  const { access_token } = await authenticate(page);
+  const vocabulary = await lessonVocabulary(page, access_token);
+  await page.setViewportSize({ width: 360, height: 844 });
+  await setLocale(page, 'vi');
+  await visit(page, '/lessons/41?section=practice');
+  const panel = page.getByRole('tabpanel');
+  await panel.getByRole('heading', { name: 'Ôn tập từ vựng', exact: true }).waitFor();
+  assert.equal(await panel.getByRole('heading', { name: 'Thẻ từ vựng', exact: true }).count(), 0);
+  assert.equal(await panel.getByRole('heading', { name: 'Luyện viết', exact: true }).count(), 1);
+  const progress = panel.getByRole('progressbar', { name: 'Tiến độ ôn tập' });
+  const check = panel.getByRole('button', { name: 'Kiểm tra đáp án', exact: true });
+  assert.equal(await check.isEnabled(), false);
+  await scan(page, 'review four-choice VI 360');
+
+  for (let index = 0; index < 6; index++) {
+    const blank = index % 2 === 1;
+    const group = panel.getByRole('group', {
+      name: blank ? 'Chọn từ để điền vào chỗ trống' : 'Chọn nghĩa đúng của từ', exact: true,
+    });
+    await group.waitFor();
+    assert.equal(await group.getByRole('radio').count(), 4);
+    const prompt = group.locator('p[lang="en"]');
+    let right;
+    if (blank) {
+      await group.getByText('Chỗ trống', { exact: true }).waitFor({ state: 'attached' });
+      const hint = (await group.getByText(/^Gợi ý nghĩa/).textContent()).replace(/^Gợi ý nghĩa · /, '');
+      const term = vocabulary.find((word) => word.meaning === hint).term;
+      right = (await group.getByRole('radio').evaluateAll((radios) =>
+        radios.map((radio) => radio.labels[0].innerText.trim())))
+        .find((option) => option.toLowerCase() === term.toLowerCase());
+    } else {
+      const term = await prompt.textContent();
+      right = vocabulary.find((word) => word.term === term).meaning;
+    }
+    assert.ok(right);
+    const answer = index === 0
+      ? (await group.getByRole('radio').evaluateAll((radios) => radios.map((radio) => radio.labels[0].innerText.trim())))
+        .find((option) => option !== right)
+      : right;
+    await group.getByText(answer, { exact: true }).last().click();
+    if (blank) assert.ok((await prompt.textContent()).includes(answer));
+    await check.click();
+    await panel.getByText(index === 0 ? /^Chưa đúng\./ : 'Đúng rồi!').waitFor();
+    if (index === 0) await panel.getByRole('status').getByText(right, { exact: true }).waitFor();
+    assert.equal(await progress.evaluate((element) => element.value), 100 * (index + 1) / 6);
+    await panel.getByRole('button', { name: index === 5 ? 'Xem tổng kết' : 'Câu tiếp theo', exact: true }).click();
+  }
+  await panel.getByText('Bạn trả lời đúng 5/6 câu.', { exact: true }).waitFor();
+  await panel.getByRole('button', { name: 'Ôn lại', exact: true }).click();
+  await panel.getByText('Câu 1/6', { exact: true }).waitFor();
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+  await setLocale(page, 'en');
+  await panel.getByRole('heading', { name: 'Vocabulary review', exact: true }).waitFor();
+  await panel.getByRole('group', { name: 'Choose the correct meaning' }).waitFor();
+  assert.deepEqual(evidence.errors, []);
+});
+
+test('Lesson pronunciation: flashcards play words and selected examples play both full sentences', { timeout: 45000 }, async (t) => {
+  const page = await pageFor(t);
+  const { access_token } = await authenticate(page);
+  const [first, second] = await lessonVocabulary(page, access_token);
+  const response = await page.request.get(base + '/audio/learning/manifest.json');
+  assert.equal(response.status(), 200);
+  const manifest = await response.json();
+  const panel = page.getByRole('tabpanel');
+
+  async function hear(section, label, source) {
+    await section.locator('audio[hidden]').evaluate((element) => { element.muted = true; });
+    await section.getByRole('button', { name: label, exact: true }).click();
+    await page.waitForFunction((path) => [...document.querySelectorAll('#lesson-content-panel audio[hidden]')].some(
+      (player) => player.currentSrc.endsWith(path) && player.currentTime > 0,
+    ), source);
+  }
+
+  await page.setViewportSize({ width: 1366, height: 900 });
+  await visit(page, '/lessons/41?section=vocabulary');
+  const pronunciation = panel.locator('section').filter({
+    has: page.getByRole('heading', { name: 'Sentence pronunciation', exact: true }),
+  });
+  await pronunciation.getByText(first.example, { exact: true }).waitFor();
+  await pronunciation.getByLabel('Word to practise', { exact: true }).selectOption('1');
+  await pronunciation.getByText(second.example, { exact: true }).waitFor();
+  const sentenceAudio = manifest.byText[second.example.trim().replace(/\s+/g, ' ')];
+  assert.ok(sentenceAudio.uk.src.includes('/example-'));
+  assert.ok(sentenceAudio.us.src.includes('/example-'));
+  await hear(pronunciation, 'Listen to the example sentence in British English', sentenceAudio.uk.src);
+  await hear(pronunciation, 'Listen to the example sentence in American English', sentenceAudio.us.src);
+
+  const flipName = 'Flip card ' + first.term;
+  const card = panel.getByRole('article').filter({ has: page.getByRole('button', { name: flipName, exact: true }) });
+  const flip = card.getByRole('button', { name: flipName, exact: true });
+  await flip.press('Space');
+  assert.equal(await flip.getAttribute('aria-pressed'), 'true');
+  await card.getByText(first.meaning, { exact: true }).waitFor();
+  await card.getByText(first.example, { exact: true }).waitFor();
+  const cards = panel.locator('section').filter({
+    has: page.getByRole('heading', { name: 'Vocabulary flashcards', exact: true }),
+  });
+  const wordAudio = manifest.byText[first.term.trim().replace(/\s+/g, ' ')];
+  assert.notEqual(wordAudio.uk.src, sentenceAudio.uk.src);
+  await hear(cards, 'Listen to ' + first.term + ' in British English', wordAudio.uk.src);
+  await hear(cards, 'Listen to ' + first.term + ' in American English', wordAudio.us.src);
+  assert.equal(await pronunciation.locator('audio[hidden]').evaluate((player) => player.paused), true);
+  await scan(page, 'sentence pronunciation EN 1366');
+  await setLocale(page, 'vi');
+  await panel.getByRole('heading', { name: 'Luyện phát âm theo câu', exact: true }).waitFor();
+  assert.deepEqual(evidence.errors, []);
+});
+
+test('Lesson audio refreshes between lessons and plays the sandwich example in both accents', { timeout: 35000 }, async (t) => {
+  const page = await pageFor(t);
+  await authenticate(page);
+  await visit(page, '/lessons/41?section=vocabulary');
+  const pronunciation = page.locator('#lesson-content-panel section').filter({
+    has: page.getByRole('heading', { name: 'Sentence pronunciation', exact: true }),
+  });
+  const us = pronunciation.getByRole('button', { name: 'Listen to the example sentence in American English' });
+  await us.waitFor();
+  const refreshed = page.waitForResponse((response) =>
+    response.url().endsWith('/audio/learning/manifest.json') && response.status() === 200,
+  );
+  await visit(page, '/lessons/43?section=vocabulary');
+  const response = await refreshed;
+  assert.equal(response.headers()['cache-control'], 'no-cache');
+  const tracks = (await response.json()).byText['I would like a sandwich.'];
+  const sandwich = await pronunciation.getByRole('option', { name: /^sandwich / }).getAttribute('value');
+  assert.notEqual(sandwich, null);
+  await pronunciation.getByLabel('Word to practise', { exact: true }).selectOption(sandwich);
+  await pronunciation.getByText('I would like a sandwich.', { exact: true }).waitFor();
+  const player = pronunciation.locator('audio[hidden]');
+  await player.evaluate((element) => { element.muted = true; });
+  for (const [accent, label] of [['uk', 'British English'], ['us', 'American English']]) {
+    assert.ok(tracks[accent].src);
+    await pronunciation.getByRole('button', { name: 'Listen to the example sentence in ' + label, exact: true }).click();
+    await page.waitForFunction((source) => [...document.querySelectorAll('audio[hidden]')].some(
+      (audio) => audio.currentSrc.endsWith(source) && audio.currentTime > 0,
+    ), tracks[accent].src);
+  }
+  assert.equal(await pronunciation.getByRole('alert').count(), 0);
+});
+
 test('User 1: real login returns to a guarded destination and prevents double submission', async t => {
   const page=await pageFor(t); await visit(page,'/profile');
   await page.getByRole('link',{name:'Sign in',exact:true}).last().click();
-  await page.getByLabel('Email',{exact:true}).fill(values.DEMO_ADMIN_EMAIL);
-  await page.getByLabel('Password',{exact:true}).fill(values.DEMO_ADMIN_PASSWORD);
+  await page.getByLabel('Email',{exact:true}).fill(values.DEMO_LEARNER_EMAIL);
+  await page.getByLabel('Password',{exact:true}).fill(values.DEMO_LEARNER_PASSWORD);
   let count=0;
   await page.route('**/api/users/login',async route=>{count++;await new Promise(resolve=>setTimeout(resolve,800));await route.continue();});
   await page.locator('form').evaluate(form=>{form.requestSubmit();form.requestSubmit();});

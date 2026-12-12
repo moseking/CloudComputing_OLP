@@ -2,12 +2,12 @@
 from uuid import uuid4
 from typing import Annotated
 
-from fastapi import BackgroundTasks, Body, Request, Response
+from fastapi import BackgroundTasks, Body, Query, Request, Response
 from . import feature_core as features, user_sessions, user_activity, user_mail, user_recovery, user_resources
 from psycopg.errors import UniqueViolation
 from pydantic import Field, SecretStr, StringConstraints, field_validator
 
-from .core import Actor, InputModel, Level, Name, create_app, fail
+from .core import Actor, Admin, InputModel, Level, Name, create_app, fail
 from .database import connect
 from .security import dummy_hash, hasher, issue_token, verify_password
 from .seed import seed
@@ -116,6 +116,41 @@ def login(body: LoginRequest, request: Request, response: Response):
             db.execute('UPDATE users SET password_hash=%s WHERE id=%s', (hasher.hash(body.password.get_secret_value()),row['id']))
     token, lifetime = user_sessions.create_session(row, request, response)
     return {'access_token': token, 'token_type': 'bearer', 'expires_in': lifetime, 'user': profile(row['id'])}
+
+
+@app.get('/api/users/admin/stats')
+def admin_stats(_actor: Admin):
+    with connect() as db:
+        return db.execute('''
+            SELECT count(*) AS learner_accounts,
+                   count(*) FILTER (WHERE created_at BETWEEN
+                       ((date_trunc('day', now() AT TIME ZONE 'Asia/Ho_Chi_Minh') - interval '29 days')
+                        AT TIME ZONE 'Asia/Ho_Chi_Minh') AND now()
+                   ) AS new_learners_30d,
+                   count(*) FILTER (WHERE EXISTS (
+                       SELECT 1 FROM user_activity_daily activity
+                       WHERE activity.user_id = users.id AND activity.active_seconds > 0
+                   )) AS learners_with_activity
+            FROM users WHERE role = 'learner'
+        ''').fetchone()
+
+
+@app.get('/api/users/admin/learners')
+def admin_learners(
+    _actor: Admin,
+    limit: Annotated[int, Query(ge=1, le=50)] = 8,
+    offset: Annotated[int, Query(ge=0)] = 0,
+):
+    with connect() as db:
+        rows = db.execute('''
+            SELECT u.id, u.created_at, p.display_name, p.self_assessed_level
+            FROM users u
+            LEFT JOIN user_profiles p ON p.user_id = u.id
+            WHERE u.role = 'learner'
+            ORDER BY u.created_at DESC, u.id DESC
+            LIMIT %s OFFSET %s
+        ''', (limit + 1, offset)).fetchall()
+    return {'items': rows[:limit], 'has_more': len(rows) > limit}
 
 
 @app.get('/api/users/me')
