@@ -59,6 +59,16 @@ Payment Service kiểm tra chữ ký HMAC-SHA512, mã merchant, mã giao dịch 
 
 New transactions start as `PENDING`. In demo mode, an administrator can set the terminal state to `SUCCESS` or `FAILED`. A failed transaction does not grant access. On success, Payment Service persists `SUCCESS` first, then sends an authenticated, idempotent confirmation to Course Service. Course Service validates the course price and currency before recording the receipt and enrollment. Access is reported as granted only after that confirmation succeeds. If Course Service is unavailable, the payment remains `SUCCESS` with confirmation pending; retry the same success simulation to safely redeliver the callback.
 
+## Email xác nhận thanh toán
+
+Đặt `PAYMENT_RECEIPT_EMAIL_ENABLED=true` trong `.env` và dùng chung cấu hình Gmail SMTP đã có ở `docker-compose.smtp.yml`. `USER_PUBLIC_APP_URL` phải là URL của bản đang chạy để liên kết trong thư mở đúng trang chi tiết giao dịch. Khởi động lại hai service với cả hai file Compose:
+
+```bash
+docker compose -f docker-compose.yml -f docker-compose.smtp.yml up -d --build --no-deps user-service payment-service
+```
+
+Mỗi giao dịch mới chuyển sang `SUCCESS` được đưa vào hàng đợi gửi thư. User Service lấy địa chỉ của học viên từ dữ liệu tài khoản và gửi tên khóa học, số tiền, mã giao dịch cùng liên kết xem chi tiết. Lỗi SMTP được thử lại theo hàng đợi, còn việc xác nhận thanh toán và cấp quyền học xử lý độc lập. Giao dịch cũ đã hoàn tất trước khi bật tính năng và giao dịch `FAILED` không được thêm vào hàng đợi.
+
 ## Environment and security
 
 Compose supplies these settings to the container:

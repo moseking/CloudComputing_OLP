@@ -1,8 +1,10 @@
 """Service-local HTTP, JWT verification, error handling and lifecycle helpers."""
 from contextlib import asynccontextmanager
+import asyncio
 from pathlib import Path
 from typing import Annotated, Literal
 from uuid import UUID
+from threading import Event, Thread
 import hmac
 import logging
 import os
@@ -114,7 +116,7 @@ def call_course(path, token_name, *, method='GET', body=None, params=None):
     return data
 
 
-def create_app(service, seed=None):
+def create_app(service, seed=None, *, receipt_worker=None):
     @asynccontextmanager
     async def lifespan(_app):
         public_key()  # Fail startup on missing keys, never fall back to unsigned tokens.
@@ -123,7 +125,17 @@ def create_app(service, seed=None):
             if not enabled('DEMO_MODE'):
                 raise RuntimeError('SEED_DEMO requires DEMO_MODE=true.')
             seed()
-        yield
+        if receipt_worker is None or not enabled('PAYMENT_RECEIPT_EMAIL_ENABLED'):
+            yield
+            return
+        stop = Event()
+        worker = Thread(target=receipt_worker, args=(stop,), daemon=True)
+        worker.start()
+        try:
+            yield
+        finally:
+            stop.set()
+            await asyncio.to_thread(worker.join, 20)
 
     app = FastAPI(title=service, version='1.0.0', root_path=os.getenv('ROOT_PATH', ''), lifespan=lifespan)
 

@@ -9,11 +9,11 @@ from psycopg import Error as DatabaseError
 from psycopg.errors import UniqueViolation
 from pydantic import Field
 
-from . import vnpay
+from . import payment_receipts, vnpay
 from .core import Actor, Admin, InputModel, Learner, call_course, create_app, enabled, fail
 from .database import connect
 
-app = create_app('payment-service')
+app = create_app('payment-service', receipt_worker=payment_receipts.run)
 VIETNAM_TIMEZONE = timezone(timedelta(hours=7))
 
 
@@ -63,6 +63,8 @@ def record_result(db, row, target):
         db.execute('UPDATE transactions SET status=%s,updated_at=now() WHERE id=%s', (target, row['id']))
         db.execute('INSERT INTO payment_events(payment_id,event_type) VALUES (%s,%s) ON CONFLICT DO NOTHING',
                    (row['id'], target))
+        if target == 'SUCCESS':
+            payment_receipts.enqueue(db, row['id'])
         return payment_row(db, row['id'])
     return row
 

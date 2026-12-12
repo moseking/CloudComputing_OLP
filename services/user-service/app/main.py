@@ -4,6 +4,7 @@ from typing import Annotated
 
 from fastapi import BackgroundTasks, Body, Query, Request, Response
 from . import feature_core as features, user_sessions, user_activity, user_mail, user_recovery, user_resources
+from . import payment_receipts
 from psycopg.errors import UniqueViolation
 from pydantic import Field, SecretStr, StringConstraints, field_validator
 
@@ -13,7 +14,8 @@ from .security import dummy_hash, hasher, issue_token, verify_password
 from .seed import seed
 
 app = create_app('user-service', seed)
-for router in (user_sessions.router, user_activity.router, user_recovery.router, user_resources.router):
+for router in (user_sessions.router, user_activity.router, user_recovery.router, user_resources.router,
+               payment_receipts.router):
     app.include_router(router)
 from fastapi.middleware.cors import CORSMiddleware
 origins = features.setting('allowed_origins', [])
